@@ -146,8 +146,8 @@ function CosmosGalaxyShell({ dataset, user, siteSettings, onLogout }: CosmosGala
         </div>
         <div id="connections" className="connections" aria-label="المؤسسات المرتبطة" />
         <div className="profile-bottom">
-          <button id="focus-institution" className="focus-button"><svg className="icon"><use href="#i-fit" /></svg>تمركز</button>
-          <a id="profile-view" className="focus-button" href="/institutions"><svg className="icon"><use href="#i-link" /></svg>عرض الملف</a>
+          <button id="focus-institution" className="profile-action profile-action--secondary"><svg className="icon"><use href="#i-fit" /></svg>تمركز</button>
+          <a id="profile-view" className="profile-action profile-action--primary" href="/institutions"><svg className="icon"><use href="#i-link" /></svg>عرض الملف</a>
         </div>
       </aside>
 
