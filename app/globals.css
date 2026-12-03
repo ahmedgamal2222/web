@@ -1,3 +1,11 @@
+/* ═══════════════════════════════════════════════════════════
+   Alexandria — primary Arabic UI font (adopted from reference)
+   ═══════════════════════════════════════════════════════════ */
+@font-face{font-family:Alexandria;src:url('/cosmos/alexandria-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Alexandria;src:url('/cosmos/alexandria-500.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Alexandria;src:url('/cosmos/alexandria-600.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Alexandria;src:url('/cosmos/alexandria-700.ttf') format('truetype');font-weight:700;font-display:swap}
+
 /* Galaxy responsive display fix */
 .galaxy-desktop {
   display: none;
@@ -22,25 +30,36 @@
    1. DESIGN TOKENS (CSS Custom Properties)
    ============================================================ */
 :root {
-  /* Brand palette — Space / Galaxy */
-  --primary:        #0a0e27;
-  --primary-light:  #0d1b3a;
-  --secondary:      #4fc3f7;
-  --secondary-light:#7dd8ff;
-  --accent:         #7c4dff;
-  --light:          #e8f4fd;
+  /* Brand palette — Civilization Galaxy (reference identity) */
+  --primary:        #10121e;
+  --primary-light:  #171b2b;
+  --secondary:      #71d5cf;
+  --secondary-light:#8fe3dd;
+  --accent:         #a798ef;
+  --light:          #f0edf6;
   --danger:         #ff6b6b;
-  --warning:        #ffd700;
-  --success:        #66bb6a;
+  --warning:        #e4bf75;
+  --success:        #71d5cf;
+
+  /* Reference cosmos tokens (shared aliases) */
+  --bg:             #060710;
+  --panel:          #10121e;
+  --ink:            #f0edf6;
+  --muted:          #aaa7bb;
+  --gold:           #e4bf75;
+  --teal:           #71d5cf;
+  --violet:         #a798ef;
+  --line:           rgba(255,255,255,0.086);
+  --ease:           cubic-bezier(.22,1,.36,1);
 
   /* Neutrals */
-  --text-primary:   #e8f4fd;
+  --text-primary:   #f0edf6;
   --text-secondary: #c8d6e5;
-  --text-muted:     #8aa4bc;
+  --text-muted:     #aaa7bb;
   --border:         rgba(255,255,255,0.1);
-  --border-focus:   #4fc3f7;
-  --bg-page:        #000010;
-  --bg-card:        rgba(10,20,50,0.85);
+  --border-focus:   #e4bf75;
+  --bg-page:        #060710;
+  --bg-card:        rgba(16,18,30,0.85);
 
   /* Spacing */
   --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
@@ -63,7 +82,7 @@
   --glow-purple: 0 0 20px rgba(124,77,255,0.35);
 
   /* Typography */
-  --font: 'Tajawal', 'Cairo', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+  --font: 'Alexandria', 'Tajawal', 'Cairo', 'Segoe UI', 'Tahoma', system-ui, sans-serif;
   --text-xs:   0.78rem;
   --text-sm:   0.875rem;
   --text-base: 1rem;
@@ -97,8 +116,8 @@ html {
 body {
   background: var(--bg-page);
   background-image:
-    radial-gradient(ellipse at 20% 10%, rgba(79,195,247,0.04) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 90%, rgba(124,77,255,0.04) 0%, transparent 50%);
+    radial-gradient(ellipse at 20% 10%, rgba(167,152,239,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(113,213,207,0.045) 0%, transparent 50%);
   color: var(--text-primary);
   font-family: var(--font);
   font-size: var(--text-base);

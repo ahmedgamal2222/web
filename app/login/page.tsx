@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -56,13 +56,13 @@ export default function LoginPage() {
   return (
     <div style={{
       minHeight: '100dvh',
-      background: 'radial-gradient(ellipse at 30% 20%, #0f1f4a 0%, #08091e 60%, #000010 100%)',
+      background: 'radial-gradient(ellipse at 30% 20%, #171b2b 0%, #0b0c1a 60%, #060710 100%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
       padding: '20px',
       direction: 'rtl',
-      fontFamily: "'Tajawal', 'Cairo', sans-serif",
+      fontFamily: "'Alexandria', 'Tajawal', 'Cairo', sans-serif",
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -77,8 +77,8 @@ export default function LoginPage() {
           radial-gradient(1px 1px at 5% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
           radial-gradient(1.5px 1.5px at 60% 88%, rgba(255,255,255,0.4) 0%, transparent 100%),
           radial-gradient(1px 1px at 30% 50%, rgba(255,255,255,0.25) 0%, transparent 100%),
-          radial-gradient(2px 2px at 92% 35%, rgba(79,195,247,0.5) 0%, transparent 100%),
-          radial-gradient(2px 2px at 18% 90%, rgba(124,77,255,0.4) 0%, transparent 100%)
+          radial-gradient(2px 2px at 92% 35%, rgba(167,152,239,0.5) 0%, transparent 100%),
+          radial-gradient(2px 2px at 18% 90%, rgba(113,213,207,0.4) 0%, transparent 100%)
         `,
       }} />
 
@@ -88,8 +88,8 @@ export default function LoginPage() {
         maxWidth: 440,
         background: 'linear-gradient(160deg, rgba(18,22,56,0.97) 0%, rgba(10,14,36,0.98) 100%)',
         borderRadius: 28,
-        border: '1px solid rgba(79,195,247,0.18)',
-        boxShadow: '0 0 60px rgba(79,195,247,0.08), 0 30px 80px rgba(0,0,0,0.7)',
+        border: '1px solid rgba(167,152,239,0.18)',
+        boxShadow: '0 0 60px rgba(167,152,239,0.08), 0 30px 80px rgba(0,0,0,0.7)',
         padding: 'clamp(32px, 6vw, 52px)',
         backdropFilter: 'blur(24px)',
         position: 'relative',
@@ -98,7 +98,7 @@ export default function LoginPage() {
         <div aria-hidden style={{
           position: 'absolute', top: -60, right: -60,
           width: 200, height: 200,
-          background: 'radial-gradient(circle, rgba(79,195,247,0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(167,152,239,0.12) 0%, transparent 70%)',
           pointerEvents: 'none',
         }} />
 
@@ -106,7 +106,7 @@ export default function LoginPage() {
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <div style={{
             width: 68, height: 68,
-            background: 'linear-gradient(135deg, #EDF7BD, #85C79A, #4E8D9C)',
+            background: 'linear-gradient(135deg, #e4bf75, #a798ef, #71d5cf)',
             borderRadius: '50%',
             margin: '0 auto 18px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -117,7 +117,7 @@ export default function LoginPage() {
           </div>
           <h1 style={{
             fontSize: '1.65rem', fontWeight: 800, margin: '0 0 6px',
-            background: 'linear-gradient(90deg, #7dd8ff, #e8f4fd, #b48fff)',
+            background: 'linear-gradient(90deg, #c9bdf5, #e8f4fd, #71d5cf)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
             letterSpacing: '-0.01em',
@@ -215,7 +215,7 @@ export default function LoginPage() {
               <span style={{
                 position: 'absolute', top: '50%', right: 14,
                 transform: 'translateY(-50%)',
-                fontSize: '1rem', color: 'rgba(79,195,247,0.6)',
+                fontSize: '1rem', color: 'rgba(167,152,239,0.6)',
                 pointerEvents: 'none',
               }}>
                 ✉
@@ -231,7 +231,7 @@ export default function LoginPage() {
                   width: '100%', boxSizing: 'border-box',
                   padding: '13px 42px 13px 16px',
                   background: 'rgba(255,255,255,0.05)',
-                  border: '1.5px solid rgba(79,195,247,0.2)',
+                  border: '1.5px solid rgba(167,152,239,0.2)',
                   borderRadius: 12,
                   color: '#e8f4fd',
                   fontSize: '0.97rem',
@@ -240,11 +240,11 @@ export default function LoginPage() {
                   direction: 'ltr', textAlign: 'right',
                 }}
                 onFocus={e => {
-                  e.currentTarget.style.borderColor = 'rgba(79,195,247,0.65)';
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(79,195,247,0.12)';
+                  e.currentTarget.style.borderColor = 'rgba(167,152,239,0.65)';
+                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(167,152,239,0.12)';
                 }}
                 onBlur={e => {
-                  e.currentTarget.style.borderColor = 'rgba(79,195,247,0.2)';
+                  e.currentTarget.style.borderColor = 'rgba(167,152,239,0.2)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               />
@@ -264,7 +264,7 @@ export default function LoginPage() {
               <span style={{
                 position: 'absolute', top: '50%', right: 14,
                 transform: 'translateY(-50%)',
-                fontSize: '1rem', color: 'rgba(79,195,247,0.6)',
+                fontSize: '1rem', color: 'rgba(167,152,239,0.6)',
                 pointerEvents: 'none',
               }}>
                 🔒
@@ -280,7 +280,7 @@ export default function LoginPage() {
                   width: '100%', boxSizing: 'border-box',
                   padding: '13px 42px 13px 42px',
                   background: 'rgba(255,255,255,0.05)',
-                  border: '1.5px solid rgba(79,195,247,0.2)',
+                  border: '1.5px solid rgba(167,152,239,0.2)',
                   borderRadius: 12,
                   color: '#e8f4fd',
                   fontSize: '0.97rem',
@@ -289,11 +289,11 @@ export default function LoginPage() {
                   direction: 'ltr',
                 }}
                 onFocus={e => {
-                  e.currentTarget.style.borderColor = 'rgba(79,195,247,0.65)';
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(79,195,247,0.12)';
+                  e.currentTarget.style.borderColor = 'rgba(167,152,239,0.65)';
+                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(167,152,239,0.12)';
                 }}
                 onBlur={e => {
-                  e.currentTarget.style.borderColor = 'rgba(79,195,247,0.2)';
+                  e.currentTarget.style.borderColor = 'rgba(167,152,239,0.2)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               />
@@ -305,13 +305,13 @@ export default function LoginPage() {
                   position: 'absolute', top: '50%', left: 12,
                   transform: 'translateY(-50%)',
                   background: 'none', border: 'none',
-                  color: 'rgba(79,195,247,0.5)',
+                  color: 'rgba(167,152,239,0.5)',
                   cursor: 'pointer', fontSize: '0.85rem',
                   padding: '4px', lineHeight: 1,
                   transition: 'color 0.2s',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'rgba(79,195,247,1)')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(79,195,247,0.5)')}
+                onMouseEnter={e => (e.currentTarget.style.color = 'rgba(167,152,239,1)')}
+                onMouseLeave={e => (e.currentTarget.style.color = 'rgba(167,152,239,0.5)')}
                 title={showPass ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
               >
                 {showPass ? '🙈' : '👁️'}
@@ -328,8 +328,8 @@ export default function LoginPage() {
               width: '100%',
               padding: '14px',
               background: loading
-                ? 'rgba(79,195,247,0.25)'
-                : 'linear-gradient(135deg, #4fc3f7 0%, #7c4dff 100%)',
+                ? 'rgba(167,152,239,0.25)'
+                : 'linear-gradient(135deg, #a798ef 0%, #71d5cf 100%)',
               border: 'none',
               borderRadius: 14,
               color: '#fff',
@@ -337,19 +337,19 @@ export default function LoginPage() {
               fontWeight: 800,
               cursor: loading ? 'not-allowed' : 'pointer',
               letterSpacing: '0.02em',
-              boxShadow: loading ? 'none' : '0 4px 22px rgba(79,195,247,0.35)',
+              boxShadow: loading ? 'none' : '0 4px 22px rgba(167,152,239,0.35)',
               transition: 'all 0.25s',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             }}
             onMouseEnter={e => {
               if (!loading) {
                 (e.currentTarget as HTMLButtonElement).style.transform = 'translateY(-2px)';
-                (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 8px 30px rgba(79,195,247,0.5)';
+                (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 8px 30px rgba(167,152,239,0.5)';
               }
             }}
             onMouseLeave={e => {
               (e.currentTarget as HTMLButtonElement).style.transform = 'none';
-              (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 4px 22px rgba(79,195,247,0.35)';
+              (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 4px 22px rgba(167,152,239,0.35)';
             }}
           >
             {loading ? (
@@ -372,7 +372,7 @@ export default function LoginPage() {
             <Link
               href="/register"
               style={{
-                color: '#7dd8ff',
+                color: '#c9bdf5',
                 textDecoration: 'none',
                 fontSize: '0.92rem',
                 fontWeight: 700,
@@ -380,7 +380,7 @@ export default function LoginPage() {
               }}
             >
               ليس لديك حساب؟{' '}
-              <span style={{ color: '#b48fff' }}>سجّل الآن ←</span>
+              <span style={{ color: '#71d5cf' }}>سجّل الآن ←</span>
             </Link>
             <Link
               href="/forgot-password"

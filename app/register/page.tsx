@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -66,15 +66,15 @@ function CountryPicker({
         style={{
           display: 'flex', alignItems: 'center', gap: 6,
           height: '100%', padding: '0 14px',
-          background: 'rgba(79,195,247,0.07)',
-          border: 'none', borderLeft: '1px solid rgba(79,195,247,0.2)',
+          background: 'rgba(167,152,239,0.07)',
+          border: 'none', borderLeft: '1px solid rgba(167,152,239,0.2)',
           borderRadius: '0 10px 10px 0',
           color: '#e8f4fd', cursor: 'pointer', fontSize: '0.85rem',
           transition: 'background 0.18s', whiteSpace: 'nowrap',
           minWidth: 110,
         }}
-        onMouseEnter={e => (e.currentTarget.style.background = 'rgba(79,195,247,0.14)')}
-        onMouseLeave={e => (e.currentTarget.style.background = 'rgba(79,195,247,0.07)')}
+        onMouseEnter={e => (e.currentTarget.style.background = 'rgba(167,152,239,0.14)')}
+        onMouseLeave={e => (e.currentTarget.style.background = 'rgba(167,152,239,0.07)')}
       >
         <span style={{ fontSize: '1.1rem' }}>{selected.flag}</span>
         <span style={{ flex: 1, color: '#c8d6e5', fontSize: '0.82rem' }}>{selected.name}</span>
@@ -86,7 +86,7 @@ function CountryPicker({
           position: 'absolute', bottom: 'calc(100% + 8px)', right: 0,
           width: 250, maxHeight: 280, overflowY: 'auto',
           background: 'rgba(8,12,36,0.99)',
-          border: '1px solid rgba(79,195,247,0.25)',
+          border: '1px solid rgba(167,152,239,0.25)',
           borderRadius: 14, zIndex: 200,
           backdropFilter: 'blur(24px)',
           boxShadow: '0 20px 60px rgba(0,0,0,0.85)',
@@ -102,7 +102,7 @@ function CountryPicker({
               style={{
                 width: '100%', padding: '7px 10px', fontSize: '0.82rem',
                 background: 'rgba(255,255,255,0.06)',
-                border: '1px solid rgba(79,195,247,0.2)',
+                border: '1px solid rgba(167,152,239,0.2)',
                 borderRadius: 8, color: '#e8f4fd', outline: 'none',
                 boxSizing: 'border-box',
               }}
@@ -116,17 +116,17 @@ function CountryPicker({
               style={{
                 width: '100%', display: 'flex', alignItems: 'center', gap: 10,
                 padding: '9px 14px', border: 'none',
-                backgroundColor: c.dial === value ? 'rgba(79,195,247,0.12)' : 'transparent',
-                color: c.dial === value ? '#4fc3f7' : '#c8d6e5',
+                backgroundColor: c.dial === value ? 'rgba(167,152,239,0.12)' : 'transparent',
+                color: c.dial === value ? '#a798ef' : '#c8d6e5',
                 cursor: 'pointer', fontSize: '0.85rem', textAlign: 'right',
                 transition: 'background 0.15s',
               }}
-              onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'rgba(79,195,247,0.09)')}
-              onMouseLeave={e => (e.currentTarget.style.backgroundColor = c.dial === value ? 'rgba(79,195,247,0.12)' : 'transparent')}
+              onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'rgba(167,152,239,0.09)')}
+              onMouseLeave={e => (e.currentTarget.style.backgroundColor = c.dial === value ? 'rgba(167,152,239,0.12)' : 'transparent')}
             >
               <span style={{ fontSize: '1.1rem', flexShrink: 0 }}>{c.flag}</span>
               <span style={{ flex: 1 }}>{c.name}</span>
-              <span style={{ color: '#4fc3f7', fontWeight: 700, fontSize: '0.8rem' }}>{c.dial}</span>
+              <span style={{ color: '#a798ef', fontWeight: 700, fontSize: '0.8rem' }}>{c.dial}</span>
             </button>
           ))}
         </div>
@@ -145,7 +145,7 @@ function PasswordStrength({ password }: { password: string }) {
     /[^A-Za-z0-9]/.test(password),
   ];
   const score = checks.filter(Boolean).length;
-  const colors = ['', '#ff5050', '#ffc107', '#4fc3f7', '#66bb6a'];
+  const colors = ['', '#ff5050', '#ffc107', '#a798ef', '#66bb6a'];
   const labels = ['', 'ضعيفة', 'مقبولة', 'جيدة', 'قوية جداً'];
   return (
     <div style={{ marginTop: 7 }}>
@@ -167,19 +167,19 @@ function PasswordStrength({ password }: { password: string }) {
 const iStyle: React.CSSProperties = {
   width: '100%', padding: '13px 16px',
   background: 'rgba(255,255,255,0.05)',
-  border: '1px solid rgba(79,195,247,0.18)',
+  border: '1px solid rgba(167,152,239,0.18)',
   borderRadius: 10, color: '#e8f4fd',
   fontSize: '0.92rem', outline: 'none',
   transition: 'all 0.2s', boxSizing: 'border-box',
 };
 
 const onFocus = (e: React.FocusEvent<HTMLInputElement>) => {
-  e.currentTarget.style.borderColor = 'rgba(79,195,247,0.65)';
-  e.currentTarget.style.background  = 'rgba(79,195,247,0.08)';
-  e.currentTarget.style.boxShadow   = '0 0 0 3px rgba(79,195,247,0.1)';
+  e.currentTarget.style.borderColor = 'rgba(167,152,239,0.65)';
+  e.currentTarget.style.background  = 'rgba(167,152,239,0.08)';
+  e.currentTarget.style.boxShadow   = '0 0 0 3px rgba(167,152,239,0.1)';
 };
 const onBlur  = (e: React.FocusEvent<HTMLInputElement>) => {
-  e.currentTarget.style.borderColor = 'rgba(79,195,247,0.18)';
+  e.currentTarget.style.borderColor = 'rgba(167,152,239,0.18)';
   e.currentTarget.style.background  = 'rgba(255,255,255,0.05)';
   e.currentTarget.style.boxShadow   = 'none';
 };
@@ -197,7 +197,7 @@ function Field({ label, icon, required, children }: {
       }}>
         <span style={{ fontSize: '0.9rem' }}>{icon}</span>
         <span>{label}</span>
-        {required && <span style={{ color: '#4fc3f7', opacity: 0.8 }}>*</span>}
+        {required && <span style={{ color: '#a798ef', opacity: 0.8 }}>*</span>}
       </label>
       {children}
     </div>
@@ -290,7 +290,7 @@ export default function RegisterPage() {
   return (
     <div style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'radial-gradient(ellipse at 50% 30%, #0d0b2a 0%, #05041a 55%, #020210 100%)',
+      background: 'radial-gradient(ellipse at 50% 30%, #171b2b 0%, #0b0c1a 55%, #060710 100%)',
       padding: '24px 16px', direction: 'rtl',
       fontFamily: "'Tajawal', 'Cairo', system-ui, sans-serif",
     }}>
@@ -298,8 +298,8 @@ export default function RegisterPage() {
         @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
         @keyframes spin   { to { transform: rotate(360deg); } }
         @keyframes pulseRing {
-          0%,100% { box-shadow: 0 0 0 0 rgba(79,195,247,0.4); }
-          50%     { box-shadow: 0 0 0 8px rgba(79,195,247,0); }
+          0%,100% { box-shadow: 0 0 0 0 rgba(167,152,239,0.4); }
+          50%     { box-shadow: 0 0 0 8px rgba(167,152,239,0); }
         }
         ::placeholder { color: rgba(138,164,188,0.35) !important; }
         input:-webkit-autofill {
@@ -327,7 +327,7 @@ export default function RegisterPage() {
           <p style={{ color: 'rgba(255,255,255,0.7)', lineHeight: 1.7, margin: '0 0 8px' }}>
             أرسلنا رابط التأكيد إلى:
           </p>
-          <p style={{ color: '#4fc3f7', fontWeight: 700, margin: '0 0 24px', direction: 'ltr' }}>
+          <p style={{ color: '#a798ef', fontWeight: 700, margin: '0 0 24px', direction: 'ltr' }}>
             {registeredEmail}
           </p>
           <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.9rem', lineHeight: 1.7, margin: '0 0 28px' }}>
@@ -339,7 +339,7 @@ export default function RegisterPage() {
               href="/"
               style={{
                 display: 'block',
-                background: 'linear-gradient(135deg, #4E8D9C, #281C59)',
+                background: 'linear-gradient(135deg, #a798ef, #71d5cf)',
                 color: 'white',
                 padding: '13px 28px',
                 borderRadius: 40,
@@ -360,23 +360,23 @@ export default function RegisterPage() {
         width: '100%', maxWidth: 500,
         background: 'rgba(8,10,32,0.93)',
         backdropFilter: 'blur(32px)', WebkitBackdropFilter: 'blur(32px)',
-        border: '1px solid rgba(79,195,247,0.13)',
+        border: '1px solid rgba(167,152,239,0.13)',
         borderRadius: 26,
-        boxShadow: '0 0 0 1px rgba(255,255,255,0.03), 0 40px 100px rgba(0,0,0,0.88), 0 0 80px rgba(79,195,247,0.05)',
+        boxShadow: '0 0 0 1px rgba(255,255,255,0.03), 0 40px 100px rgba(0,0,0,0.88), 0 0 80px rgba(167,152,239,0.05)',
         overflow: 'hidden',
         animation: 'fadeUp 0.4s ease both',
       }}>
         {/* Gradient bar */}
-        <div style={{ height: 3, background: 'linear-gradient(90deg, #7c4dff 0%, #4fc3f7 50%, #7c4dff 100%)' }} />
+        <div style={{ height: 3, background: 'linear-gradient(90deg, #71d5cf 0%, #a798ef 50%, #71d5cf 100%)' }} />
 
         <div style={{ padding: '32px 32px 28px' }}>
           {/* Header */}
           <div style={{ textAlign: 'center', marginBottom: 28 }}>
             <div style={{
               width: 60, height: 60, borderRadius: '50%', margin: '0 auto 14px',
-              background: 'radial-gradient(circle at 35% 35%, rgba(124,77,255,0.55), rgba(79,195,247,0.25), rgba(5,4,20,0.9))',
-              border: '1px solid rgba(79,195,247,0.25)',
-              boxShadow: '0 0 28px rgba(79,195,247,0.18)',
+              background: 'radial-gradient(circle at 35% 35%, rgba(113,213,207,0.55), rgba(167,152,239,0.25), rgba(5,4,20,0.9))',
+              border: '1px solid rgba(167,152,239,0.25)',
+              boxShadow: '0 0 28px rgba(167,152,239,0.18)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: '1.6rem', animation: 'pulseRing 3s ease-in-out infinite',
             }}>
@@ -497,7 +497,7 @@ export default function RegisterPage() {
                       style={{
                         ...iStyle, direction: 'ltr', paddingLeft: 36,
                         borderColor: emailMatch === null
-                          ? 'rgba(79,195,247,0.18)'
+                          ? 'rgba(167,152,239,0.18)'
                           : emailMatch ? 'rgba(102,187,106,0.45)' : 'rgba(255,80,80,0.4)',
                       }}
                       onFocus={onFocus} onBlur={onBlur}
@@ -520,7 +520,7 @@ export default function RegisterPage() {
               <div style={{
                 display: 'flex', flexDirection: 'row',
                 alignItems: 'stretch',
-                border: '1px solid rgba(79,195,247,0.18)',
+                border: '1px solid rgba(167,152,239,0.18)',
                 borderRadius: 10,
                 background: 'rgba(255,255,255,0.05)',
                 transition: 'all 0.2s',
@@ -529,13 +529,13 @@ export default function RegisterPage() {
               }}
                 onFocusCapture={e => {
                   const el = e.currentTarget as HTMLDivElement;
-                  el.style.borderColor = 'rgba(79,195,247,0.65)';
-                  el.style.background  = 'rgba(79,195,247,0.08)';
-                  el.style.boxShadow   = '0 0 0 3px rgba(79,195,247,0.1)';
+                  el.style.borderColor = 'rgba(167,152,239,0.65)';
+                  el.style.background  = 'rgba(167,152,239,0.08)';
+                  el.style.boxShadow   = '0 0 0 3px rgba(167,152,239,0.1)';
                 }}
                 onBlurCapture={e => {
                   const el = e.currentTarget as HTMLDivElement;
-                  el.style.borderColor = 'rgba(79,195,247,0.18)';
+                  el.style.borderColor = 'rgba(167,152,239,0.18)';
                   el.style.background  = 'rgba(255,255,255,0.05)';
                   el.style.boxShadow   = 'none';
                 }}
@@ -544,7 +544,7 @@ export default function RegisterPage() {
                 <div style={{ display: 'flex', alignItems: 'center', flex: 1, direction: 'ltr' }}>
                   <span style={{
                     padding: '0 8px 0 10px',
-                    color: '#4fc3f7', fontWeight: 700, fontSize: '0.88rem',
+                    color: '#a798ef', fontWeight: 700, fontSize: '0.88rem',
                     whiteSpace: 'nowrap', flexShrink: 0,
                   }}>{dialCode}</span>
                   <input
@@ -577,7 +577,7 @@ export default function RegisterPage() {
                   background: 'none', border: 'none', cursor: 'pointer',
                   color: '#4a6070', fontSize: '1rem', padding: 2, lineHeight: 1,
                 }}
-                  onMouseEnter={e => (e.currentTarget.style.color = '#4fc3f7')}
+                  onMouseEnter={e => (e.currentTarget.style.color = '#a798ef')}
                   onMouseLeave={e => (e.currentTarget.style.color = '#4a6070')}
                 >
                   {showPass ? '🙈' : '👁️'}
@@ -596,7 +596,7 @@ export default function RegisterPage() {
                   style={{
                     ...iStyle, paddingLeft: 44,
                     borderColor: passMatch === null
-                      ? 'rgba(79,195,247,0.18)'
+                      ? 'rgba(167,152,239,0.18)'
                       : passMatch ? 'rgba(102,187,106,0.45)' : 'rgba(255,80,80,0.4)',
                   }}
                   onFocus={onFocus} onBlur={onBlur}
@@ -606,7 +606,7 @@ export default function RegisterPage() {
                   background: 'none', border: 'none', cursor: 'pointer',
                   color: '#4a6070', fontSize: '1rem', padding: 2, lineHeight: 1,
                 }}
-                  onMouseEnter={e => (e.currentTarget.style.color = '#4fc3f7')}
+                  onMouseEnter={e => (e.currentTarget.style.color = '#a798ef')}
                   onMouseLeave={e => (e.currentTarget.style.color = '#4a6070')}
                 >
                   {showConfirm ? '🙈' : '👁️'}
@@ -628,13 +628,13 @@ export default function RegisterPage() {
               style={{
                 marginTop: 4, padding: '14px',
                 background: loading
-                  ? 'rgba(79,195,247,0.15)'
-                  : 'linear-gradient(135deg, #7c4dff 0%, #4fc3f7 100%)',
-                border: loading ? '1px solid rgba(79,195,247,0.2)' : 'none',
+                  ? 'rgba(167,152,239,0.15)'
+                  : 'linear-gradient(135deg, #71d5cf 0%, #a798ef 100%)',
+                border: loading ? '1px solid rgba(167,152,239,0.2)' : 'none',
                 borderRadius: 14, color: '#fff',
                 fontSize: '1rem', fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
                 letterSpacing: '0.02em',
-                boxShadow: loading ? 'none' : '0 4px 28px rgba(79,195,247,0.28)',
+                boxShadow: loading ? 'none' : '0 4px 28px rgba(167,152,239,0.28)',
                 transition: 'all 0.25s',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               }}
@@ -665,7 +665,7 @@ export default function RegisterPage() {
               <div>
                 <span style={{ color: '#3a5060', fontSize: '0.86rem' }}>لديك حساب؟ </span>
                 <Link href="/login" style={{
-                  color: '#4fc3f7', fontWeight: 700, fontSize: '0.86rem', textDecoration: 'none',
+                  color: '#a798ef', fontWeight: 700, fontSize: '0.86rem', textDecoration: 'none',
                 }}>
                   سجّل دخولك ←
                 </Link>
