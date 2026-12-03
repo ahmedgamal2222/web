@@ -292,7 +292,7 @@ export default function RegisterPage() {
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: 'radial-gradient(ellipse at 50% 30%, #171b2b 0%, #0b0c1a 55%, #060710 100%)',
       padding: '24px 16px', direction: 'rtl',
-      fontFamily: "'Tajawal', 'Cairo', system-ui, sans-serif",
+      fontFamily: "'Alexandria', 'Tajawal', 'Cairo', system-ui, sans-serif",
     }}>
       <style>{`
         @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
@@ -321,7 +321,7 @@ export default function RegisterPage() {
           boxShadow: '0 8px 40px rgba(0,0,0,0.5)',
         }}>
           <div style={{ fontSize: '4rem', marginBottom: 20 }}>📧</div>
-          <h2 style={{ color: '#EDF7BD', margin: '0 0 12px', fontSize: '1.5rem', fontWeight: 800 }}>
+          <h2 style={{ color: '#e4bf75', margin: '0 0 12px', fontSize: '1.5rem', fontWeight: 800 }}>
             تحقق من بريدك الإلكتروني
           </h2>
           <p style={{ color: 'rgba(255,255,255,0.7)', lineHeight: 1.7, margin: '0 0 8px' }}>

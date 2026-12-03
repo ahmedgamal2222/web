@@ -5,7 +5,7 @@ import GalaxyLogo from '@/components/GalaxyLogo';
 import { useRouter } from 'next/navigation';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { mint: '#EDF7BD', green: '#85C79A', teal: '#4E8D9C', navy: '#281C59' };
+const C = { mint: '#e4bf75', green: '#71d5cf', teal: '#a798ef', navy: '#10121e' };
 
 function getSessionId() {
   if (typeof window !== 'undefined') return localStorage.getItem('sessionId') || '';
@@ -114,7 +114,7 @@ export default function CampaignCreatePage() {
 
   return (
     <div style={{ minHeight:'100vh',background:'#080520',color:'#e8f4f8',fontFamily:"'Cairo',sans-serif",direction:'rtl' }}>
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}} input:focus,textarea:focus,select:focus{border-color:#4E8D9C!important;box-shadow:0 0 0 3px rgba(78,141,156,.15);} input::placeholder,textarea::placeholder{color:#566778;}`}</style>
+      <style>{`@keyframes spin{to{transform:rotate(360deg)}} input:focus,textarea:focus,select:focus{border-color:#a798ef!important;box-shadow:0 0 0 3px rgba(78,141,156,.15);} input::placeholder,textarea::placeholder{color:#566778;}`}</style>
       <div style={{ position:'fixed',inset:0,overflow:'hidden',pointerEvents:'none',zIndex:0 }}>
         {[...Array(40)].map((_,i)=><div key={i} style={{ position:'absolute',borderRadius:'50%',background:'white',opacity:Math.random()*.3+.04,width:Math.random()*2+1,height:Math.random()*2+1,top:`${Math.random()*100}%`,left:`${Math.random()*100}%` }}/>)}
       </div>

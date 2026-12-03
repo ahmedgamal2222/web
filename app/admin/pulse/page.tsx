@@ -11,7 +11,7 @@ const C = {
   bg: '#07091e',
   card: '#0d1129',
   border: '#1a1f3d',
-  teal: '#4E8D9C',
+  teal: '#a798ef',
   gold: '#FFD700',
   text: '#e2eaf2',
   muted: '#7a96aa',
@@ -80,7 +80,7 @@ export default function AdminPulsePage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Tajawal', 'Cairo', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', 'Cairo', sans-serif" }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '32px 20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
           <Link href="/admin" style={{ color: C.teal, textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600 }}>→ لوحة التحكم</Link>

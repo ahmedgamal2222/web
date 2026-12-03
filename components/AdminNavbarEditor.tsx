@@ -8,7 +8,7 @@ const C = {
   bg: '#07091e',
   card: '#0d1129',
   border: '#1a1f3d',
-  teal: '#4E8D9C',
+  teal: '#a798ef',
   gold: '#FFD700',
   text: '#e2eaf2',
   muted: '#7a96aa',

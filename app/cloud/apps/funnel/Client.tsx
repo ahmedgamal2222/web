@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { teal: '#4E8D9C', navy: '#281C59', mint: '#EDF7BD', green: '#85C79A', bg: '#080520' };
+const C = { teal: '#a798ef', navy: '#10121e', mint: '#e4bf75', green: '#71d5cf', bg: '#080520' };
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   draft:     { label: 'مسودة',    color: '#9ca3af' },

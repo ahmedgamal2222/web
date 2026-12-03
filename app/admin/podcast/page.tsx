@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -7,9 +7,9 @@ import Link from 'next/link';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const C = {
-  primary: '#281C59',
-  teal: '#4E8D9C',
-  green: '#85C79A',
+  primary: '#10121e',
+  teal: '#a798ef',
+  green: '#71d5cf',
   red: '#FF6B6B',
 };
 

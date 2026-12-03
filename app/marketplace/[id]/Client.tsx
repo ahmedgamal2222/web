@@ -4,11 +4,11 @@ import Link from 'next/link';
 import GalaxyLogo from '@/components/GalaxyLogo';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { mint: '#EDF7BD', green: '#85C79A', teal: '#4E8D9C', navy: '#281C59' };
+const C = { mint: '#e4bf75', green: '#71d5cf', teal: '#a798ef', navy: '#10121e' };
 
 const CATEGORIES: Record<string,{label:string;icon:string;color:string}> = {
-  service:{label:'خدمة',icon:'⚙️',color:'#85C79A'}, program:{label:'برنامج',icon:'📋',color:'#4E8D9C'},
-  subscription:{label:'اشتراك',icon:'🔄',color:'#B47FE6'}, digital_product:{label:'منتج رقمي',icon:'💾',color:'#EDF7BD'},
+  service:{label:'خدمة',icon:'⚙️',color:'#71d5cf'}, program:{label:'برنامج',icon:'📋',color:'#a798ef'},
+  subscription:{label:'اشتراك',icon:'🔄',color:'#B47FE6'}, digital_product:{label:'منتج رقمي',icon:'💾',color:'#e4bf75'},
   course:{label:'دورة',icon:'🎓',color:'#FFD700'}, tool:{label:'أداة',icon:'🛠️',color:'#FF9B4E'},
 };
 

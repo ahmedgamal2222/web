@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, memo } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { CosmosDataset } from '@/lib/cosmosData';
+import MajarraEventBanner from '@/components/MajarraEventBanner';
 import { initGalaxy } from './galaxyEngine';
 import { initJourney } from './journeyEngine';
 
@@ -22,7 +23,7 @@ function CosmosGalaxyShell({ dataset, user, siteSettings, onLogout }: CosmosGala
   const router = useRouter();
 
   const brandName = siteSettings?.site_name || 'المجرة الحضارية';
-  const logoUrl = siteSettings?.logo_url || '/cosmos/mark.svg';
+  const logoUrl = '/cosmos/mark.svg';
 
   // Load the heavy galaxy stylesheet only while this page is mounted (route-scoped, no leakage)
   useEffect(() => {
@@ -97,6 +98,9 @@ function CosmosGalaxyShell({ dataset, user, siteSettings, onLogout }: CosmosGala
           <AuthNav user={user} onLogout={onLogout} />
         </nav>
       </header>
+
+      {/* ── Event announcement with countdown ─────────────────── */}
+      <MajarraEventBanner />
 
       {/* ── Search / directory ────────────────────────────────── */}
       <aside className="explore-tools" aria-label="البحث في المؤسسات" hidden>
@@ -207,12 +211,18 @@ function AuthNav({ user, onLogout }: { user: any; onLogout: () => void }) {
   return (
     <>
       <Link className="nav-item add-nav" href="/institutions/register">أضف مؤسستك</Link>
+      {(user?.role === 'admin' || user?.role === 'super_admin') && (
+        <Link className="nav-item" href="/admin" style={{ color: '#e4bf75' }}>لوحة التحكم</Link>
+      )}
       <div style={{ position: 'relative' }}>
         <button className="nav-item" aria-haspopup="true" aria-expanded={menuOpen} onClick={() => setMenuOpen(o => !o)}>
           {user?.name || user?.name_ar || 'حسابي'} ▾
         </button>
         {menuOpen && (
           <div className="glass" style={{ position: 'absolute', top: '100%', insetInlineEnd: 0, marginTop: 8, padding: 8, borderRadius: 8, display: 'grid', gap: 4, minWidth: 160, zIndex: 60 }}>
+            {(user?.role === 'admin' || user?.role === 'super_admin') && (
+              <Link className="nav-item" style={{ padding: '8px 10px', height: 'auto', color: '#e4bf75' }} href="/admin" onClick={() => setMenuOpen(false)}>لوحة التحكم</Link>
+            )}
             <Link className="nav-item" style={{ padding: '8px 10px', height: 'auto' }} href="/profile" onClick={() => setMenuOpen(false)}>الملف الشخصي</Link>
             <Link className="nav-item" style={{ padding: '8px 10px', height: 'auto' }} href="/institutions" onClick={() => setMenuOpen(false)}>مؤسساتي</Link>
             <button className="nav-item" style={{ padding: '8px 10px', height: 'auto', textAlign: 'start' }} onClick={() => { setMenuOpen(false); onLogout(); }}>تسجيل الخروج</button>

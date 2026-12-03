@@ -11,8 +11,8 @@ const C = {
   bg: '#07091e',
   card: '#0d1129',
   border: '#1a1f3d',
-  teal: '#4E8D9C',
-  mint: '#EDF7BD',
+  teal: '#a798ef',
+  mint: '#e4bf75',
   gold: '#FFD700',
   text: '#e2eaf2',
   muted: '#7a96aa',
@@ -194,7 +194,7 @@ export default function AdminSuggestionsPage() {
               <thead>
                 <tr style={{ background: '#f8fafc', borderBottom: `2px solid ${C.teal}15` }}>
                   {['#', 'العنوان', 'المؤسسة', 'المحاضرة', 'رابط الفيديو', 'الحالة', 'التاريخ', 'إجراءات'].map(h => (
-                    <th key={h} style={{ padding: '14px 16px', textAlign: 'right', fontWeight: 700, fontSize: '0.83rem', color: '#281C59', whiteSpace: 'nowrap' }}>{h}</th>
+                    <th key={h} style={{ padding: '14px 16px', textAlign: 'right', fontWeight: 700, fontSize: '0.83rem', color: '#10121e', whiteSpace: 'nowrap' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -209,7 +209,7 @@ export default function AdminSuggestionsPage() {
                       background: i % 2 === 0 ? 'white' : '#f8fafc',
                     }}>
                       <td style={{ padding: '14px 16px', fontSize: '0.85rem', color: '#666', whiteSpace: 'nowrap' }}>#{s.id}</td>
-                      <td style={{ padding: '14px 16px', fontWeight: 700, color: '#281C59', fontSize: '0.88rem', maxWidth: 250 }}>
+                      <td style={{ padding: '14px 16px', fontWeight: 700, color: '#10121e', fontSize: '0.88rem', maxWidth: 250 }}>
                         <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.title}</div>
                         {s.description && (
                           <div style={{ fontSize: '0.75rem', color: '#888', marginTop: 3, fontWeight: 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

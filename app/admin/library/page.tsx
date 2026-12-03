@@ -8,14 +8,14 @@ import { uploadImage } from '@/lib/api';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const C = {
-  primary: '#281C59',
-  teal: '#4E8D9C',
-  green: '#85C79A',
-  mint: '#EDF7BD',
+  primary: '#10121e',
+  teal: '#a798ef',
+  green: '#71d5cf',
+  mint: '#e4bf75',
 };
 
 const CATEGORIES = [
-  { value: 'institution_book', label: 'كتب المؤسسات', color: '#85C79A' },
+  { value: 'institution_book', label: 'كتب المؤسسات', color: '#71d5cf' },
   { value: 'sector_book',      label: 'كتب القطاع',   color: '#FFD700' },
   { value: 'report',           label: 'تقارير',        color: '#FF9B4E' },
   { value: 'subscription',     label: 'اشتراكات',      color: '#C084FC' },

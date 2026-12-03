@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -8,10 +8,10 @@ import Image from 'next/image';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -25,8 +25,8 @@ const CATEGORY_LABELS: Record<string, string> = {
 const CATEGORY_COLORS: Record<string, string> = {
   announcement: '#FF9B4E',
   achievement: '#FFD700',
-  event: '#85C79A',
-  news: '#4E8D9C',
+  event: '#71d5cf',
+  news: '#a798ef',
   general: '#9ab0c0',
 };
 

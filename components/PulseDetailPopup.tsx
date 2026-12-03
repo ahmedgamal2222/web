@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -77,9 +77,9 @@ async function fetchPulseDetail(type: PulseUrlType, id: number): Promise<any> {
 }
 
 // ── ثوابت اللون ───────────────────────────────────────────────────────────────
-const TEAL  = '#4E8D9C';
-const MINT  = '#EDF7BD';
-const NAVY  = '#281C59';
+const TEAL  = '#a798ef';
+const MINT  = '#e4bf75';
+const NAVY  = '#10121e';
 const GOLD  = '#f5c842';
 
 // ════════════════════════════════════════════════════════════════

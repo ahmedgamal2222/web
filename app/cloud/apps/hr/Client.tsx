@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { teal:'#4E8D9C', navy:'#281C59', mint:'#EDF7BD', bg:'#080520' };
+const C = { teal:'#a798ef', navy:'#10121e', mint:'#e4bf75', bg:'#080520' };
 
 const LEAVE_TYPES = [
   { id:'annual',    label:'إجازة سنوية',    color:'#3b82f6' },

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -6,12 +6,12 @@ import { fetchLectures, createLecture, controlLectureStream, getCfUploadUrl, che
 import Link from 'next/link';
 
 const C = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
   live: '#ff4444',
-  recorded: '#4E8D9C',
+  recorded: '#a798ef',
 };
 
 interface Lecture {

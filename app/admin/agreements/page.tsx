@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
@@ -14,10 +14,10 @@ import {
 
 // ─── Colour palette ────────────────────────────────────────────
 const C = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
   live: '#ff4444',
   warning: '#f59e0b',
   success: '#22c55e',
@@ -272,13 +272,13 @@ function printAgreement(ag: Agreement) {
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
     * { font-family: 'Cairo', sans-serif; }
     body { margin: 40px; color: #1a1a2e; line-height: 1.8; }
-    h1 { font-size: 1.6rem; color: #281C59; border-bottom: 3px solid #4E8D9C; padding-bottom: 10px; text-align: center; }
+    h1 { font-size: 1.6rem; color: #10121e; border-bottom: 3px solid #a798ef; padding-bottom: 10px; text-align: center; }
     .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; background: #f8f9ff; padding: 16px; border-radius: 8px; }
     .meta-item { font-size: 0.9rem; }
-    .meta-item b { color: #4E8D9C; }
+    .meta-item b { color: #a798ef; }
     .terms { margin: 20px 0; }
-    .terms h2 { color: #281C59; font-size: 1.1rem; }
-    .term { padding: 8px 14px; margin: 6px 0; background: #f0f7f4; border-right: 3px solid #85C79A; border-radius: 4px; font-size: 0.92rem; }
+    .terms h2 { color: #10121e; font-size: 1.1rem; }
+    .term { padding: 8px 14px; margin: 6px 0; background: #f0f7f4; border-right: 3px solid #71d5cf; border-radius: 4px; font-size: 0.92rem; }
     .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
     .sig-box { border: 1px solid #ccc; border-radius: 8px; padding: 16px; text-align: center; }
     .sig-box img { max-width: 100%; height: 80px; object-fit: contain; }

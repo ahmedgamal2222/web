@@ -113,7 +113,7 @@ export default function AdsCreditsPage() {
   }, [user, selectedInstitution]);
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f172a', direction: 'rtl', fontFamily: "'Tajawal', sans-serif", padding: '2rem 1rem' }}>
+    <div style={{ minHeight: '100vh', background: '#0f172a', direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', sans-serif", padding: '2rem 1rem' }}>
       <div style={{ maxWidth: 800, margin: '0 auto' }}>
         <div style={{ marginBottom: '2rem' }}>
           <Link href="/admin/ads" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.9rem' }}>
@@ -219,7 +219,7 @@ export default function AdsCreditsPage() {
                 borderRadius: 12,
                 background: 'rgba(78, 141, 156, 0.1)',
                 border: '1px solid rgba(78, 141, 156, 0.3)',
-                color: '#4E8D9C',
+                color: '#a798ef',
                 fontSize: '0.9rem',
               }}>
                 ℹ️ يمكنك فقط تعبئة رصيد مؤسستك

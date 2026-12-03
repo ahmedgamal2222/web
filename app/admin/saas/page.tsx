@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const COLORS = { lightMint: '#EDF7BD', softGreen: '#85C79A', teal: '#4E8D9C', darkNavy: '#281C59' };
+const COLORS = { lightMint: '#e4bf75', softGreen: '#71d5cf', teal: '#a798ef', darkNavy: '#10121e' };
 
 const CATEGORIES = [
   { id: 'erp',          label: 'ERP',              icon: '🏭' },

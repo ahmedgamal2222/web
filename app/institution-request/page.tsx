@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -7,10 +7,10 @@ import Link from 'next/link';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
 };
 
 // ── Countries data ──────────────────────────────────────────────────────────────
@@ -194,12 +194,12 @@ export default function InstitutionRequestPage() {
         }}>
           <div style={{
             width: 80, height: 80,
-            background: 'linear-gradient(135deg,#4E8D9C,#281C59)',
+            background: 'linear-gradient(135deg,#a798ef,#10121e)',
             borderRadius: '50%', margin: '0 auto 24px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: '2.4rem',
           }}>🏛️</div>
-          <h2 style={{ color: '#EDF7BD', marginBottom: 16 }}>تم تقديم طلب الاعتماد!</h2>
+          <h2 style={{ color: '#e4bf75', marginBottom: 16 }}>تم تقديم طلب الاعتماد!</h2>
           <p style={{ color: '#8888aa', marginBottom: 12, lineHeight: 1.7 }}>
             سيتم مراجعة طلبك من قبل الإدارة والرد عليك في أقرب وقت ممكن.
           </p>
@@ -207,7 +207,7 @@ export default function InstitutionRequestPage() {
             background: 'rgba(78,141,156,0.1)',
             border: '1px solid rgba(78,141,156,0.3)',
             borderRadius: 12, padding: '14px 18px',
-            color: '#4E8D9C', fontSize: '0.88rem',
+            color: '#a798ef', fontSize: '0.88rem',
             lineHeight: 1.65, marginBottom: 28,
           }}>
             📧 عند الموافقة ستصلك رسالة بريدية تحتوي على <strong>كلمة مرور الشاشة الحضارية</strong> الخاصة بمؤسستك.
@@ -215,7 +215,7 @@ export default function InstitutionRequestPage() {
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
             <Link href="/my-institution-request" style={{
               display: 'inline-block', padding: '12px 24px',
-              background: 'linear-gradient(135deg,#4E8D9C,#281C59)',
+              background: 'linear-gradient(135deg,#a798ef,#10121e)',
               color: 'white', textDecoration: 'none',
               borderRadius: 40, fontWeight: 700, fontSize: '0.9rem',
             }}>
@@ -278,7 +278,7 @@ export default function InstitutionRequestPage() {
               lineHeight: 1.65,
             }}>
               ⚠️ <strong>بريدك الإلكتروني غير مُفعَّل.</strong> يجب التحقق من بريدك أولاً لتتمكن من تقديم طلب الاعتماد.
-              {' '}<Link href="/profile" style={{ color: '#4E8D9C', fontWeight: 700 }}>تفعيل البريد ←</Link>
+              {' '}<Link href="/profile" style={{ color: '#a798ef', fontWeight: 700 }}>تفعيل البريد ←</Link>
             </div>
           )}
 

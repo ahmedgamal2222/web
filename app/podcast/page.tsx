@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
@@ -8,10 +8,10 @@ import GalaxyLogo from '@/components/GalaxyLogo';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
   gold: '#FFD700',
   coral: '#FF6B6B',
 };
@@ -146,7 +146,7 @@ function AudioPlayer({ episode, onClose }: { episode: Episode; onClose: () => vo
   return (
     <div onClick={e => e.target === e.currentTarget && onClose()} style={{ position: 'fixed', inset: 0, zIndex: 999, background: 'rgba(0,0,0,0.88)', backdropFilter: 'blur(16px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: 20 }}>
       <div style={{ background: 'linear-gradient(145deg, #1a1240, #0f0a2e)', border: '1px solid rgba(255,107,107,0.2)', borderRadius: 28, maxWidth: 700, width: '100%', boxShadow: '0 -16px 80px rgba(255,107,107,0.1), 0 32px 100px rgba(0,0,0,0.75)', overflow: 'hidden' }}>
-        <div style={{ height: 4, background: 'linear-gradient(90deg, #FF6B6B, #C084FC, #4E8D9C)' }} />
+        <div style={{ height: 4, background: 'linear-gradient(90deg, #FF6B6B, #C084FC, #a798ef)' }} />
 
         <div style={{ padding: '28px 32px 32px' }}>
           {/* Episode Info */}
@@ -162,7 +162,7 @@ function AudioPlayer({ episode, onClose }: { episode: Episode; onClose: () => vo
                 {episode.duration && <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>⏱ {formatDuration(episode.duration)}</span>}
               </div>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 900, color: '#fff', margin: '0 0 6px', lineHeight: 1.3 }}>{episode.title}</h3>
-              {episode.guest_name && <p style={{ fontSize: '0.85rem', color: '#4E8D9C', margin: 0, fontWeight: 600 }}>🎤 {episode.guest_name}</p>}
+              {episode.guest_name && <p style={{ fontSize: '0.85rem', color: '#a798ef', margin: 0, fontWeight: 600 }}>🎤 {episode.guest_name}</p>}
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
                 <span style={{ fontSize: '0.78rem', color: '#4b5563' }}>▶ {episode.plays} استماع</span>
               </div>
@@ -254,7 +254,7 @@ function VideoPlayer({ episode, onClose }: { episode: Episode; onClose: () => vo
       style={{ position: 'fixed', inset: 0, zIndex: 999, background: 'rgba(0,0,0,0.92)', backdropFilter: 'blur(20px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}
     >
       <div style={{ background: 'linear-gradient(145deg, #1a1240, #0f0a2e)', border: '1px solid rgba(192,132,252,0.25)', borderRadius: 24, maxWidth: 900, width: '100%', overflow: 'hidden', boxShadow: '0 24px 80px rgba(192,132,252,0.15), 0 0 120px rgba(0,0,0,0.8)' }}>
-        <div style={{ height: 4, background: 'linear-gradient(90deg, #C084FC, #FF6B6B, #4E8D9C)' }} />
+        <div style={{ height: 4, background: 'linear-gradient(90deg, #C084FC, #FF6B6B, #a798ef)' }} />
 
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '18px 24px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>

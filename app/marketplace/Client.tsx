@@ -1,10 +1,10 @@
-﻿'use client';
+'use client';
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import GalaxyLogo from '@/components/GalaxyLogo';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { mint: '#EDF7BD', green: '#85C79A', teal: '#4E8D9C', navy: '#281C59' };
+const C = { mint: '#e4bf75', green: '#71d5cf', teal: '#a798ef', navy: '#10121e' };
 
 function getSessionId() {
   if (typeof window !== 'undefined') return localStorage.getItem('sessionId') || '';
@@ -20,10 +20,10 @@ const NAV_LINKS = [
 
 const CATEGORIES = [
   { key:'all',      label:'Ø§Ù„ÙƒÙ„',            icon:'ðŸŒ', color:C.teal,   desc:'' },
-  { key:'service',  label:'Ø§Ù„Ø®Ø¯Ù…Ø§Øª',          icon:'âš™ï¸', color:'#85C79A', desc:'Ø®Ø¯Ù…Ø§Øª Ù…Ø¤Ø³Ø³ÙŠØ© Ù…ØªÙ†ÙˆØ¹Ø©' },
-  { key:'program',  label:'Ø§Ù„Ø¨Ø±Ø§Ù…Ø¬',           icon:'ðŸ“‹', color:'#4E8D9C', desc:'Ø¨Ø±Ø§Ù…Ø¬ ÙˆØ£Ù†Ø´Ø·Ø© Ù…Ù†Ø¸Ù…Ø©' },
+  { key:'service',  label:'Ø§Ù„Ø®Ø¯Ù…Ø§Øª',          icon:'âš™ï¸', color:'#71d5cf', desc:'Ø®Ø¯Ù…Ø§Øª Ù…Ø¤Ø³Ø³ÙŠØ© Ù…ØªÙ†ÙˆØ¹Ø©' },
+  { key:'program',  label:'Ø§Ù„Ø¨Ø±Ø§Ù…Ø¬',           icon:'ðŸ“‹', color:'#a798ef', desc:'Ø¨Ø±Ø§Ù…Ø¬ ÙˆØ£Ù†Ø´Ø·Ø© Ù…Ù†Ø¸Ù…Ø©' },
   { key:'subscription',label:'Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª',    icon:'ðŸ”„', color:'#B47FE6', desc:'Ø§Ø´ØªØ±Ø§ÙƒØ§Øª Ø¯ÙˆØ±ÙŠØ©' },
-  { key:'digital_product',label:'Ù…Ù†ØªØ¬Ø§Øª Ø±Ù‚Ù…ÙŠØ©',icon:'ðŸ’¾', color:'#EDF7BD', desc:'Ù…Ù„ÙØ§Øª ÙˆØ£Ø¯ÙˆØ§Øª Ø±Ù‚Ù…ÙŠØ©' },
+  { key:'digital_product',label:'Ù…Ù†ØªØ¬Ø§Øª Ø±Ù‚Ù…ÙŠØ©',icon:'ðŸ’¾', color:'#e4bf75', desc:'Ù…Ù„ÙØ§Øª ÙˆØ£Ø¯ÙˆØ§Øª Ø±Ù‚Ù…ÙŠØ©' },
   { key:'course',   label:'Ø§Ù„Ø¯ÙˆØ±Ø§Øª',           icon:'ðŸŽ“', color:'#FFD700', desc:'Ø¯ÙˆØ±Ø§Øª ØªØ¯Ø±ÙŠØ¨ÙŠØ© ÙˆØªØ¹Ù„ÙŠÙ…ÙŠØ©' },
   { key:'tool',     label:'Ø§Ù„Ø£Ø¯ÙˆØ§Øª',            icon:'ðŸ› ï¸', color:'#FF9B4E', desc:'' },
 ];

@@ -10,9 +10,9 @@ const COLORS = {
   bg: '#0a0618',
   card: '#13103a',
   border: 'rgba(78,141,156,0.20)',
-  teal: '#4E8D9C',
-  mint: '#EDF7BD',
-  navy: '#281C59',
+  teal: '#a798ef',
+  mint: '#e4bf75',
+  navy: '#10121e',
   gold: '#f5c842',
 };
 
@@ -23,7 +23,7 @@ const TYPE_LABELS: Record<string, string> = {
 
 const STATUS_CONFIG = {
   pending:  { label: 'قيد المراجعة', color: '#f5c842', bg: 'rgba(245,200,66,0.12)', icon: '⏳' },
-  approved: { label: 'مُعتمد',       color: '#85C79A', bg: 'rgba(133,199,154,0.12)', icon: '✅' },
+  approved: { label: 'مُعتمد',       color: '#71d5cf', bg: 'rgba(133,199,154,0.12)', icon: '✅' },
   rejected: { label: 'مرفوض',        color: '#f87171', bg: 'rgba(248,113,113,0.12)', icon: '❌' },
 } as const;
 
@@ -50,7 +50,7 @@ function RequestCard({ req }: { req: MyInstitutionRequest }) {
   return (
     <div style={{
       background: COLORS.card,
-      border: `1px solid ${req.status === 'approved' ? '#85C79A33' : COLORS.border}`,
+      border: `1px solid ${req.status === 'approved' ? '#71d5cf33' : COLORS.border}`,
       borderRadius: 16,
       padding: '24px 26px',
       display: 'flex',
@@ -115,7 +115,7 @@ function RequestCard({ req }: { req: MyInstitutionRequest }) {
           border: '1px solid rgba(133,199,154,0.2)',
           borderRadius: 10,
           padding: '10px 14px',
-          color: '#85C79A',
+          color: '#71d5cf',
           fontSize: '0.84rem',
           display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap',
         }}>
@@ -171,7 +171,7 @@ function Sidebar({ requests }: { requests: MyInstitutionRequest[] }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {[
           { label: 'قيد المراجعة', count: pending,  color: '#f5c842' },
-          { label: 'مُعتمد',       count: approved, color: '#85C79A' },
+          { label: 'مُعتمد',       count: approved, color: '#71d5cf' },
           { label: 'مرفوض',        count: rejected, color: '#f87171' },
         ].map(item => (
           <div key={item.label} style={{
@@ -314,7 +314,7 @@ export default function MyInstitutionRequestClient() {
                 style={{
                   background: resendState === 'sent' ? 'rgba(133,199,154,0.2)' : 'rgba(245,200,66,0.15)',
                   border: '1px solid rgba(245,200,66,0.4)',
-                  color: resendState === 'sent' ? '#85C79A' : '#f5c842',
+                  color: resendState === 'sent' ? '#71d5cf' : '#f5c842',
                   padding: '8px 18px',
                   borderRadius: 20,
                   cursor: resendState === 'idle' ? 'pointer' : 'default',

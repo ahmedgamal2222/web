@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import GalaxyLogo from '@/components/GalaxyLogo';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { mint: '#EDF7BD', green: '#85C79A', teal: '#4E8D9C', navy: '#281C59', bg: '#080520' };
+const C = { mint: '#e4bf75', green: '#71d5cf', teal: '#a798ef', navy: '#10121e', bg: '#080520' };
 
 const NAV_LINKS = [
   { href: '/pulse',       label: '💫 نبض المجرة' },
@@ -41,9 +41,9 @@ export default function AppNavBar({ activePage }: AppNavBarProps) {
   return (
     <>
       <style>{`
-        * { font-family: 'Tajawal', sans-serif !important; }
+        * { font-family: 'Alexandria', 'Tajawal', sans-serif !important; }
         .appnav-link { transition: all .18s; }
-        .appnav-link:hover { color: #4fc3f7 !important; }
+        .appnav-link:hover { color: #a798ef !important; }
         @media (max-width: 768px) {
           .appnav-desktop { display: none !important; }
           .appnav-mobile-btn { display: flex !important; }
@@ -57,7 +57,7 @@ export default function AppNavBar({ activePage }: AppNavBarProps) {
         background: 'rgba(8,5,32,.96)', backdropFilter: 'blur(24px)',
         borderBottom: '1px solid rgba(78,141,156,.2)',
         boxShadow: '0 2px 32px rgba(0,0,0,0.5)',
-        fontFamily: "'Tajawal', sans-serif",
+        fontFamily: "'Alexandria', 'Tajawal', sans-serif",
       }}>
         <GalaxyLogo />
 

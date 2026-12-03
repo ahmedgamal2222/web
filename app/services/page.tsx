@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState,useMemo } from 'react';
 import Link from 'next/link';
@@ -7,10 +7,10 @@ import GalaxyLogo from '@/components/GalaxyLogo';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
 };
 
 interface Service {
@@ -170,7 +170,7 @@ export default function ServicesPage() {
                 whiteSpace: 'nowrap',
               }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLAnchorElement).style.color = '#EDF7BD';
+                (e.currentTarget as HTMLAnchorElement).style.color = '#e4bf75';
                 (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(237,247,189,0.25)';
                 (e.currentTarget as HTMLAnchorElement).style.background = 'rgba(237,247,189,0.06)';
               }}
@@ -293,7 +293,7 @@ export default function ServicesPage() {
               boxShadow: '0 4px 16px rgba(40,28,89,0.08)',
             }}>
               <span style={{ fontSize: '4rem' }}>🔍</span>
-              <h3 style={{ color: '#281C59', margin: '20px 0 8px', fontSize: '1.3rem', fontWeight: 700 }}>لا توجد خدمات</h3>
+              <h3 style={{ color: '#10121e', margin: '20px 0 8px', fontSize: '1.3rem', fontWeight: 700 }}>لا توجد خدمات</h3>
               <p style={{ color: '#888', fontSize: '1rem', marginBottom: 24 }}>حاول تغيير معايير البحث أو أضف خدمة جديدة</p>
               <Link href="/services/create" className="btn-primary" style={{ textDecoration: 'none', padding: '12px 28px' }}>
                 إضافة خدمة جديدة
@@ -315,7 +315,7 @@ export default function ServicesPage() {
                 padding: '9px 22px',
                 background: 'white',
                 borderRadius: 10,
-                color: '#281C59',
+                color: '#10121e',
                 fontWeight: 700,
                 fontSize: '0.95rem',
                 boxShadow: '0 2px 8px rgba(40,28,89,0.1)',
@@ -434,7 +434,7 @@ function ServiceCard({ service }: { service: Service }) {
         {/* محتوى البطاقة */}
         <div style={{ padding: '22px 24px' }}>
           <h3 style={{
-            color: '#281C59',
+            color: '#10121e',
             fontSize: '1.1rem',
             fontWeight: 700,
             marginBottom: 10,
@@ -471,14 +471,14 @@ function ServiceCard({ service }: { service: Service }) {
           }}>
             <div style={{
               width: 34, height: 34, borderRadius: '50%',
-              background: 'linear-gradient(135deg, #4E8D9C, #281C59)',
+              background: 'linear-gradient(135deg, #a798ef, #10121e)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               color: 'white', fontSize: '0.9rem', fontWeight: 700, flexShrink: 0,
             }}>
               {service.provider_name_ar?.charAt(0) || service.provider_name?.charAt(0) || '?'}
             </div>
             <div>
-              <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#281C59' }}>
+              <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#10121e' }}>
                 {service.provider_name_ar || service.provider_name || 'مقدم خدمة'}
               </div>
               {service.institution_name && (
@@ -492,7 +492,7 @@ function ServiceCard({ service }: { service: Service }) {
           {/* السعر والتقييم */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
             <div>
-              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#4E8D9C' }}>
+              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#a798ef' }}>
                 {service.price} {service.currency}
               </div>
               <div style={{ fontSize: '0.82rem', color: '#888', marginTop: 2 }}>
@@ -505,7 +505,7 @@ function ServiceCard({ service }: { service: Service }) {
               padding: '6px 12px', borderRadius: 20,
             }}>
               <span style={{ color: '#FFD700' }}>⭐</span>
-              <span style={{ fontWeight: 700, color: '#281C59', fontSize: '0.95rem' }}>
+              <span style={{ fontWeight: 700, color: '#10121e', fontSize: '0.95rem' }}>
                 {service.rating > 0 ? service.rating.toFixed(1) : 'جديد'}
               </span>
               {service.reviews_count > 0 && (
@@ -542,9 +542,9 @@ function ServiceCard({ service }: { service: Service }) {
 const paginationButtonStyle = (disabled: boolean) => ({
   padding: '9px 18px',
   borderRadius: 10,
-  border: `2px solid #4E8D9C`,
-  background: disabled ? 'transparent' : '#4E8D9C',
-  color: disabled ? '#4E8D9C' : 'white',
+  border: `2px solid #a798ef`,
+  background: disabled ? 'transparent' : '#a798ef',
+  color: disabled ? '#a798ef' : 'white',
   cursor: disabled ? 'default' : 'pointer',
   fontSize: '1rem',
   fontWeight: 600,

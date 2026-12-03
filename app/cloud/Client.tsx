@@ -17,10 +17,10 @@ const CATEGORY_ROUTES: Record<string, string> = {
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
   bg: '#080520',
 };
 
@@ -116,7 +116,7 @@ export default function CloudClient() {
   return (
     <div style={{ minHeight: '100vh', background: COLORS.bg, fontFamily: 'Cairo, sans-serif', direction: 'rtl' }}>
       {/* ─── Nav ─── */}
-      <header style={{ position:'sticky',top:0,zIndex:50,height:72,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 32px',background:'rgba(8,5,32,0.96)',backdropFilter:'blur(24px)',borderBottom:`1px solid ${COLORS.teal}30`,boxShadow:'0 2px 32px rgba(0,0,0,0.5)',fontFamily:"'Tajawal', sans-serif" }}>
+      <header style={{ position:'sticky',top:0,zIndex:50,height:72,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 32px',background:'rgba(8,5,32,0.96)',backdropFilter:'blur(24px)',borderBottom:`1px solid ${COLORS.teal}30`,boxShadow:'0 2px 32px rgba(0,0,0,0.5)',fontFamily:"'Alexandria', 'Tajawal', sans-serif" }}>
         <GalaxyLogo />
         <nav style={{ display:'flex',gap:6 }}>
           {CLOUD_NAV.map(l=>(

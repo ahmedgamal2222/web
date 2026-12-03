@@ -1,10 +1,10 @@
-﻿'use client';
+'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { teal: '#4E8D9C', navy: '#281C59', mint: '#EDF7BD', green: '#85C79A', bg: '#080520', card: '#10103a' };
+const C = { teal: '#a798ef', navy: '#10121e', mint: '#e4bf75', green: '#71d5cf', bg: '#080520', card: '#10103a' };
 const PUBLIC_BASE = 'https://hadmaj.com';
 
 // ─── Block type registry ─────────────────────────────────────────────────────
@@ -50,9 +50,9 @@ const STATUS_LABELS: Record<string, { label: string; color: string }> = {
 function blankBlock(type: BlockTypeId): any {
   const base: any = { type };
   switch (type) {
-    case 'hero':     return { ...base, title: 'عنوانك الرئيسي', subtitle: 'وصف قصير وجذاب لخدمتك', buttonLabel: 'ابدأ الآن', buttonUrl: '#', bgGradient: 'linear-gradient(135deg,#080520 0%,#0f0a3a 50%,#4E8D9C22 100%)', minHeight: 60, align: 'center' };
+    case 'hero':     return { ...base, title: 'عنوانك الرئيسي', subtitle: 'وصف قصير وجذاب لخدمتك', buttonLabel: 'ابدأ الآن', buttonUrl: '#', bgGradient: 'linear-gradient(135deg,#080520 0%,#0f0a3a 50%,#a798ef22 100%)', minHeight: 60, align: 'center' };
     case 'text':     return { ...base, title: '', text: 'نص الفقرة هنا...', align: 'center', fontSize: 17 };
-    case 'cta':      return { ...base, title: 'جاهز للانطلاق؟', subtitle: '', buttonLabel: 'سجل الآن', buttonUrl: '#', buttonColor: '#4E8D9C', btnStyle: 'filled', bgColor: '#1a1a4a' };
+    case 'cta':      return { ...base, title: 'جاهز للانطلاق؟', subtitle: '', buttonLabel: 'سجل الآن', buttonUrl: '#', buttonColor: '#a798ef', btnStyle: 'filled', bgColor: '#1a1a4a' };
     case 'features': return { ...base, title: 'لماذا نحن؟', columns: 3, items: [{ icon: '⚡', title: 'سريع', text: 'أداء لا مثيل له' }, { icon: '🔒', title: 'آمن', text: 'حماية كاملة لبياناتك' }, { icon: '🎨', title: 'جميل', text: 'تصميم عصري احترافي' }] };
     case 'image':    return { ...base, imageUrl: '', title: '', imageHeight: 400, objectFit: 'cover', borderRadius: 0 };
     case 'video':    return { ...base, videoUrl: '', title: '', autoplay: false };
@@ -416,7 +416,7 @@ function BlockEditor({ block, blockIdx, bt, onChange, addItem, updateItem, remov
   const ColPicker = ({ label, k }: { label: string; k: string }) => (
     <Row label={label}>
       <div style={{ display: 'flex', gap: 7, alignItems: 'center' }}>
-        <input type="color" value={block[k] || '#4E8D9C'} onChange={e => onChange({ [k]: e.target.value })} style={{ width: 34, height: 28, border: 'none', borderRadius: 5, cursor: 'pointer', padding: 2, background: 'none' }} />
+        <input type="color" value={block[k] || '#a798ef'} onChange={e => onChange({ [k]: e.target.value })} style={{ width: 34, height: 28, border: 'none', borderRadius: 5, cursor: 'pointer', padding: 2, background: 'none' }} />
         <input value={block[k] || ''} onChange={e => onChange({ [k]: e.target.value })} placeholder="#hex / rgba" style={{ ...isSt, flex: 1 }} />
       </div>
     </Row>
@@ -428,7 +428,7 @@ function BlockEditor({ block, blockIdx, bt, onChange, addItem, updateItem, remov
       </select>
     </Row>
   );
-  const Sec = (t: string) => <div style={{ fontSize: '.68rem', fontWeight: 800, color: bt?.color || '#4E8D9C', textTransform: 'uppercase', letterSpacing: '.1em', marginBottom: 8, marginTop: 13, paddingBottom: 4, borderBottom: `1px solid ${bt?.color || '#4E8D9C'}28` }}>{t}</div>;
+  const Sec = (t: string) => <div style={{ fontSize: '.68rem', fontWeight: 800, color: bt?.color || '#a798ef', textTransform: 'uppercase', letterSpacing: '.1em', marginBottom: 8, marginTop: 13, paddingBottom: 4, borderBottom: `1px solid ${bt?.color || '#a798ef'}28` }}>{t}</div>;
   const numRange = (label: string, k: string, min: number, max: number, step = 1) => (
     <Row label={`${label}: ${block[k] ?? min}`}>
       <input type="range" min={min} max={max} step={step} value={block[k] ?? min} onChange={e => onChange({ [k]: Number(e.target.value) })} style={{ width: '100%', accentColor: bt?.color || C.teal }} />
@@ -654,7 +654,7 @@ function PagePreview({ blocks, title }: { blocks: any[]; title: string }) {
   return (
     <div style={{ minHeight: '100vh', background: '#080520', fontFamily: 'Cairo,sans-serif', direction: 'rtl', color: '#fff' }}>
       <div style={{ height: 38, background: 'rgba(8,5,32,.95)', borderBottom: '1px solid rgba(78,141,156,.18)', display: 'flex', alignItems: 'center', padding: '0 18px' }}>
-        <span style={{ color: '#EDF7BD', fontSize: '.78rem', fontWeight: 700 }}>✦ معاينة — {title}</span>
+        <span style={{ color: '#e4bf75', fontSize: '.78rem', fontWeight: 700 }}>✦ معاينة — {title}</span>
       </div>
       {blocks.length === 0 && <div style={{ textAlign: 'center', padding: '80px 20px', color: '#64748b' }}>لا يوجد محتوى للمعاينة</div>}
       {blocks.map((block, i) => <PreviewBlock key={i} block={block} />)}
@@ -663,7 +663,7 @@ function PagePreview({ blocks, title }: { blocks: any[]; title: string }) {
 }
 
 function PreviewBlock({ block }: { block: any }) {
-  const T = { teal: '#4E8D9C', navy: '#281C59', mint: '#EDF7BD', green: '#85C79A' };
+  const T = { teal: '#a798ef', navy: '#10121e', mint: '#e4bf75', green: '#71d5cf' };
 
   if (block.type === 'hero') return (
     <div style={{ minHeight: `${block.minHeight || 60}vh`, display: 'flex', flexDirection: 'column', alignItems: block.align === 'right' ? 'flex-end' : block.align === 'left' ? 'flex-start' : 'center', justifyContent: 'center', textAlign: (block.align || 'center') as any, padding: '80px 40px', background: block.bgGradient || `linear-gradient(135deg,#080520 0%,#0f0a3a 50%,${T.teal}22 100%)`, position: 'relative', overflow: 'hidden' }}>
@@ -829,7 +829,7 @@ function FaqItem({ item, teal, green }: { item: any; teal: string; green: string
 function LiveFormBlock({ block }: { block: any }) {
   const [vals, setVals] = useState<Record<string, any>>({});
   const [sent, setSent] = useState(false);
-  const T = { teal: '#4E8D9C', navy: '#281C59', green: '#85C79A' };
+  const T = { teal: '#a798ef', navy: '#10121e', green: '#71d5cf' };
   const ff: any[] = block.formFields || [];
   const fldS: React.CSSProperties = { width: '100%', padding: '12px 14px', borderRadius: 10, border: '1px solid rgba(255,255,255,.14)', background: 'rgba(255,255,255,.055)', color: '#fff', outline: 'none', fontFamily: 'Cairo,sans-serif', fontSize: '.95rem', boxSizing: 'border-box' };
 

@@ -48,7 +48,7 @@ export default function EventsPage() {
         </div>
 
         {loading ? (
-          <div style={{ textAlign: 'center', padding: 60, color: '#4E8D9C' }}>جاري التحميل...</div>
+          <div style={{ textAlign: 'center', padding: 60, color: '#a798ef' }}>جاري التحميل...</div>
         ) : events.length === 0 ? (
           <div style={{ textAlign: 'center', padding: 60, background: 'white', borderRadius: 20, color: '#888' }}>
             <div style={{ fontSize: '3rem', marginBottom: 12 }}>📭</div>

@@ -13,7 +13,7 @@ interface SupportIconProps {
 export default function SupportIcon({
   size = 48,
   color = '#6366F1',
-  secondaryColor = '#4E8D9C',
+  secondaryColor = '#a798ef',
   className,
   style,
 }: SupportIconProps) {

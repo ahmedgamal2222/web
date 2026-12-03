@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -8,18 +8,18 @@ import GalaxyLogo from '@/components/GalaxyLogo';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
 };
 
 const CATEGORIES = [
   { value: 'all', label: 'جميع المواضيع', icon: '🌐', color: COLORS.teal },
   { value: 'success_story', label: 'قصص النجاح', icon: '🌟', color: '#FFD700' },
-  { value: 'experience', label: 'التجارب', icon: '🔬', color: '#85C79A' },
+  { value: 'experience', label: 'التجارب', icon: '🔬', color: '#71d5cf' },
   { value: 'challenge', label: 'التحديات', icon: '⚡', color: '#FF6B6B' },
-  { value: 'solution', label: 'الحلول', icon: '💡', color: '#4E8D9C' },
+  { value: 'solution', label: 'الحلول', icon: '💡', color: '#a798ef' },
   { value: 'general', label: 'نقاش عام', icon: '💬', color: '#C084FC' },
 ];
 
@@ -27,7 +27,7 @@ const CAT_LABEL: Record<string, string> = {
   success_story: 'قصة نجاح', experience: 'تجربة', challenge: 'تحدي', solution: 'حل', general: 'نقاش',
 };
 const CAT_COLOR: Record<string, string> = {
-  success_story: '#FFD700', experience: '#85C79A', challenge: '#FF6B6B', solution: '#4E8D9C', general: '#C084FC',
+  success_story: '#FFD700', experience: '#71d5cf', challenge: '#FF6B6B', solution: '#a798ef', general: '#C084FC',
 };
 
 interface Thread {
@@ -171,7 +171,7 @@ function ThreadModal({ threadId, onClose }: { threadId: number; onClose: () => v
 
               {replies.length > 0 && (
                 <div style={{ marginBottom: 24 }}>
-                  <h4 style={{ fontSize: '0.85rem', fontWeight: 700, color: '#4E8D9C', marginBottom: 14, textTransform: 'uppercase', letterSpacing: '0.08em' }}>الردود ({replies.length})</h4>
+                  <h4 style={{ fontSize: '0.85rem', fontWeight: 700, color: '#a798ef', marginBottom: 14, textTransform: 'uppercase', letterSpacing: '0.08em' }}>الردود ({replies.length})</h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                     {replies.map(reply => (
                       <div key={reply.id} style={{ background: 'rgba(255,255,255,0.035)', borderRadius: 14, padding: '14px 18px', border: '1px solid rgba(255,255,255,0.06)' }}>
@@ -179,7 +179,7 @@ function ThreadModal({ threadId, onClose }: { threadId: number; onClose: () => v
                           <Avatar name={reply.author_name_ar || reply.author_name} avatarUrl={reply.avatar_url} size={28} />
                           <div>
                             <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#e2e8f0' }}>{reply.author_name_ar || reply.author_name || 'مجهول'}</div>
-                            {reply.institution_name_ar && <div style={{ fontSize: '0.72rem', color: '#4E8D9C' }}>{reply.institution_name_ar}</div>}
+                            {reply.institution_name_ar && <div style={{ fontSize: '0.72rem', color: '#a798ef' }}>{reply.institution_name_ar}</div>}
                           </div>
                           <span style={{ marginRight: 'auto', fontSize: '0.72rem', color: '#4b5563' }}>{timeAgo(reply.created_at)}</span>
                         </div>
@@ -193,7 +193,7 @@ function ThreadModal({ threadId, onClose }: { threadId: number; onClose: () => v
 
             {/* Reply Form */}
             <div style={{ padding: '16px 28px 24px', borderTop: '1px solid rgba(255,255,255,0.06)', flexShrink: 0 }}>
-              {success && <div style={{ background: 'rgba(133,199,154,0.1)', border: '1px solid rgba(133,199,154,0.3)', borderRadius: 10, padding: '10px 16px', marginBottom: 12, color: '#85C79A', fontSize: '0.85rem' }}>✓ تم إضافة ردك بنجاح</div>}
+              {success && <div style={{ background: 'rgba(133,199,154,0.1)', border: '1px solid rgba(133,199,154,0.3)', borderRadius: 10, padding: '10px 16px', marginBottom: 12, color: '#71d5cf', fontSize: '0.85rem' }}>✓ تم إضافة ردك بنجاح</div>}
               <form onSubmit={submitReply} style={{ display: 'flex', gap: 10 }}>
                 <textarea
                   value={replyText}
@@ -244,7 +244,7 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
   return (
     <div onClick={e => e.target === e.currentTarget && onClose()} style={{ position: 'fixed', inset: 0, zIndex: 999, background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(14px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
       <div style={{ background: 'linear-gradient(145deg, #1a1240, #0f0a2e)', border: '1px solid rgba(78,141,156,0.3)', borderRadius: 24, maxWidth: 620, width: '100%', boxShadow: '0 32px 100px rgba(0,0,0,0.75)' }}>
-        <div style={{ height: 4, background: 'linear-gradient(90deg, #4E8D9C, #85C79A)', borderRadius: '24px 24px 0 0' }} />
+        <div style={{ height: 4, background: 'linear-gradient(90deg, #a798ef, #71d5cf)', borderRadius: '24px 24px 0 0' }} />
         <div style={{ padding: '28px 32px 32px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
             <h3 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#fff', margin: 0 }}>موضوع جديد</h3>
@@ -253,20 +253,20 @@ function CreateModal({ onClose, onCreated }: { onClose: () => void; onCreated: (
           {error && <div style={{ background: 'rgba(229,57,53,0.1)', border: '1px solid rgba(229,57,53,0.3)', borderRadius: 10, padding: '10px 16px', marginBottom: 16, color: '#ff6b6b', fontSize: '0.85rem' }}>{error}</div>}
           <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', color: '#4E8D9C', fontWeight: 700, marginBottom: 6 }}>التصنيف</label>
+              <label style={{ display: 'block', fontSize: '0.82rem', color: '#a798ef', fontWeight: 700, marginBottom: 6 }}>التصنيف</label>
               <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} style={{ width: '100%', padding: '12px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(78,141,156,0.3)', borderRadius: 12, color: '#fff', fontFamily: "'Cairo', sans-serif", fontSize: '0.9rem', outline: 'none' }}>
                 {CATEGORIES.filter(c => c.value !== 'all').map(c => <option key={c.value} value={c.value} style={{ background: '#1a1240' }}>{c.icon} {c.label}</option>)}
               </select>
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', color: '#4E8D9C', fontWeight: 700, marginBottom: 6 }}>عنوان الموضوع</label>
+              <label style={{ display: 'block', fontSize: '0.82rem', color: '#a798ef', fontWeight: 700, marginBottom: 6 }}>عنوان الموضوع</label>
               <input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} placeholder="اكتب عنواناً واضحاً ومعبّراً..." style={{ width: '100%', padding: '12px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(78,141,156,0.3)', borderRadius: 12, color: '#fff', fontFamily: "'Cairo', sans-serif", fontSize: '0.9rem', outline: 'none' }} />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', color: '#4E8D9C', fontWeight: 700, marginBottom: 6 }}>المحتوى</label>
+              <label style={{ display: 'block', fontSize: '0.82rem', color: '#a798ef', fontWeight: 700, marginBottom: 6 }}>المحتوى</label>
               <textarea value={form.content} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} placeholder="شارك تجربتك أو أطرح سؤالك بتفصيل كافٍ..." rows={6} style={{ width: '100%', padding: '12px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(78,141,156,0.3)', borderRadius: 12, color: '#fff', fontFamily: "'Cairo', sans-serif", fontSize: '0.9rem', outline: 'none', resize: 'vertical' }} />
             </div>
-            <button type="submit" disabled={submitting} style={{ padding: '14px 24px', background: submitting ? 'rgba(78,141,156,0.3)' : 'linear-gradient(135deg, #4E8D9C, #85C79A)', border: 'none', borderRadius: 14, cursor: submitting ? 'not-allowed' : 'pointer', color: '#1a1240', fontWeight: 800, fontSize: '0.95rem', fontFamily: "'Cairo', sans-serif", boxShadow: '0 8px 24px rgba(78,141,156,0.35)' }}>
+            <button type="submit" disabled={submitting} style={{ padding: '14px 24px', background: submitting ? 'rgba(78,141,156,0.3)' : 'linear-gradient(135deg, #a798ef, #71d5cf)', border: 'none', borderRadius: 14, cursor: submitting ? 'not-allowed' : 'pointer', color: '#1a1240', fontWeight: 800, fontSize: '0.95rem', fontFamily: "'Cairo', sans-serif", boxShadow: '0 8px 24px rgba(78,141,156,0.35)' }}>
               {submitting ? '...جارٍ النشر' : '✦ نشر الموضوع'}
             </button>
           </form>
@@ -328,7 +328,7 @@ export default function ForumPage() {
             { href: '/forum', label: 'المنتدى', active: true },
             { href: '/podcast', label: 'البودكاست' },
           ] as Array<{ href: string; label: string; active?: boolean }>).map(link => (
-            <Link key={link.href} href={link.href} style={{ padding: '8px 16px', borderRadius: 24, textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600, color: link.active ? '#fff' : '#9ca3af', background: link.active ? 'linear-gradient(135deg, #4E8D9C, #85C79A)' : 'transparent', border: link.active ? 'none' : '1px solid rgba(255,255,255,0.06)', transition: 'all 0.2s' }}>{link.label}</Link>
+            <Link key={link.href} href={link.href} style={{ padding: '8px 16px', borderRadius: 24, textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600, color: link.active ? '#fff' : '#9ca3af', background: link.active ? 'linear-gradient(135deg, #a798ef, #71d5cf)' : 'transparent', border: link.active ? 'none' : '1px solid rgba(255,255,255,0.06)', transition: 'all 0.2s' }}>{link.label}</Link>
           ))}
         </nav>
       </header>
@@ -340,7 +340,7 @@ export default function ForumPage() {
             <span style={{ fontSize: '1.2rem' }}>💬</span>
             <span style={{ fontSize: '0.85rem', color: '#C084FC', fontWeight: 700, letterSpacing: '0.1em' }}>GALAXY FORUM</span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)', fontWeight: 900, lineHeight: 1.1, margin: '0 0 16px', background: 'linear-gradient(135deg, #fff 0%, #EDF7BD 40%, #C084FC 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)', fontWeight: 900, lineHeight: 1.1, margin: '0 0 16px', background: 'linear-gradient(135deg, #fff 0%, #e4bf75 40%, #C084FC 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             منتدى المجرة الحضارية
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#64748b', maxWidth: 520, margin: '0 auto', lineHeight: 1.8 }}>

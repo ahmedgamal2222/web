@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
@@ -9,16 +9,16 @@ import GalaxyLogo from '@/components/GalaxyLogo';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
   darkCard: '#1e1650',
 };
 
 const CATEGORIES = [
   { value: 'all', label: 'Ø§Ù„ÙƒÙ„', icon: 'ðŸ“š', color: COLORS.teal },
-  { value: 'institution_book', label: 'ÙƒØªØ¨ Ø§Ù„Ù…Ø¤Ø³Ø³Ø§Øª', icon: 'ðŸ›ï¸', color: '#85C79A' },
+  { value: 'institution_book', label: 'ÙƒØªØ¨ Ø§Ù„Ù…Ø¤Ø³Ø³Ø§Øª', icon: 'ðŸ›ï¸', color: '#71d5cf' },
   { value: 'sector_book', label: 'ÙƒØªØ¨ Ø§Ù„Ù‚Ø·Ø§Ø¹ Ø§Ù„Ø­Ø¶Ø§Ø±ÙŠ', icon: 'ðŸŒŸ', color: '#FFD700' },
   { value: 'report', label: 'Ø§Ù„ØªÙ‚Ø§Ø±ÙŠØ±', icon: 'ðŸ“Š', color: '#FF9B4E' },
   { value: 'subscription', label: 'Ø§Ø´ØªØ±Ø§ÙƒØ§Øª Ø®Ø§Ø±Ø¬ÙŠØ©', icon: 'ðŸ”—', color: '#C084FC' },
@@ -32,7 +32,7 @@ const CATEGORY_LABEL: Record<string, string> = {
 };
 
 const CATEGORY_COLOR: Record<string, string> = {
-  institution_book: '#85C79A',
+  institution_book: '#71d5cf',
   sector_book: '#FFD700',
   report: '#FF9B4E',
   subscription: '#C084FC',
@@ -125,7 +125,7 @@ function BookCard({ book, onClick }: { book: Book; onClick: () => void }) {
             {CATEGORY_LABEL[book.category] || book.category}
           </span>
           {book.is_free ? (
-            <span style={{ background: 'rgba(133,199,154,0.15)', color: '#85C79A', padding: '3px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700 }}>Ù…Ø¬Ø§Ù†ÙŠ</span>
+            <span style={{ background: 'rgba(133,199,154,0.15)', color: '#71d5cf', padding: '3px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700 }}>Ù…Ø¬Ø§Ù†ÙŠ</span>
           ) : (
             <span style={{ background: 'rgba(255,155,78,0.15)', color: '#FF9B4E', padding: '3px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700 }}>Ø§Ø´ØªØ±Ø§Ùƒ</span>
           )}
@@ -184,7 +184,7 @@ function BookModal({ book, onClose }: { book: Book; onClose: () => void }) {
                   {CATEGORY_LABEL[book.category] || book.category}
                 </span>
                 {book.is_free ? (
-                  <span style={{ background: 'rgba(133,199,154,0.2)', color: '#85C79A', padding: '4px 14px', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700 }}>Ù…Ø¬Ø§Ù†ÙŠ</span>
+                  <span style={{ background: 'rgba(133,199,154,0.2)', color: '#71d5cf', padding: '4px 14px', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700 }}>Ù…Ø¬Ø§Ù†ÙŠ</span>
                 ) : (
                   <span style={{ background: 'rgba(255,155,78,0.2)', color: '#FF9B4E', padding: '4px 14px', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700 }}>Ø§Ø´ØªØ±Ø§Ùƒ Ù…Ø·Ù„ÙˆØ¨</span>
                 )}
@@ -202,7 +202,7 @@ function BookModal({ book, onClose }: { book: Book; onClose: () => void }) {
               { label: 'Ø§Ù„ØµÙØ­Ø§Øª', value: book.pages ? `${book.pages} ØµÙØ­Ø©` : 'â€”' },
             ].map(item => (
               <div key={item.label} style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 12, padding: '12px 16px', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.72rem', color: '#4E8D9C', fontWeight: 700, marginBottom: 4 }}>{item.label}</div>
+                <div style={{ fontSize: '0.72rem', color: '#a798ef', fontWeight: 700, marginBottom: 4 }}>{item.label}</div>
                 <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#e2e8f0' }}>{item.value}</div>
               </div>
             ))}
@@ -224,7 +224,7 @@ function BookModal({ book, onClose }: { book: Book; onClose: () => void }) {
           {tags.length > 0 && (
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
               {tags.map(tag => (
-                <span key={tag} style={{ background: 'rgba(133,199,154,0.1)', color: '#85C79A', padding: '4px 12px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 600 }}>#{tag}</span>
+                <span key={tag} style={{ background: 'rgba(133,199,154,0.1)', color: '#71d5cf', padding: '4px 12px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 600 }}>#{tag}</span>
               ))}
             </div>
           )}
@@ -233,7 +233,7 @@ function BookModal({ book, onClose }: { book: Book; onClose: () => void }) {
             {(book.file_url || book.external_url) && (
               <button
                 onClick={handleDownload}
-                style={{ flex: 1, padding: '14px 24px', background: `linear-gradient(135deg, ${catColor}, #85C79A)`, border: 'none', borderRadius: 14, cursor: 'pointer', color: '#1a1240', fontSize: '0.95rem', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: `0 8px 24px ${catColor}40`, transition: 'all 0.2s' }}
+                style={{ flex: 1, padding: '14px 24px', background: `linear-gradient(135deg, ${catColor}, #71d5cf)`, border: 'none', borderRadius: 14, cursor: 'pointer', color: '#1a1240', fontSize: '0.95rem', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: `0 8px 24px ${catColor}40`, transition: 'all 0.2s' }}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 {book.file_url ? 'ØªØ­Ù…ÙŠÙ„ Ø§Ù„ÙƒØªØ§Ø¨' : 'ÙØªØ­ Ø§Ù„Ø±Ø§Ø¨Ø·'}
@@ -395,7 +395,7 @@ export default function LibraryPage() {
             { href: '/forum', label: 'Ø§Ù„Ù…Ù†ØªØ¯Ù‰' },
             { href: '/podcast', label: 'Ø§Ù„Ø¨ÙˆØ¯ÙƒØ§Ø³Øª' },
           ] as Array<{ href: string; label: string; active?: boolean }>).map(link => (
-            <Link key={link.href} href={link.href} style={{ padding: '8px 16px', borderRadius: 24, textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600, color: link.active ? '#fff' : '#9ca3af', background: link.active ? 'linear-gradient(135deg, #4E8D9C, #85C79A)' : 'transparent', border: link.active ? 'none' : '1px solid rgba(255,255,255,0.06)', transition: 'all 0.2s' }}>{link.label}</Link>
+            <Link key={link.href} href={link.href} style={{ padding: '8px 16px', borderRadius: 24, textDecoration: 'none', fontSize: '0.85rem', fontWeight: 600, color: link.active ? '#fff' : '#9ca3af', background: link.active ? 'linear-gradient(135deg, #a798ef, #71d5cf)' : 'transparent', border: link.active ? 'none' : '1px solid rgba(255,255,255,0.06)', transition: 'all 0.2s' }}>{link.label}</Link>
           ))}
         </nav>
       </header>
@@ -407,7 +407,7 @@ export default function LibraryPage() {
             <span style={{ fontSize: '1.2rem' }}>ðŸ“š</span>
             <span style={{ fontSize: '0.85rem', color: COLORS.teal, fontWeight: 700, letterSpacing: '0.1em' }}>GALAXY LIBRARY</span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)', fontWeight: 900, lineHeight: 1.1, margin: '0 0 16px', background: 'linear-gradient(135deg, #fff 0%, #EDF7BD 40%, #85C79A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)', fontWeight: 900, lineHeight: 1.1, margin: '0 0 16px', background: 'linear-gradient(135deg, #fff 0%, #e4bf75 40%, #71d5cf 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             Ù…ÙƒØªØ¨Ø© Ø§Ù„Ù…Ø¬Ø±Ø© Ø§Ù„Ø­Ø¶Ø§Ø±ÙŠØ©
           </h1>
           <p style={{ fontSize: '1.1rem', color: '#64748b', maxWidth: 560, margin: '0 auto', lineHeight: 1.8 }}>
@@ -654,7 +654,7 @@ export default function LibraryPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', background: 'rgba(133,199,154,0.08)', border: '1px solid rgba(133,199,154,0.3)', borderRadius: 12 }}>
                           <span style={{ fontSize: '1.5rem' }}>âœ…</span>
                           <div style={{ flex: 1, overflow: 'hidden' }}>
-                            <div style={{ fontWeight: 700, color: '#85C79A', fontSize: '0.85rem' }}>ØªÙ… Ø§Ù„Ø±ÙØ¹ Ø¨Ù†Ø¬Ø§Ø­</div>
+                            <div style={{ fontWeight: 700, color: '#71d5cf', fontSize: '0.85rem' }}>ØªÙ… Ø§Ù„Ø±ÙØ¹ Ø¨Ù†Ø¬Ø§Ø­</div>
                             <div style={{ fontSize: '0.72rem', color: '#4ade80', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{createForm.file_url}</div>
                           </div>
                           <button type="button" onClick={() => { setPdfUpload({ file: null, progress: 0, uploading: false }); setCreateForm(p => ({ ...p, file_url: '' })); }} style={{ padding: '4px 12px', borderRadius: 20, border: '1px solid rgba(239,68,68,0.4)', background: 'rgba(239,68,68,0.1)', color: '#f87171', fontSize: '0.75rem', cursor: 'pointer', whiteSpace: 'nowrap' }}>ØªØºÙŠÙŠØ±</button>
@@ -714,7 +714,7 @@ export default function LibraryPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                           {coverUpload.preview && <img src={coverUpload.preview} alt="ØºÙ„Ø§Ù" style={{ width: 64, height: 90, objectFit: 'cover', borderRadius: 8, border: '2px solid rgba(133,199,154,0.4)', flexShrink: 0 }} />}
                           <div style={{ flex: 1, padding: '12px 14px', background: 'rgba(133,199,154,0.08)', border: '1px solid rgba(133,199,154,0.3)', borderRadius: 12 }}>
-                            <div style={{ fontWeight: 700, color: '#85C79A', fontSize: '0.85rem', marginBottom: 4 }}>âœ… ØªÙ… Ø±ÙØ¹ Ø§Ù„ØºÙ„Ø§Ù</div>
+                            <div style={{ fontWeight: 700, color: '#71d5cf', fontSize: '0.85rem', marginBottom: 4 }}>âœ… ØªÙ… Ø±ÙØ¹ Ø§Ù„ØºÙ„Ø§Ù</div>
                             <div style={{ fontSize: '0.72rem', color: '#4ade80', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{createForm.cover_url}</div>
                             <button type="button" onClick={() => { setCoverUpload({ file: null, progress: 0, uploading: false, preview: '' }); setCreateForm(p => ({ ...p, cover_url: '' })); }} style={{ marginTop: 8, padding: '3px 12px', borderRadius: 20, border: '1px solid rgba(239,68,68,0.4)', background: 'rgba(239,68,68,0.1)', color: '#f87171', fontSize: '0.75rem', cursor: 'pointer' }}>ØªØºÙŠÙŠØ±</button>
                           </div>

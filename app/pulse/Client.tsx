@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
@@ -12,10 +12,10 @@ const COLORS = {
   card: '#13103a',
   cardHover: '#1a1650',
   border: 'rgba(78,141,156,0.20)',
-  teal: '#4E8D9C',
-  mint: '#EDF7BD',
-  green: '#85C79A',
-  navy: '#281C59',
+  teal: '#a798ef',
+  mint: '#e4bf75',
+  green: '#71d5cf',
+  navy: '#10121e',
   gold: '#f5c842',
   featured: '#1c1840',
 };
@@ -330,13 +330,13 @@ export default function PulseClient() {
               <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
                 <defs>
                   <radialGradient id="rg_pulse" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#EDF7BD" />
-                    <stop offset="42%" stopColor="#85C79A" />
-                    <stop offset="100%" stopColor="#4E8D9C" />
+                    <stop offset="0%" stopColor="#e4bf75" />
+                    <stop offset="42%" stopColor="#71d5cf" />
+                    <stop offset="100%" stopColor="#a798ef" />
                   </radialGradient>
                   <radialGradient id="rg_halo_pulse" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#4E8D9C" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="#4E8D9C" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#a798ef" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#a798ef" stopOpacity="0" />
                   </radialGradient>
                   <filter id="f_glow_pulse" x="-60%" y="-60%" width="220%" height="220%">
                     <feGaussianBlur stdDeviation="2.8" result="b"/>
@@ -344,8 +344,8 @@ export default function PulseClient() {
                   </filter>
                 </defs>
                 <circle cx="27" cy="27" r="26" fill="url(#rg_halo_pulse)" />
-                <ellipse cx="27" cy="27" rx="24.5" ry="9.5" stroke="#4E8D9C" strokeWidth="0.85" strokeDasharray="4 3" fill="none" opacity="0.6" transform="rotate(-22 27 27)" />
-                <ellipse cx="27" cy="27" rx="18" ry="6.5" stroke="#85C79A" strokeWidth="0.65" strokeDasharray="2 4" fill="none" opacity="0.45" transform="rotate(40 27 27)" />
+                <ellipse cx="27" cy="27" rx="24.5" ry="9.5" stroke="#a798ef" strokeWidth="0.85" strokeDasharray="4 3" fill="none" opacity="0.6" transform="rotate(-22 27 27)" />
+                <ellipse cx="27" cy="27" rx="18" ry="6.5" stroke="#71d5cf" strokeWidth="0.65" strokeDasharray="2 4" fill="none" opacity="0.45" transform="rotate(40 27 27)" />
                 <path d="M27 7.5 L29.8 18.5 L41.5 20.5 L33 29 L35.5 41 L27 34.5 L18.5 41 L21 29 L12.5 20.5 L24.2 18.5 Z" fill="url(#rg_pulse)" filter="url(#f_glow_pulse)" />
                 <circle cx="27" cy="27" r="3.4" fill="white" opacity="0.92" />
                 <circle cx="25.2" cy="25.2" r="1.2" fill="white" opacity="0.5" />
@@ -354,7 +354,7 @@ export default function PulseClient() {
             <div>
               <div style={{
                 fontSize: '1.4rem', fontWeight: 800, lineHeight: 1.2, letterSpacing: '1px',
-                background: 'linear-gradient(90deg, #4fc3f7, #ffffff, #7c4dff)',
+                background: 'linear-gradient(90deg, #a798ef, #ffffff, #71d5cf)',
                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
               }}>
                 المجرة الحضارية
@@ -395,7 +395,7 @@ export default function PulseClient() {
                   whiteSpace: 'nowrap',
                 }}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = '#EDF7BD';
+                  (e.currentTarget as HTMLAnchorElement).style.color = '#e4bf75';
                   (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(237,247,189,0.25)';
                   (e.currentTarget as HTMLAnchorElement).style.background = 'rgba(237,247,189,0.06)';
                 }}

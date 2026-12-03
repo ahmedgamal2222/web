@@ -1,10 +1,10 @@
-﻿'use client';
+'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import GalaxyLogo from '@/components/GalaxyLogo';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { mint: '#EDF7BD', green: '#85C79A', teal: '#4E8D9C', navy: '#281C59' };
+const C = { mint: '#e4bf75', green: '#71d5cf', teal: '#a798ef', navy: '#10121e' };
 
 function getSessionId() {
   if (typeof window !== 'undefined') return localStorage.getItem('sessionId') || '';
@@ -20,18 +20,18 @@ const NAV_LINKS = [
 
 const CATEGORIES: Record<string, { label:string; icon:string; color:string }> = {
   all:           { label:'Ø§Ù„ÙƒÙ„', icon:'ðŸŒ', color: C.teal },
-  social:        { label:'Ø§Ø¬ØªÙ…Ø§Ø¹ÙŠØ©', icon:'ðŸ¤', color:'#85C79A' },
+  social:        { label:'Ø§Ø¬ØªÙ…Ø§Ø¹ÙŠØ©', icon:'ðŸ¤', color:'#71d5cf' },
   cultural:      { label:'Ø«Ù‚Ø§ÙÙŠØ©', icon:'ðŸŽ­', color:'#FFD700' },
-  educational:   { label:'ØªØ¹Ù„ÙŠÙ…ÙŠØ©', icon:'ðŸ“š', color:'#4E8D9C' },
+  educational:   { label:'ØªØ¹Ù„ÙŠÙ…ÙŠØ©', icon:'ðŸ“š', color:'#a798ef' },
   charitable:    { label:'Ø®ÙŠØ±ÙŠØ©', icon:'â¤ï¸', color:'#FF8BA0' },
   environmental: { label:'Ø¨ÙŠØ¦ÙŠØ©', icon:'ðŸŒ¿', color:'#6DBF67' },
   media:         { label:'Ø¥Ø¹Ù„Ø§Ù…ÙŠØ©', icon:'ðŸ“¡', color:'#B47FE6' },
-  general:       { label:'Ø¹Ø§Ù…Ø©', icon:'â­', color:'#EDF7BD' },
+  general:       { label:'Ø¹Ø§Ù…Ø©', icon:'â­', color:'#e4bf75' },
 };
 
 const STATUS_LABELS: Record<string, { label:string; color:string }> = {
-  open:      { label:'Ù…ÙØªÙˆØ­Ø©', color:'#85C79A' },
-  active:    { label:'Ù†Ø´Ø·Ø©', color:'#4E8D9C' },
+  open:      { label:'Ù…ÙØªÙˆØ­Ø©', color:'#71d5cf' },
+  active:    { label:'Ù†Ø´Ø·Ø©', color:'#a798ef' },
   completed: { label:'Ù…ÙƒØªÙ…Ù„Ø©', color:'#9ab0c0' },
   cancelled: { label:'Ù…Ù„ØºØ§Ø©', color:'#ff8080' },
 };
@@ -144,7 +144,7 @@ export default function CampaignsPage() {
         <div style={{ display:'flex',gap:12,marginBottom:32,flexWrap:'wrap',alignItems:'center' }}>
           {/* Search */}
           <div style={{ flex:1,minWidth:220,position:'relative' }}>
-            <span style={{ position:'absolute',right:14,top:'50%',transform:'translateY(-50%)',color:'#4E8D9C',fontSize:'1rem',pointerEvents:'none' }}>ðŸ”</span>
+            <span style={{ position:'absolute',right:14,top:'50%',transform:'translateY(-50%)',color:'#a798ef',fontSize:'1rem',pointerEvents:'none' }}>ðŸ”</span>
             <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Ø§Ø¨Ø­Ø« Ø¹Ù† Ø­Ù…Ù„Ø©..."
               style={{ width:'100%',padding:'10px 42px 10px 16px',borderRadius:24,border:'1px solid rgba(78,141,156,.3)',background:'rgba(78,141,156,.07)',color:'#e8f4f8',fontSize:'.9rem',fontFamily:"'Cairo',sans-serif",outline:'none',boxSizing:'border-box' }}/>
           </div>

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { cloneElement, useEffect, useState } from 'react';
 import type { ReactElement } from 'react';
@@ -9,10 +9,10 @@ import SupportIcon from '@/components/SupportIcon';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
 };
 const C = COLORS;
 
@@ -216,8 +216,8 @@ function FinancialSection({ data, loading }: { data: any; loading: boolean }) {
   };
 
   const typeColors: Record<string, string> = {
-    free_grant: '#4E8D9C',
-    purchase: '#85C79A',
+    free_grant: '#a798ef',
+    purchase: '#71d5cf',
     ad_spend: '#ef4444',
     credit_add: '#22c55e',
     refund: '#f59e0b',
@@ -475,7 +475,7 @@ function FinancialSection({ data, loading }: { data: any; loading: boolean }) {
           title="المكتبة"
           value="📚"
           icon="📚"
-          color="#4E8D9C"
+          color="#a798ef"
           link="/admin/library"
         />
         <StatCard
@@ -551,7 +551,7 @@ function FinancialSection({ data, loading }: { data: any; loading: boolean }) {
         <StatCard
           title="تذاكر الدعم"
           value="🎫"
-          icon={<SupportIcon size={32} color="#6366F1" secondaryColor="#4E8D9C" />}
+          icon={<SupportIcon size={32} color="#6366F1" secondaryColor="#a798ef" />}
           color="#6366F1"
           link="/admin/support"
         />

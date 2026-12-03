@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
       justifyContent: 'center',
       padding: '20px',
       direction: 'rtl',
-      fontFamily: "'Tajawal', 'Cairo', sans-serif",
+      fontFamily: "'Alexandria', 'Tajawal', 'Cairo', sans-serif",
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -49,8 +49,8 @@ export default function ForgotPasswordPage() {
           radial-gradient(1px 1px at 72% 14%, rgba(255,255,255,0.4) 0%, transparent 100%),
           radial-gradient(1.5px 1.5px at 42% 68%, rgba(255,255,255,0.45) 0%, transparent 100%),
           radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.35) 0%, transparent 100%),
-          radial-gradient(2px 2px at 92% 35%, rgba(79,195,247,0.5) 0%, transparent 100%),
-          radial-gradient(2px 2px at 18% 90%, rgba(124,77,255,0.4) 0%, transparent 100%)
+          radial-gradient(2px 2px at 92% 35%, rgba(167,152,239,0.5) 0%, transparent 100%),
+          radial-gradient(2px 2px at 18% 90%, rgba(113,213,207,0.4) 0%, transparent 100%)
         `,
       }} />
 
@@ -59,8 +59,8 @@ export default function ForgotPasswordPage() {
         maxWidth: 440,
         background: 'linear-gradient(160deg, rgba(18,22,56,0.97) 0%, rgba(10,14,36,0.98) 100%)',
         borderRadius: 28,
-        border: '1px solid rgba(79,195,247,0.18)',
-        boxShadow: '0 0 60px rgba(79,195,247,0.08), 0 30px 80px rgba(0,0,0,0.7)',
+        border: '1px solid rgba(167,152,239,0.18)',
+        boxShadow: '0 0 60px rgba(167,152,239,0.08), 0 30px 80px rgba(0,0,0,0.7)',
         padding: 'clamp(32px, 6vw, 52px)',
         backdropFilter: 'blur(24px)',
         position: 'relative',
@@ -69,7 +69,7 @@ export default function ForgotPasswordPage() {
         <div style={{ textAlign: 'center', marginBottom: 36 }}>
           <div style={{
             width: 68, height: 68,
-            background: 'linear-gradient(135deg, #EDF7BD, #85C79A, #4E8D9C)',
+            background: 'linear-gradient(135deg, #e4bf75, #71d5cf, #a798ef)',
             borderRadius: '50%',
             margin: '0 auto 18px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -80,7 +80,7 @@ export default function ForgotPasswordPage() {
           </div>
           <h1 style={{
             fontSize: '1.5rem', fontWeight: 800, margin: '0 0 6px',
-            background: 'linear-gradient(90deg, #7dd8ff, #e8f4fd, #b48fff)',
+            background: 'linear-gradient(90deg, #c9bdf5, #e8f4fd, #71d5cf)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
           }}>
@@ -94,7 +94,7 @@ export default function ForgotPasswordPage() {
         {sent ? (
           <div style={{ textAlign: 'center' }}>
             <div style={{ fontSize: '3.5rem', marginBottom: 16 }}>📧</div>
-            <h2 style={{ color: '#EDF7BD', fontSize: '1.2rem', fontWeight: 800, marginBottom: 12 }}>
+            <h2 style={{ color: '#e4bf75', fontSize: '1.2rem', fontWeight: 800, marginBottom: 12 }}>
               تم الإرسال!
             </h2>
             <p style={{ color: 'rgba(200,220,240,0.75)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: 28 }}>
@@ -107,7 +107,7 @@ export default function ForgotPasswordPage() {
               display: 'block',
               textAlign: 'center',
               padding: '13px',
-              background: 'linear-gradient(135deg, #4fc3f7 0%, #7c4dff 100%)',
+              background: 'linear-gradient(135deg, #a798ef 0%, #71d5cf 100%)',
               borderRadius: 14,
               color: '#fff',
               fontWeight: 800,
@@ -145,7 +145,7 @@ export default function ForgotPasswordPage() {
                 <span style={{
                   position: 'absolute', top: '50%', right: 14,
                   transform: 'translateY(-50%)',
-                  fontSize: '1rem', color: 'rgba(79,195,247,0.6)',
+                  fontSize: '1rem', color: 'rgba(167,152,239,0.6)',
                   pointerEvents: 'none',
                 }}>
                   ✉
@@ -161,7 +161,7 @@ export default function ForgotPasswordPage() {
                     width: '100%', boxSizing: 'border-box',
                     padding: '13px 42px 13px 16px',
                     background: 'rgba(255,255,255,0.05)',
-                    border: '1.5px solid rgba(79,195,247,0.2)',
+                    border: '1.5px solid rgba(167,152,239,0.2)',
                     borderRadius: 12,
                     color: '#e8f4fd',
                     fontSize: '0.97rem',
@@ -169,11 +169,11 @@ export default function ForgotPasswordPage() {
                     direction: 'ltr', textAlign: 'right',
                   }}
                   onFocus={e => {
-                    e.currentTarget.style.borderColor = 'rgba(79,195,247,0.65)';
-                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(79,195,247,0.12)';
+                    e.currentTarget.style.borderColor = 'rgba(167,152,239,0.65)';
+                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(167,152,239,0.12)';
                   }}
                   onBlur={e => {
-                    e.currentTarget.style.borderColor = 'rgba(79,195,247,0.2)';
+                    e.currentTarget.style.borderColor = 'rgba(167,152,239,0.2)';
                     e.currentTarget.style.boxShadow = 'none';
                   }}
                 />
@@ -188,15 +188,15 @@ export default function ForgotPasswordPage() {
                 width: '100%',
                 padding: '14px',
                 background: loading
-                  ? 'rgba(79,195,247,0.25)'
-                  : 'linear-gradient(135deg, #4fc3f7 0%, #7c4dff 100%)',
+                  ? 'rgba(167,152,239,0.25)'
+                  : 'linear-gradient(135deg, #a798ef 0%, #71d5cf 100%)',
                 border: 'none',
                 borderRadius: 14,
                 color: '#fff',
                 fontSize: '1.02rem',
                 fontWeight: 800,
                 cursor: loading ? 'not-allowed' : 'pointer',
-                boxShadow: loading ? 'none' : '0 4px 22px rgba(79,195,247,0.35)',
+                boxShadow: loading ? 'none' : '0 4px 22px rgba(167,152,239,0.35)',
               }}
             >
               {loading ? 'جاري الإرسال…' : 'إرسال رابط الاسترداد'}

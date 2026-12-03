@@ -6,10 +6,10 @@ import Link from 'next/link';
 import { fetchInstitutions, API_BASE } from '@/lib/api';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
 };
 
 export default function RegisterPage() {

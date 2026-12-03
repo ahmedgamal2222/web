@@ -127,10 +127,10 @@ export default function MajarraEventBanner() {
                 <circle cx="32" cy="32" r="12" fill="url(#mjl-core)" />
                 <g className="mjl-orbit mjl-orbit--a">
                   <ellipse cx="32" cy="32" rx="26" ry="11.5" stroke="url(#mjl-gold)" strokeWidth="1.4" opacity="0.9" />
-                  <circle cx="58" cy="32" r="2.4" fill="#EDF7BD" />
+                  <circle cx="58" cy="32" r="2.4" fill="#e4bf75" />
                 </g>
                 <g className="mjl-orbit mjl-orbit--b">
-                  <ellipse cx="32" cy="32" rx="24" ry="10.5" stroke="#85C79A" strokeWidth="1.1" opacity="0.6" transform="rotate(60 32 32)" />
+                  <ellipse cx="32" cy="32" rx="24" ry="10.5" stroke="#71d5cf" strokeWidth="1.1" opacity="0.6" transform="rotate(60 32 32)" />
                   <circle cx="32" cy="8" r="1.9" fill="#FFD700" />
                 </g>
                 <path
@@ -211,7 +211,7 @@ const BANNER_CSS = `
     z-index: 45;
     width: min(890px, calc(100vw - 48px));
     direction: rtl;
-    font-family: 'Cairo', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Cairo', 'Alexandria', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
     animation: mjlDrop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
@@ -379,8 +379,8 @@ const BANNER_CSS = `
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #85C79A;
-    box-shadow: 0 0 8px #85C79A;
+    background: #71d5cf;
+    box-shadow: 0 0 8px #71d5cf;
     animation: mjlBlink 1.8s ease-in-out infinite;
   }
 
@@ -420,7 +420,7 @@ const BANNER_CSS = `
     line-height: 1.6;
   }
 
-  .mjl-meta b { color: #EDF7BD; font-weight: 800; }
+  .mjl-meta b { color: #e4bf75; font-weight: 800; }
   .mjl-sep { color: rgba(133,199,154,0.65); }
 
   /* ---------- العدّاد التنازلي ---------- */
@@ -471,7 +471,7 @@ const BANNER_CSS = `
     border-radius: 999px;
     background: rgba(133,199,154,0.16);
     border: 1px solid rgba(133,199,154,0.45);
-    color: #EDF7BD;
+    color: #e4bf75;
     font-size: 0.72rem;
     font-weight: 800;
     white-space: nowrap;
@@ -578,7 +578,7 @@ const BANNER_CSS = `
     text-decoration: none;
     background: linear-gradient(135deg, rgba(17,14,48,0.96), rgba(8,9,28,0.96));
     border: 1px solid rgba(255,215,0,0.35);
-    color: #EDF7BD;
+    color: #e4bf75;
     font-size: 0.78rem;
     font-weight: 700;
     white-space: nowrap;

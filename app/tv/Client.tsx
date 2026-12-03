@@ -5,9 +5,9 @@ import { useRouter } from 'next/navigation';
 import { screenConnect } from '@/lib/api';
 
 // ── ثوابت البصريات ────────────────────────────────────────────
-const TEAL  = '#4E8D9C';
-const MINT  = '#EDF7BD';
-const NAVY  = '#281C59';
+const TEAL  = '#a798ef';
+const MINT  = '#e4bf75';
+const NAVY  = '#10121e';
 const GOLD  = '#f5c842';
 const BG    = '#0a0618';
 
@@ -203,7 +203,7 @@ export default function TVClient() {
               display: 'inline-block',
               animation: 'blink 2s ease-in-out infinite',
             }} />
-            <span style={{ color: '#4E8D9C', fontSize: '0.72rem', fontWeight: 600 }}>
+            <span style={{ color: '#a798ef', fontSize: '0.72rem', fontWeight: 600 }}>
               متصل بشبكة المجرة
             </span>
           </div>

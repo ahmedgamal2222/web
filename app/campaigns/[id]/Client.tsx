@@ -4,7 +4,7 @@ import Link from 'next/link';
 import GalaxyLogo from '@/components/GalaxyLogo';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { mint: '#EDF7BD', green: '#85C79A', teal: '#4E8D9C', navy: '#281C59' };
+const C = { mint: '#e4bf75', green: '#71d5cf', teal: '#a798ef', navy: '#10121e' };
 
 function getSessionId() {
   if (typeof window !== 'undefined') return localStorage.getItem('sessionId') || '';
@@ -12,13 +12,13 @@ function getSessionId() {
 }
 
 const CATEGORIES: Record<string,{label:string;icon:string;color:string}> = {
-  social:{label:'اجتماعية',icon:'🤝',color:'#85C79A'},cultural:{label:'ثقافية',icon:'🎭',color:'#FFD700'},
-  educational:{label:'تعليمية',icon:'📚',color:'#4E8D9C'},charitable:{label:'خيرية',icon:'❤️',color:'#FF8BA0'},
+  social:{label:'اجتماعية',icon:'🤝',color:'#71d5cf'},cultural:{label:'ثقافية',icon:'🎭',color:'#FFD700'},
+  educational:{label:'تعليمية',icon:'📚',color:'#a798ef'},charitable:{label:'خيرية',icon:'❤️',color:'#FF8BA0'},
   environmental:{label:'بيئية',icon:'🌿',color:'#6DBF67'},media:{label:'إعلامية',icon:'📡',color:'#B47FE6'},
-  general:{label:'عامة',icon:'⭐',color:'#EDF7BD'},
+  general:{label:'عامة',icon:'⭐',color:'#e4bf75'},
 };
 const STATUS_LABELS: Record<string,{label:string;color:string}> = {
-  open:{label:'🟢 مفتوحة',color:'#85C79A'},active:{label:'🔵 نشطة',color:'#4E8D9C'},
+  open:{label:'🟢 مفتوحة',color:'#71d5cf'},active:{label:'🔵 نشطة',color:'#a798ef'},
   completed:{label:'✅ مكتملة',color:'#9ab0c0'},cancelled:{label:'🔴 ملغاة',color:'#ff8080'},
 };
 

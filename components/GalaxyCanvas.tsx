@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
@@ -348,7 +348,7 @@ export default function GalaxyCanvas({
       const p = starPositions[i];
       iPos[i*3] = p.x; iPos[i*3+1] = p.y; iPos[i*3+2] = p.z;
 
-      _tmpCol.set(star.color || '#4fc3f7');
+      _tmpCol.set(star.color || '#a798ef');
       iCol[i*3] = _tmpCol.r; iCol[i*3+1] = _tmpCol.g; iCol[i*3+2] = _tmpCol.b;
 
       const rf   = i / Math.max(N - 1, 1);
@@ -535,10 +535,10 @@ export default function GalaxyCanvas({
         edges.add(key);
         const pB = starPositions[j];
         lineVerts.push(pA.x, pA.y, pA.z);
-        const cA = new THREE.Color(star.color || '#4fc3f7');
+        const cA = new THREE.Color(star.color || '#a798ef');
         lineColors.push(cA.r, cA.g, cA.b);
         lineVerts.push(pB.x, pB.y, pB.z);
-        const cB = new THREE.Color(sortedStars[j].color || '#4fc3f7');
+        const cB = new THREE.Color(sortedStars[j].color || '#a798ef');
         lineColors.push(cB.r, cB.g, cB.b);
       });
     });
@@ -657,7 +657,7 @@ raycaster.params.Points!.threshold = Math.max(4, sph.radius * 0.012);
           //   default: 'مؤسسة'
           // }[s.type] || 'مؤسسة');
           // tooltipRef.current.innerHTML = `
-          //   <strong style="color:${s.color||'#4fc3f7'};display:block;margin-bottom:4px">${s.name_ar || s.name}</strong>
+          //   <strong style="color:${s.color||'#a798ef'};display:block;margin-bottom:4px">${s.name_ar || s.name}</strong>
           //   <span style="display:block;font-size:0.75rem;color:#8aa4bc">${typeAr}</span>
           //   ${location ? `<span style="display:block;font-size:0.75rem;color:#8aa4bc">📍 ${location}</span>` : ''}
           // `;
@@ -922,14 +922,14 @@ renderer.domElement.addEventListener('touchend', onTouchEndClick, { passive: fal
           position: 'absolute',
           zIndex: 20,
           background: 'rgba(10,20,50,0.92)',
-          border: '1px solid rgba(79,195,247,0.4)',
+          border: '1px solid rgba(167,152,239,0.4)',
           borderRadius: 10,
           padding: '10px 14px',
           pointerEvents: 'none',
           backdropFilter: 'blur(10px)',
           boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
           direction: 'rtl',
-          fontFamily: "'Tajawal', sans-serif",
+          fontFamily: "'Alexandria', 'Tajawal', sans-serif",
           fontSize: '0.85rem',
           maxWidth: 185,
           lineHeight: 1.6,
@@ -949,7 +949,7 @@ renderer.domElement.addEventListener('touchend', onTouchEndClick, { passive: fal
           borderRadius: 24,
           padding: '6px 18px',
           color: '#e8f4ff',
-          fontFamily: "'Tajawal', sans-serif",
+          fontFamily: "'Alexandria', 'Tajawal', sans-serif",
           fontSize: '0.92rem',
           fontWeight: 700,
           whiteSpace: 'nowrap',

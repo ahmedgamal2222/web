@@ -37,7 +37,7 @@ export default function PublicFormClient() {
   const [email, setEmail]             = useState('');
 
   // Theming from form settings
-  const [accentColor, setAccentColor] = useState('#4E8D9C');
+  const [accentColor, setAccentColor] = useState('#a798ef');
   const [bgColor, setBgColor]         = useState('#080520');
   const [cardBg, setCardBg]           = useState('#10103a');
   const [successMsg, setSuccessMsg]   = useState('تم إرسال النموذج بنجاح، شكراً لك!');

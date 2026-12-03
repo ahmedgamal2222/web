@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { lightMint: '#EDF7BD', softGreen: '#85C79A', teal: '#4E8D9C', darkNavy: '#281C59', bg: '#07091e', card: '#0d1129', border: '#1a1f3d', textMain: '#e2e8f0', textMuted: '#94a3b8', green: '#85C79A', danger: '#ff6b6b', warning: '#f59e0b' };
+const C = { lightMint: '#e4bf75', softGreen: '#71d5cf', teal: '#a798ef', darkNavy: '#10121e', bg: '#07091e', card: '#0d1129', border: '#1a1f3d', textMain: '#e2e8f0', textMuted: '#94a3b8', green: '#71d5cf', danger: '#ff6b6b', warning: '#f59e0b' };
 
 const STATUS_MAP: Record<string, { label: string; color: string; bg: string }> = {
   open: { label: 'مفتوحة', color: '#3b82f6', bg: 'rgba(59,130,246,0.12)' },

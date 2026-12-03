@@ -12,7 +12,7 @@ const C = {
   bg: '#07091e',
   card: '#0d1129',
   border: '#1a1f3d',
-  teal: '#4E8D9C',
+  teal: '#a798ef',
   gold: '#FFD700',
   text: '#e2eaf2',
   muted: '#7a96aa',
@@ -49,7 +49,7 @@ export default function AdminSettingsPage() {
     site_tagline: '',
     logo_url: '',
     primary_color: '#FFD700',
-    secondary_color: '#4E8D9C',
+    secondary_color: '#a798ef',
     background_color: '#0a0a1a',
     text_color: '#e2eaf2',
     footer_text: '© 2026 المجرة الحضارية',
@@ -86,7 +86,7 @@ export default function AdminSettingsPage() {
           site_tagline: data.settings.site_tagline || '',
           logo_url: data.settings.logo_url || '',
           primary_color: data.settings.primary_color || '#FFD700',
-          secondary_color: data.settings.secondary_color || '#4E8D9C',
+          secondary_color: data.settings.secondary_color || '#a798ef',
           background_color: data.settings.background_color || '#0a0a1a',
           text_color: data.settings.text_color || '#e2eaf2',
           footer_text: data.settings.footer_text || '© 2026 المجرة الحضارية',
@@ -203,7 +203,7 @@ export default function AdminSettingsPage() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', background: C.bg, color: C.text, display: 'flex', alignItems: 'center', justifyContent: 'center', direction: 'rtl', fontFamily: "'Tajawal', sans-serif" }}>
+      <div style={{ minHeight: '100vh', background: C.bg, color: C.text, display: 'flex', alignItems: 'center', justifyContent: 'center', direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '3rem', marginBottom: 16 }}>⚙️</div>
           <div style={{ color: C.muted }}>جاري تحميل الإعدادات...</div>
@@ -215,7 +215,7 @@ export default function AdminSettingsPage() {
   const visibleNavLinks = navbarLinks.filter(l => l.visible !== false);
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Tajawal', 'Cairo', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', 'Cairo', sans-serif" }}>
       <div style={{ maxWidth: 1400, margin: '0 auto', padding: '32px 20px' }}>
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28, flexWrap: 'wrap' }}>
@@ -359,7 +359,7 @@ export default function AdminSettingsPage() {
             {/* Navbar Preview - Realistic */}
             <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: '20px 24px' }}>
               <h3 style={{ margin: '0 0 16px', fontSize: '1.1rem', fontWeight: 800, color: C.gold }}>👁 معاينة الناف بار</h3>
-              <div style={{ borderRadius: 12, overflow: 'hidden', border: `1px solid ${C.border}`, direction: 'rtl', fontFamily: "'Tajawal', sans-serif" }}>
+              <div style={{ borderRadius: 12, overflow: 'hidden', border: `1px solid ${C.border}`, direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>
                 {/* Realistic navbar matching app/page.tsx */}
                 <header style={{
                   position: 'relative',

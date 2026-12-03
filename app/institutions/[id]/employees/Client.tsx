@@ -1,14 +1,14 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { API_BASE } from '@/lib/api';
 
 const COLORS = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
 };
 
 interface Employee {
@@ -34,9 +34,9 @@ const ROLE_LABELS: Record<string, string> = {
 };
 
 const ROLE_COLORS: Record<string, string> = {
-  institution_admin: '#4E8D9C',
-  employee: '#85C79A',
-  admin: '#EDF7BD',
+  institution_admin: '#a798ef',
+  employee: '#71d5cf',
+  admin: '#e4bf75',
 };
 
 function getSessionId(): string {
@@ -115,15 +115,15 @@ function InviteModal({ institutionId, onClose, onSuccess }: InviteModalProps) {
       <div style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)' }}>
         <div style={{ background: 'rgba(8,5,32,0.97)', borderRadius: 20, padding: 40, maxWidth: 440, width: '90%', border: '1px solid rgba(78,141,156,0.3)', direction: 'rtl', textAlign: 'center' }}>
           <div style={{ fontSize: '3rem', marginBottom: 16 }}>✅</div>
-          <h3 style={{ color: '#EDF7BD', marginBottom: 12 }}>تمت الإضافة بنجاح</h3>
+          <h3 style={{ color: '#e4bf75', marginBottom: 12 }}>تمت الإضافة بنجاح</h3>
           <p style={{ color: '#9ab0c0', marginBottom: 20, fontSize: '0.9rem' }}>كلمة المرور المؤقتة للموظف الجديد:</p>
           <div style={{ background: 'rgba(78,141,156,0.15)', border: '1px solid rgba(78,141,156,0.4)', borderRadius: 12, padding: '14px 20px', marginBottom: 24 }}>
-            <code style={{ color: '#EDF7BD', fontSize: '1.2rem', letterSpacing: '0.1em' }}>{tempPassword}</code>
+            <code style={{ color: '#e4bf75', fontSize: '1.2rem', letterSpacing: '0.1em' }}>{tempPassword}</code>
           </div>
           <p style={{ color: '#666', fontSize: '0.82rem', marginBottom: 24 }}>احتفظ بهذه الكلمة — لن تُعرض مرة أخرى.</p>
           <button
             onClick={() => { onSuccess(); onClose(); }}
-            style={{ background: 'linear-gradient(135deg, #85C79A, #4E8D9C)', border: 'none', borderRadius: 30, padding: '12px 32px', color: '#281C59', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' }}
+            style={{ background: 'linear-gradient(135deg, #71d5cf, #a798ef)', border: 'none', borderRadius: 30, padding: '12px 32px', color: '#10121e', fontWeight: 700, cursor: 'pointer', fontSize: '0.95rem' }}
           >
             موافق
           </button>
@@ -136,7 +136,7 @@ function InviteModal({ institutionId, onClose, onSuccess }: InviteModalProps) {
     <div style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)' }}>
       <div style={{ background: 'rgba(8,5,32,0.97)', borderRadius: 20, padding: 36, maxWidth: 500, width: '90%', border: '1px solid rgba(78,141,156,0.3)', direction: 'rtl', maxHeight: '90vh', overflowY: 'auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-          <h2 style={{ color: '#EDF7BD', fontSize: '1.1rem', fontWeight: 700 }}>➕ إضافة موظف جديد</h2>
+          <h2 style={{ color: '#e4bf75', fontSize: '1.1rem', fontWeight: 700 }}>➕ إضافة موظف جديد</h2>
           <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#666', cursor: 'pointer', fontSize: '1.2rem' }}>✕</button>
         </div>
 
@@ -185,8 +185,8 @@ function InviteModal({ institutionId, onClose, onSuccess }: InviteModalProps) {
 
           <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
             <button type="submit" disabled={loading} style={{
-              flex: 1, background: 'linear-gradient(135deg, #85C79A, #4E8D9C)', border: 'none',
-              borderRadius: 30, padding: '12px', color: '#281C59', fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
+              flex: 1, background: 'linear-gradient(135deg, #71d5cf, #a798ef)', border: 'none',
+              borderRadius: 30, padding: '12px', color: '#10121e', fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
               opacity: loading ? 0.7 : 1, fontSize: '0.95rem',
             }}>
               {loading ? 'جاري الإضافة...' : 'إضافة الموظف'}
@@ -238,7 +238,7 @@ function EmployeeCard({ employee, canManage, onRemove }: { employee: Employee; c
       ) : (
         <div style={{
           width: 48, height: 48, borderRadius: '50%',
-          background: `radial-gradient(circle at 30% 30%, ${roleColor}, #281C59)`,
+          background: `radial-gradient(circle at 30% 30%, ${roleColor}, #10121e)`,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           color: '#fff', fontWeight: 700, fontSize: '1.2rem',
           boxShadow: `0 0 12px ${roleColor}40`,
@@ -269,8 +269,8 @@ function EmployeeCard({ employee, canManage, onRemove }: { employee: Employee; c
             </span>
           )}
           <span style={{
-            background: employee.is_active ? '#85C79A18' : 'rgba(158,158,158,0.1)',
-            color: employee.is_active ? '#85C79A' : '#9E9E9E',
+            background: employee.is_active ? '#71d5cf18' : 'rgba(158,158,158,0.1)',
+            color: employee.is_active ? '#71d5cf' : '#9E9E9E',
             borderRadius: 20, padding: '2px 8px', fontSize: '0.78rem',
           }}>
             {employee.status === 'suspended' ? '⛔ موقوف' : employee.is_active ? '✅ نشط' : '⚪ غير نشط'}
@@ -414,20 +414,20 @@ export default function EmployeesPage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <Link href={`/institutions/${institutionId}`} style={{
             display: 'flex', alignItems: 'center', gap: 6,
-            color: '#4E8D9C', textDecoration: 'none', fontSize: '0.88rem',
+            color: '#a798ef', textDecoration: 'none', fontSize: '0.88rem',
             padding: '6px 12px', borderRadius: 20,
             border: '1px solid rgba(78,141,156,0.2)',
             transition: 'all 0.2s',
           }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(78,141,156,0.6)'; e.currentTarget.style.color = '#85C79A'; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(78,141,156,0.2)'; e.currentTarget.style.color = '#4E8D9C'; }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(78,141,156,0.6)'; e.currentTarget.style.color = '#71d5cf'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(78,141,156,0.2)'; e.currentTarget.style.color = '#a798ef'; }}
           >
             ← العودة للمؤسسة
           </Link>
           <span style={{ color: 'rgba(78,141,156,0.4)' }}>|</span>
-          <span style={{ fontWeight: 700, color: '#EDF7BD', fontSize: '0.95rem' }}>
+          <span style={{ fontWeight: 700, color: '#e4bf75', fontSize: '0.95rem' }}>
             👥 إدارة الموظفين
-            {institutionName && <span style={{ color: '#4E8D9C', fontWeight: 400, marginRight: 6 }}>— {institutionName}</span>}
+            {institutionName && <span style={{ color: '#a798ef', fontWeight: 400, marginRight: 6 }}>— {institutionName}</span>}
           </span>
         </div>
 
@@ -435,9 +435,9 @@ export default function EmployeesPage() {
           <button
             onClick={() => setShowInvite(true)}
             style={{
-              background: 'linear-gradient(135deg, #85C79A, #4E8D9C)',
+              background: 'linear-gradient(135deg, #71d5cf, #a798ef)',
               border: 'none', borderRadius: 30, padding: '9px 20px',
-              color: '#281C59', fontWeight: 700, cursor: 'pointer', fontSize: '0.88rem',
+              color: '#10121e', fontWeight: 700, cursor: 'pointer', fontSize: '0.88rem',
               display: 'flex', alignItems: 'center', gap: 6,
             }}
           >
@@ -452,7 +452,7 @@ export default function EmployeesPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 28 }}>
             {[
               { label: 'إجمالي الموظفين', value: employees.length, color: COLORS.teal, icon: '👥' },
-              { label: 'المديرون', value: employees.filter(e => e.role === 'institution_admin').length, color: '#EDF7BD', icon: '⭐' },
+              { label: 'المديرون', value: employees.filter(e => e.role === 'institution_admin').length, color: '#e4bf75', icon: '⭐' },
               { label: 'الموظفون النشطون', value: employees.filter(e => e.is_active && e.status !== 'suspended').length, color: COLORS.softGreen, icon: '✅' },
             ].map(stat => (
               <div key={stat.label} style={{
@@ -505,7 +505,7 @@ export default function EmployeesPage() {
               borderTopColor: 'transparent', borderRadius: '50%',
               animation: 'spin 1s linear infinite', margin: '0 auto 20px',
             }} />
-            <p style={{ color: '#4E8D9C' }}>جاري تحميل الموظفين...</p>
+            <p style={{ color: '#a798ef' }}>جاري تحميل الموظفين...</p>
             <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
           </div>
         )}
@@ -538,12 +538,12 @@ export default function EmployeesPage() {
             borderRadius: 16, padding: '60px 20px', textAlign: 'center',
           }}>
             <div style={{ fontSize: '3rem', marginBottom: 12 }}>👥</div>
-            <h3 style={{ color: '#EDF7BD', marginBottom: 8 }}>لا يوجد موظفون بعد</h3>
+            <h3 style={{ color: '#e4bf75', marginBottom: 8 }}>لا يوجد موظفون بعد</h3>
             <p style={{ color: '#6a8090', marginBottom: canManage ? 20 : 0 }}>لم يتم إضافة أي موظف لهذه المؤسسة حتى الآن.</p>
             {canManage && (
               <button onClick={() => setShowInvite(true)} style={{
-                background: 'linear-gradient(135deg, #85C79A, #4E8D9C)', border: 'none',
-                borderRadius: 30, padding: '12px 28px', color: '#281C59', fontWeight: 700, cursor: 'pointer',
+                background: 'linear-gradient(135deg, #71d5cf, #a798ef)', border: 'none',
+                borderRadius: 30, padding: '12px 28px', color: '#10121e', fontWeight: 700, cursor: 'pointer',
               }}>
                 ➕ إضافة أول موظف
               </button>
@@ -554,7 +554,7 @@ export default function EmployeesPage() {
         {/* Admins section */}
         {!loading && !error && admins.length > 0 && (
           <div style={{ marginBottom: 28 }}>
-            <h3 style={{ color: '#EDF7BD', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <h3 style={{ color: '#e4bf75', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
               <span>⭐</span> مديرو المؤسسة ({admins.length})
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -568,7 +568,7 @@ export default function EmployeesPage() {
         {/* Staff section */}
         {!loading && !error && staff.length > 0 && (
           <div>
-            <h3 style={{ color: '#85C79A', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <h3 style={{ color: '#71d5cf', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
               <span>👤</span> موظفو المؤسسة ({staff.length})
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

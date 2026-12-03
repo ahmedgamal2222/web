@@ -59,7 +59,7 @@ function ResetPasswordForm() {
       justifyContent: 'center',
       padding: '20px',
       direction: 'rtl',
-      fontFamily: "'Tajawal', 'Cairo', sans-serif",
+      fontFamily: "'Alexandria', 'Tajawal', 'Cairo', sans-serif",
       overflow: 'hidden',
       position: 'relative',
     }}>
@@ -68,8 +68,8 @@ function ResetPasswordForm() {
         background: `
           radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.55) 0%, transparent 100%),
           radial-gradient(1px 1px at 72% 14%, rgba(255,255,255,0.4) 0%, transparent 100%),
-          radial-gradient(2px 2px at 92% 35%, rgba(79,195,247,0.5) 0%, transparent 100%),
-          radial-gradient(2px 2px at 18% 90%, rgba(124,77,255,0.4) 0%, transparent 100%)
+          radial-gradient(2px 2px at 92% 35%, rgba(167,152,239,0.5) 0%, transparent 100%),
+          radial-gradient(2px 2px at 18% 90%, rgba(113,213,207,0.4) 0%, transparent 100%)
         `,
       }} />
 
@@ -78,8 +78,8 @@ function ResetPasswordForm() {
         maxWidth: 440,
         background: 'linear-gradient(160deg, rgba(18,22,56,0.97) 0%, rgba(10,14,36,0.98) 100%)',
         borderRadius: 28,
-        border: '1px solid rgba(79,195,247,0.18)',
-        boxShadow: '0 0 60px rgba(79,195,247,0.08), 0 30px 80px rgba(0,0,0,0.7)',
+        border: '1px solid rgba(167,152,239,0.18)',
+        boxShadow: '0 0 60px rgba(167,152,239,0.08), 0 30px 80px rgba(0,0,0,0.7)',
         padding: 'clamp(32px, 6vw, 52px)',
         backdropFilter: 'blur(24px)',
         position: 'relative',
@@ -87,7 +87,7 @@ function ResetPasswordForm() {
         <div style={{ textAlign: 'center', marginBottom: 36 }}>
           <div style={{
             width: 68, height: 68,
-            background: 'linear-gradient(135deg, #EDF7BD, #85C79A, #4E8D9C)',
+            background: 'linear-gradient(135deg, #e4bf75, #71d5cf, #a798ef)',
             borderRadius: '50%',
             margin: '0 auto 18px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -98,7 +98,7 @@ function ResetPasswordForm() {
           </div>
           <h1 style={{
             fontSize: '1.5rem', fontWeight: 800, margin: '0 0 6px',
-            background: 'linear-gradient(90deg, #7dd8ff, #e8f4fd, #b48fff)',
+            background: 'linear-gradient(90deg, #c9bdf5, #e8f4fd, #71d5cf)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
           }}>
@@ -118,7 +118,7 @@ function ResetPasswordForm() {
               display: 'block',
               textAlign: 'center',
               padding: '13px',
-              background: 'linear-gradient(135deg, #4fc3f7 0%, #7c4dff 100%)',
+              background: 'linear-gradient(135deg, #a798ef 0%, #71d5cf 100%)',
               borderRadius: 14,
               color: '#fff',
               fontWeight: 800,
@@ -165,7 +165,7 @@ function ResetPasswordForm() {
                     width: '100%', boxSizing: 'border-box',
                     padding: '13px 16px 13px 42px',
                     background: 'rgba(255,255,255,0.05)',
-                    border: '1.5px solid rgba(79,195,247,0.2)',
+                    border: '1.5px solid rgba(167,152,239,0.2)',
                     borderRadius: 12,
                     color: '#e8f4fd',
                     fontSize: '0.97rem',
@@ -173,11 +173,11 @@ function ResetPasswordForm() {
                     direction: 'ltr',
                   }}
                   onFocus={e => {
-                    e.currentTarget.style.borderColor = 'rgba(79,195,247,0.65)';
-                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(79,195,247,0.12)';
+                    e.currentTarget.style.borderColor = 'rgba(167,152,239,0.65)';
+                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(167,152,239,0.12)';
                   }}
                   onBlur={e => {
-                    e.currentTarget.style.borderColor = 'rgba(79,195,247,0.2)';
+                    e.currentTarget.style.borderColor = 'rgba(167,152,239,0.2)';
                     e.currentTarget.style.boxShadow = 'none';
                   }}
                 />
@@ -188,7 +188,7 @@ function ResetPasswordForm() {
                     position: 'absolute', top: '50%', left: 12,
                     transform: 'translateY(-50%)',
                     background: 'none', border: 'none',
-                    color: 'rgba(79,195,247,0.5)',
+                    color: 'rgba(167,152,239,0.5)',
                     cursor: 'pointer', fontSize: '0.85rem', padding: '4px',
                   }}
                 >
@@ -216,7 +216,7 @@ function ResetPasswordForm() {
                   width: '100%', boxSizing: 'border-box',
                   padding: '13px 16px',
                   background: 'rgba(255,255,255,0.05)',
-                  border: `1.5px solid ${confirmPassword && confirmPassword !== newPassword ? 'rgba(255,80,80,0.5)' : 'rgba(79,195,247,0.2)'}`,
+                  border: `1.5px solid ${confirmPassword && confirmPassword !== newPassword ? 'rgba(255,80,80,0.5)' : 'rgba(167,152,239,0.2)'}`,
                   borderRadius: 12,
                   color: '#e8f4fd',
                   fontSize: '0.97rem',
@@ -224,12 +224,12 @@ function ResetPasswordForm() {
                   direction: 'ltr',
                 }}
                 onFocus={e => {
-                  e.currentTarget.style.borderColor = 'rgba(79,195,247,0.65)';
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(79,195,247,0.12)';
+                  e.currentTarget.style.borderColor = 'rgba(167,152,239,0.65)';
+                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(167,152,239,0.12)';
                 }}
                 onBlur={e => {
                   const match = !confirmPassword || confirmPassword === newPassword;
-                  e.currentTarget.style.borderColor = match ? 'rgba(79,195,247,0.2)' : 'rgba(255,80,80,0.5)';
+                  e.currentTarget.style.borderColor = match ? 'rgba(167,152,239,0.2)' : 'rgba(255,80,80,0.5)';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
               />
@@ -243,15 +243,15 @@ function ResetPasswordForm() {
                 width: '100%',
                 padding: '14px',
                 background: (loading || !token)
-                  ? 'rgba(79,195,247,0.25)'
-                  : 'linear-gradient(135deg, #4fc3f7 0%, #7c4dff 100%)',
+                  ? 'rgba(167,152,239,0.25)'
+                  : 'linear-gradient(135deg, #a798ef 0%, #71d5cf 100%)',
                 border: 'none',
                 borderRadius: 14,
                 color: '#fff',
                 fontSize: '1.02rem',
                 fontWeight: 800,
                 cursor: (loading || !token) ? 'not-allowed' : 'pointer',
-                boxShadow: (loading || !token) ? 'none' : '0 4px 22px rgba(79,195,247,0.35)',
+                boxShadow: (loading || !token) ? 'none' : '0 4px 22px rgba(167,152,239,0.35)',
               }}
             >
               {loading ? 'جاري الحفظ…' : 'حفظ كلمة المرور الجديدة'}

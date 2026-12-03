@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { teal: '#4E8D9C', navy: '#281C59', mint: '#EDF7BD', green: '#85C79A', bg: '#080520', card: '#0d0b2e' };
+const C = { teal: '#a798ef', navy: '#10121e', mint: '#e4bf75', green: '#71d5cf', bg: '#080520', card: '#0d0b2e' };
 
 const FIELD_TYPES = [
   { type: 'text',     label: 'نص قصير',         icon: '✏️',  color: '#3b82f6' },
@@ -58,7 +58,7 @@ export default function FormDetailClient() {
   const [formDesc, setFormDesc]       = useState('');
   const [successMsg, setSuccessMsg]   = useState('تم إرسال النموذج بنجاح، شكراً لك!');
   const [redirectUrl, setRedirectUrl] = useState('');
-  const [accentColor, setAccentColor] = useState('#4E8D9C');
+  const [accentColor, setAccentColor] = useState('#a798ef');
   const [bgColorForm, setBgColorForm] = useState('#080520');
   const [cardBg, setCardBg]           = useState('#10103a');
 
@@ -88,7 +88,7 @@ export default function FormDetailClient() {
       const s = d.settings || {};
       setSuccessMsg(s.success_message || 'تم إرسال النموذج بنجاح، شكراً لك!');
       setRedirectUrl(s.redirect_url || '');
-      setAccentColor(s.accent_color || '#4E8D9C');
+      setAccentColor(s.accent_color || '#a798ef');
       setBgColorForm(s.bg_color || '#080520');
       setCardBg(s.card_bg || '#10103a');
     }
@@ -320,7 +320,7 @@ export default function FormDetailClient() {
               <label style={lS}>نسق مسبق</label>
               <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>
                 {[
-                  { name: 'ليلي', accent: '#4E8D9C', bg: '#080520', card: '#10103a' },
+                  { name: 'ليلي', accent: '#a798ef', bg: '#080520', card: '#10103a' },
                   { name: 'أخضر', accent: '#10b981', bg: '#022c1a', card: '#053320' },
                   { name: 'بنفسجي', accent: '#8b5cf6', bg: '#0d0520', card: '#1a0f35' },
                   { name: 'برتقالي', accent: '#f97316', bg: '#1a0a00', card: '#2a1200' },

@@ -6,10 +6,10 @@ import Link from 'next/link';
 import { API_BASE, getStoredReferralCode } from '@/lib/api';
 
 const C = {
-  lightMint: '#EDF7BD',
-  softGreen: '#85C79A',
-  teal: '#4E8D9C',
-  darkNavy: '#281C59',
+  lightMint: '#e4bf75',
+  softGreen: '#71d5cf',
+  teal: '#a798ef',
+  darkNavy: '#10121e',
 };
 
 export default function ReferralsPage() {
@@ -74,7 +74,7 @@ export default function ReferralsPage() {
     <div style={{
       minHeight: '100vh',
       background: 'radial-gradient(ellipse at 50% 30%, #0d0b2a 0%, #05041a 55%, #020210 100%)',
-      color: '#eaf6ff', direction: 'rtl', fontFamily: "'Tajawal', 'Cairo', system-ui, sans-serif",
+      color: '#eaf6ff', direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', 'Cairo', system-ui, sans-serif",
       padding: '28px 16px 60px',
     }}>
       <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
@@ -159,7 +159,7 @@ export default function ReferralsPage() {
                   🟢 واتساب
                 </a>
                 <a href={mailLink}
-                  style={shareBtn({ background: 'rgba(79,195,247,0.12)', color: '#7cc9f5', borderColor: 'rgba(79,195,247,0.3)' })}>
+                  style={shareBtn({ background: 'rgba(167,152,239,0.12)', color: '#7cc9f5', borderColor: 'rgba(167,152,239,0.3)' })}>
                   📧 بريد
                 </a>
                 <a href={xLink} target="_blank" rel="noopener noreferrer"

@@ -63,7 +63,7 @@ export default function VerifyEmailClient() {
       alignItems: 'center',
       justifyContent: 'center',
       padding: '24px',
-      fontFamily: "'Tajawal', 'Cairo', sans-serif",
+      fontFamily: "'Alexandria', 'Tajawal', 'Cairo', sans-serif",
       direction: 'rtl',
     }}>
       <div style={{
@@ -87,7 +87,7 @@ export default function VerifyEmailClient() {
 
         {/* العنوان */}
         <h1 style={{
-          color: '#EDF7BD',
+          color: '#e4bf75',
           fontSize: '1.6rem',
           fontWeight: 800,
           margin: '0 0 12px',
@@ -118,7 +118,7 @@ export default function VerifyEmailClient() {
               href="/my-institution-request"
               style={{
                 display: 'block',
-                background: 'linear-gradient(135deg, #4E8D9C, #281C59)',
+                background: 'linear-gradient(135deg, #a798ef, #10121e)',
                 color: 'white',
                 padding: '14px 28px',
                 borderRadius: '40px',
@@ -147,7 +147,7 @@ export default function VerifyEmailClient() {
             <button
               onClick={handleResend}
               style={{
-                background: 'linear-gradient(135deg, #4E8D9C, #281C59)',
+                background: 'linear-gradient(135deg, #a798ef, #10121e)',
                 color: 'white',
                 border: 'none',
                 padding: '14px 28px',

@@ -1,10 +1,10 @@
-﻿'use client';
+'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
-const C = { teal: '#4E8D9C', navy: '#281C59', mint: '#EDF7BD', green: '#85C79A', bg: '#080520', card: '#0d0b2e' };
+const C = { teal: '#a798ef', navy: '#10121e', mint: '#e4bf75', green: '#71d5cf', bg: '#080520', card: '#0d0b2e' };
 
 // ─── Field types registry ────────────────────────────────────────────────────
 const FIELD_TYPES = [
@@ -46,7 +46,7 @@ export default function FormsClient() {
   // form meta
   const [title, setTitle]           = useState('');
   const [desc, setDesc]             = useState('');
-  const [accentColor, setAccentColor] = useState('#4E8D9C');
+  const [accentColor, setAccentColor] = useState('#a798ef');
   const [bgColor, setBgColor]       = useState('#080520');
   const [cardBg, setCardBg]         = useState('#10103a');
   // fields
@@ -76,7 +76,7 @@ export default function FormsClient() {
 
   const openModal = () => {
     setTitle(''); setDesc(''); setFields([]);
-    setAccentColor('#4E8D9C'); setBgColor('#080520'); setCardBg('#10103a');
+    setAccentColor('#a798ef'); setBgColor('#080520'); setCardBg('#10103a');
     setActiveField(null); setModal(true);
   };
 
@@ -354,7 +354,7 @@ export default function FormsClient() {
                   <div style={{ fontSize: '.7rem', color: 'rgba(255,255,255,.35)', marginBottom: 8 }}>إعدادات مسبقة</div>
                   <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>
                     {[
-                      { name: 'ليلي', accent: '#4E8D9C', bg: '#080520', card: '#10103a' },
+                      { name: 'ليلي', accent: '#a798ef', bg: '#080520', card: '#10103a' },
                       { name: 'أخضر', accent: '#10b981', bg: '#022c1a', card: '#053320' },
                       { name: 'بنفسجي', accent: '#8b5cf6', bg: '#0d0520', card: '#1a0f35' },
                       { name: 'برتقالي', accent: '#f97316', bg: '#1a0a00', card: '#2a1200' },

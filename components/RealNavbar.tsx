@@ -69,7 +69,7 @@ export default function RealNavbar({ config, activePath, initialSettings }: Real
 
   const siteSettings = settings || {};
   const primaryColor = siteSettings.primary_color || '#FFD700';
-  const secondaryColor = siteSettings.secondary_color || '#4E8D9C';
+  const secondaryColor = siteSettings.secondary_color || '#a798ef';
   const backgroundColor = config?.backgroundColor || siteSettings.background_color || DEFAULT_CONFIG.backgroundColor;
 
   let navbarLinks: NavbarLink[] = [];

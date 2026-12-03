@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { Institution, Agreement } from '@/lib/types';
@@ -14,13 +14,13 @@ const C = {
   bgCardHov: 'rgba(16, 24, 58, 0.98)',
   border:    'rgba(78,141,156,0.18)',
   borderAcc: 'rgba(78,141,156,0.45)',
-  teal:      '#4E8D9C',
+  teal:      '#a798ef',
   tealDim:   'rgba(78,141,156,0.12)',
-  mint:      '#EDF7BD',
-  green:     '#85C79A',
-  navy:      '#281C59',
-  cyan:      '#4fc3f7',
-  purple:    '#7c4dff',
+  mint:      '#e4bf75',
+  green:     '#71d5cf',
+  navy:      '#10121e',
+  cyan:      '#a798ef',
+  purple:    '#71d5cf',
   text:      '#e2eaf2',
   textMuted: '#7a96aa',
   danger:    '#ff6b6b',
@@ -106,11 +106,11 @@ function PageHeader() {
         <svg width="36" height="36" viewBox="0 0 54 54" fill="none">
           <defs>
             <radialGradient id="rg_inst" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#EDF7BD" /><stop offset="42%" stopColor="#85C79A" /><stop offset="100%" stopColor="#4E8D9C" />
+              <stop offset="0%" stopColor="#e4bf75" /><stop offset="42%" stopColor="#71d5cf" /><stop offset="100%" stopColor="#a798ef" />
             </radialGradient>
           </defs>
           <circle cx="27" cy="27" r="26" fill="rgba(78,141,156,0.1)" />
-          <ellipse cx="27" cy="27" rx="24.5" ry="9.5" stroke="#4E8D9C" strokeWidth="0.85" strokeDasharray="4 3" fill="none" opacity="0.6" transform="rotate(-22 27 27)" />
+          <ellipse cx="27" cy="27" rx="24.5" ry="9.5" stroke="#a798ef" strokeWidth="0.85" strokeDasharray="4 3" fill="none" opacity="0.6" transform="rotate(-22 27 27)" />
           <path d="M27 7.5 L29.8 18.5 L41.5 20.5 L33 29 L35.5 41 L27 34.5 L18.5 41 L21 29 L12.5 20.5 L24.2 18.5 Z" fill="url(#rg_inst)" />
           <circle cx="27" cy="27" r="3.4" fill="white" opacity="0.9" />
         </svg>
@@ -153,12 +153,12 @@ function HeroSection({ institution }: { institution: Institution }) {
       overflow: 'hidden',
     }}>
       <div style={{ position: 'absolute', top: -80, right: -80, width: 360, height: 360, borderRadius: '50%', background: 'radial-gradient(circle, rgba(78,141,156,0.16) 0%, transparent 70%)', pointerEvents: 'none' }} />
-      <div style={{ position: 'absolute', bottom: -40, left: -40, width: 260, height: 260, borderRadius: '50%', background: 'radial-gradient(circle, rgba(124,77,255,0.1) 0%, transparent 70%)', pointerEvents: 'none' }} />
+      <div style={{ position: 'absolute', bottom: -40, left: -40, width: 260, height: 260, borderRadius: '50%', background: 'radial-gradient(circle, rgba(113,213,207,0.1) 0%, transparent 70%)', pointerEvents: 'none' }} />
       <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap' }}>
           <div style={{
             width: 130, height: 130, borderRadius: 32, flexShrink: 0,
-            background: 'linear-gradient(135deg, rgba(78,141,156,0.28), rgba(124,77,255,0.18))',
+            background: 'linear-gradient(135deg, rgba(78,141,156,0.28), rgba(113,213,207,0.18))',
             border: `2px solid ${C.borderAcc}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: '3.2rem', fontWeight: 'bold', color: C.mint, overflow: 'hidden',
@@ -169,7 +169,7 @@ function HeroSection({ institution }: { institution: Institution }) {
             ) : getInitial(institution)}
           </div>
           <div style={{ flex: 1, minWidth: 240 }}>
-            <h1 style={{ fontSize: 'clamp(1.7rem,4vw,2.65rem)', fontWeight: 900, color: C.text, marginBottom: 14, lineHeight: 1.25, fontFamily: "'Tajawal', sans-serif" }}>
+            <h1 style={{ fontSize: 'clamp(1.7rem,4vw,2.65rem)', fontWeight: 900, color: C.text, marginBottom: 14, lineHeight: 1.25, fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>
               {institution.name_ar || institution.name || institution.name_en || 'مؤسسة غير مسماة'}
             </h1>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
@@ -369,7 +369,7 @@ function KPIDashboard({ institution, agreementsCount }: { institution: Instituti
           padding: '20px 30px 17px',
           borderBottom: `1px solid ${C.border}`,
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          background: `linear-gradient(90deg, ${realTier.color}08 0%, transparent 40%, rgba(124,77,255,0.06) 100%)`,
+          background: `linear-gradient(90deg, ${realTier.color}08 0%, transparent 40%, rgba(113,213,207,0.06) 100%)`,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <div style={{
@@ -536,14 +536,14 @@ function KPIDashboard({ institution, agreementsCount }: { institution: Instituti
                   y={(cy + 24).toFixed(1)}
                   textAnchor="middle"
                   fill="rgba(255,255,255,0.28)"
-                  fontSize="10" fontFamily="'Tajawal', sans-serif" fontWeight="600"
+                  fontSize="10" fontFamily="'Alexandria', 'Tajawal', sans-serif" fontWeight="600"
                 >0</text>
                 <text
                   x={(cx + R + 12).toFixed(1)}
                   y={(cy + 24).toFixed(1)}
                   textAnchor="middle"
                   fill="rgba(255,255,255,0.28)"
-                  fontSize="10" fontFamily="'Tajawal', sans-serif" fontWeight="600"
+                  fontSize="10" fontFamily="'Alexandria', 'Tajawal', sans-serif" fontWeight="600"
                 >100</text>
 
                 {/* ── Needle shadow ── */}
@@ -600,7 +600,7 @@ function KPIDashboard({ institution, agreementsCount }: { institution: Instituti
                       fill={isActive ? tier.color : 'rgba(255,255,255,0.18)'}
                       fontSize={isActive ? 10 : 9}
                       fontWeight={isActive ? 700 : 400}
-                      fontFamily="'Tajawal', sans-serif"
+                      fontFamily="'Alexandria', 'Tajawal', sans-serif"
                       filter={isActive ? 'url(#gGlowS)' : undefined}
                     >{tier.label}</text>
                   );
@@ -614,7 +614,7 @@ function KPIDashboard({ institution, agreementsCount }: { institution: Instituti
               }}>
                 <div style={{
                   fontSize: '3.2rem', fontWeight: 900,
-                  fontFamily: "'Tajawal', sans-serif",
+                  fontFamily: "'Alexandria', 'Tajawal', sans-serif",
                   color: animTier.color,
                   letterSpacing: '-0.03em', lineHeight: 1,
                   textShadow: `0 0 28px ${animTier.color}70, 0 0 8px ${animTier.color}40`,
@@ -622,7 +622,7 @@ function KPIDashboard({ institution, agreementsCount }: { institution: Instituti
                 }}>{animScore}</div>
                 <div style={{
                   fontSize: '0.72rem', color: 'rgba(255,255,255,0.3)',
-                  marginTop: 4, fontFamily: "'Tajawal', sans-serif",
+                  marginTop: 4, fontFamily: "'Alexandria', 'Tajawal', sans-serif",
                   letterSpacing: '0.06em', fontWeight: 500,
                 }}>من ١٠٠ نقطة</div>
               </div>
@@ -959,7 +959,7 @@ export function AdCreateModal({ institutionId, onClose, onSuccess }: {
     border: `1.5px solid rgba(78,141,156,0.28)`,
     borderRadius: 12, color: C.text, fontSize: '0.93rem',
     outline: 'none', boxSizing: 'border-box',
-    fontFamily: "'Tajawal', sans-serif", transition: 'border-color 0.2s',
+    fontFamily: "'Alexandria', 'Tajawal', sans-serif", transition: 'border-color 0.2s',
   };
   const lStyle: React.CSSProperties = { fontSize: '0.8rem', color: C.teal, fontWeight: 700, marginBottom: 6, display: 'block' };
 
@@ -974,7 +974,7 @@ export function AdCreateModal({ institutionId, onClose, onSuccess }: {
         border: `1px solid ${C.borderAcc}`,
         borderRadius: 24, padding: 0, width: '100%', maxWidth: 540,
         boxShadow: '0 30px 80px rgba(0,0,0,0.75), 0 0 60px rgba(78,141,156,0.08)',
-        maxHeight: '92vh', overflowY: 'auto', fontFamily: "'Tajawal', sans-serif",
+        maxHeight: '92vh', overflowY: 'auto', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
       }}>
         {/* Header */}
         <div style={{
@@ -1190,7 +1190,7 @@ export function AdCreateModal({ institutionId, onClose, onSuccess }: {
                 background: (submitting || !canAfford) ? 'rgba(78,141,156,0.2)' : 'linear-gradient(135deg, #f9a825, #e65100)',
                 color: 'white', fontSize: '0.95rem', fontWeight: 800,
                 boxShadow: submitting ? 'none' : '0 4px 18px rgba(249,168,37,0.3)',
-                transition: 'all 0.2s', fontFamily: "'Tajawal', sans-serif",
+                transition: 'all 0.2s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
                 opacity: (submitting || !canAfford) ? 0.5 : 1,
               }}>
                 {submitting ? '⏳ جاري النشر...' : durationDays > 0 ? `📢 نشر الإعلان — $${cost}` : '📢 نشر الإعلان'}
@@ -1402,7 +1402,7 @@ function AnnouncementsSection({ events, news, institutionId, isOwner, isAdmin }:
           {TABS.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)} style={{
               padding: '8px 16px', borderRadius: '10px 10px 0 0', border: 'none', cursor: 'pointer',
-              fontWeight: 700, fontSize: '0.8rem', transition: 'all 0.2s', fontFamily: "'Tajawal', sans-serif",
+              fontWeight: 700, fontSize: '0.8rem', transition: 'all 0.2s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
               background: tab === t.id ? 'rgba(78,141,156,0.15)' : 'transparent',
               color: tab === t.id ? C.cyan : C.textMuted,
               borderBottom: tab === t.id ? `2px solid ${C.teal}` : '2px solid transparent',
@@ -1605,7 +1605,7 @@ function ScreenPasswordSection({ institution, currentUser }: { institution: Inst
       overflow: 'hidden', marginBottom: 24, backdropFilter: 'blur(12px)',
     }}>
       <div style={{ padding: '22px 26px 18px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div style={{ width: 38, height: 38, borderRadius: 11, background: 'rgba(124,77,255,0.22)', border: '1px solid rgba(124,77,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.05rem' }}>📺</div>
+        <div style={{ width: 38, height: 38, borderRadius: 11, background: 'rgba(113,213,207,0.22)', border: '1px solid rgba(113,213,207,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.05rem' }}>📺</div>
         <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: C.text }}>الشاشة الحضارية</h2>
       </div>
       <div style={{ padding: '22px 26px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
@@ -1806,14 +1806,14 @@ export default function InstitutionClient() {
         <style>{spinStyle}</style>
         <div style={{ textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <div style={{ width: 60, height: 60, borderRadius: '50%', border: `3px solid rgba(78,141,156,0.2)`, borderTop: `3px solid ${C.teal}`, animation: 'spin 0.9s linear infinite', margin: '0 auto 18px' }} />
-          <p style={{ color: C.textMuted, fontSize: '0.95rem', fontFamily: "'Tajawal', sans-serif" }}>جاري تحميل بيانات المؤسسة...</p>
+          <p style={{ color: C.textMuted, fontSize: '0.95rem', fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>جاري تحميل بيانات المؤسسة...</p>
         </div>
       </div>
     );
   }
 
   const StateScreen = ({ emoji, title, desc }: { emoji: string; title: string; desc: string }) => (
-    <div style={{ minHeight: '100vh', background: C.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Tajawal', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: C.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>
       <Stars />
       <div style={{ textAlign: 'center', padding: '50px', background: C.bgCard, borderRadius: 28, border: `1px solid ${C.border}`, position: 'relative', zIndex: 1, maxWidth: 420, margin: '0 20px' }}>
         <span style={{ fontSize: '3.2rem', display: 'block', marginBottom: 14 }}>{emoji}</span>
@@ -1892,7 +1892,7 @@ export default function InstitutionClient() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Tajawal', 'Cairo', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', 'Cairo', sans-serif" }}>
       <style>{`
         ${spinStyle}
         input[type=date]::-webkit-calendar-picker-indicator { filter: invert(0.7); }

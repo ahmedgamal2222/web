@@ -69,23 +69,16 @@ export default function HomePage() {
 }
 
 function GalaxyLoader({ brandName, logoUrl }: { brandName?: string; logoUrl?: string }) {
+  // Minimal cosmic-black screen that blends seamlessly into the cinematic intro
+  // (replaces the old orbital-rings opening so only one intro is shown).
   return (
     <div style={{
-      position: 'fixed', inset: 0, background: '#060710',
-      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 28,
+      position: 'fixed', inset: 0, background: '#02040a',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16,
     }}>
-      <style>{`@keyframes cosmos-spin{to{transform:rotate(360deg)}}@keyframes cosmos-pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.95;transform:scale(1.08)}}`}</style>
-      <div style={{ position: 'relative', width: 120, height: 120 }}>
-        <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '1.5px solid rgba(167,152,239,0.35)', animation: 'cosmos-spin 9s linear infinite' }} />
-        <div style={{ position: 'absolute', inset: 16, borderRadius: '50%', border: '1.5px solid rgba(113,213,207,0.3)', animation: 'cosmos-spin 6s linear infinite reverse' }} />
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ width: 46, height: 46, borderRadius: '50%', background: 'radial-gradient(circle, rgba(228,191,117,0.9) 0%, rgba(167,152,239,0.4) 55%, transparent 100%)', animation: 'cosmos-pulse 2.4s ease-in-out infinite', boxShadow: '0 0 40px rgba(228,191,117,0.5)' }} />
-        </div>
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-        <img src={logoUrl || '/cosmos/mark.svg'} alt="" width={48} height={48} />
-        <span style={{ color: '#e8cf9f', fontSize: 18, letterSpacing: '-0.5px' }}>{brandName || 'المجرة الحضارية'}</span>
-      </div>
+      <style>{`@keyframes cosmos-fade{0%,100%{opacity:.35}50%{opacity:.7}}`}</style>
+      <img src={logoUrl || '/cosmos/mark.svg'} alt="" width={46} height={46} style={{ animation: 'cosmos-fade 2.2s ease-in-out infinite' }} />
+      <span style={{ color: 'rgba(197,201,234,0.5)', fontSize: 13, letterSpacing: '0.3px' }}>{brandName || 'المجرة الحضارية'}</span>
     </div>
   );
 }

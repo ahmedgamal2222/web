@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -7,17 +7,17 @@ import Link from 'next/link';
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://hadmaj-api.info1703.workers.dev';
 
 const C = {
-  primary: '#281C59',
-  teal: '#4E8D9C',
-  green: '#85C79A',
+  primary: '#10121e',
+  teal: '#a798ef',
+  green: '#71d5cf',
   purple: '#C084FC',
 };
 
 const CAT_MAP: Record<string, { label: string; color: string }> = {
   success_story: { label: 'قصة نجاح',    color: '#FFD700' },
-  experience:    { label: 'تجربة',        color: '#85C79A' },
+  experience:    { label: 'تجربة',        color: '#71d5cf' },
   challenge:     { label: 'تحدي',         color: '#FF6B6B' },
-  solution:      { label: 'حل',           color: '#4E8D9C' },
+  solution:      { label: 'حل',           color: '#a798ef' },
   general:       { label: 'عام',          color: '#C084FC' },
 };
 

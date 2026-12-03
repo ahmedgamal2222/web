@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { Institution } from '@/lib/types';
@@ -15,20 +15,20 @@ const C = {
   bgCardHov:  'rgba(18,24,56,0.98)',
   border:     'rgba(78,141,156,0.18)',
   borderHov:  'rgba(78,141,156,0.5)',
-  teal:       '#4E8D9C',
-  mint:       '#EDF7BD',
-  green:      '#85C79A',
-  navy:       '#281C59',
+  teal:       '#a798ef',
+  mint:       '#e4bf75',
+  green:      '#71d5cf',
+  navy:       '#10121e',
   text:       '#e2eaf2',
   textMuted:  '#7a96aa',
   input:      'rgba(255,255,255,0.06)',
   inputBord:  'rgba(78,141,156,0.4)',
-  inputFocus: '#4E8D9C',
+  inputFocus: '#a798ef',
 };
 
 const TYPE_STYLES: Record<string, { label: string; color: string }> = {
-  educational:  { label: 'تعليمية',   color: '#4fc3f7' },
-  research:     { label: 'بحثية',     color: '#85C79A' },
+  educational:  { label: 'تعليمية',   color: '#a798ef' },
+  research:     { label: 'بحثية',     color: '#71d5cf' },
   cultural:     { label: 'ثقافية',    color: '#ce93d8' },
   charitable:   { label: 'خيرية',     color: '#ffb74d' },
   media:        { label: 'إعلامية',   color: '#f48fb1' },
@@ -234,7 +234,7 @@ export default function InstitutionsPage() {
 
   const types = [
     { id: 'all',          label: 'الكل',      color: C.teal    },
-    { id: 'educational',  label: 'تعليمية',   color: '#4fc3f7' },
+    { id: 'educational',  label: 'تعليمية',   color: '#a798ef' },
     { id: 'research',     label: 'بحثية',     color: C.green   },
     { id: 'cultural',     label: 'ثقافية',    color: '#ce93d8' },
     { id: 'charitable',   label: 'خيرية',     color: '#ffb74d' },
@@ -263,7 +263,7 @@ export default function InstitutionsPage() {
   return (
     <div style={{
       minHeight: '100vh', background: C.bg, direction: 'rtl',
-      fontFamily: "'Tajawal', 'Segoe UI', sans-serif", color: C.text,
+      fontFamily: "'Alexandria', 'Tajawal', 'Segoe UI', sans-serif", color: C.text,
     }}>
       <style>{`
         input::placeholder { color: ${C.textMuted}; }
