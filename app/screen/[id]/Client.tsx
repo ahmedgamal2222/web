@@ -2085,16 +2085,16 @@ const stopSpaceSound = () => {
           font-family: 'Alexandria', 'Tajawal', 'Cairo', sans-serif;
         }
         .cultural-screen {
-          gap: 2px;
-          padding: 2px;
+          gap: 14px;
+          padding: 12px 14px 42px;
           background:
-            radial-gradient(circle at 48% 42%, rgba(105,79,162,.10), transparent 36%),
+            radial-gradient(circle at 48% 42%, rgba(105,79,162,.08), transparent 36%),
             #03050b;
         }
         .quadrant {
           border: 1px solid rgba(201,194,222,.12);
-          border-radius: 3px;
-          background: #090d17;
+          border-radius: 8px;
+          background: #0a0d14;
           box-shadow: inset 0 0 0 1px rgba(255,255,255,.015);
         }
         .quadrant:not(:last-child):after {
@@ -2109,7 +2109,7 @@ const stopSpaceSound = () => {
           right: 16px;
           padding: 5px 12px;
           border: 1px solid rgba(216,198,167,.24);
-          border-radius: 3px;
+          border-radius: 4px;
           color: #d8c6a7;
           background: rgba(8,12,21,.82);
           box-shadow: none;
@@ -2123,7 +2123,7 @@ const stopSpaceSound = () => {
           right: 50%;
           transform: translateX(50%);
           padding: 8px 16px;
-          border-radius: 3px;
+          border-radius: 6px;
           border-color: rgba(216,198,167,.23);
           background: rgba(5,8,17,.82);
           box-shadow: 0 12px 34px rgba(0,0,0,.28);
@@ -2134,12 +2134,13 @@ const stopSpaceSound = () => {
         .q-expand-btn,
         .quad-plus-btn,
         .q2-location-btn {
-          width: 32px;
-          height: 32px;
+          width: 30px;
+          height: 30px;
           border: 1px solid rgba(216,198,167,.23) !important;
-          border-radius: 3px !important;
+          border-radius: 4px !important;
           background: rgba(7,11,20,.72) !important;
-          color: #cfc5d9 !important;
+          color: #aaa8b7 !important;
+          font: 500 19px/1 Alexandria, sans-serif !important;
           box-shadow: none !important;
           backdrop-filter: blur(12px);
         }
@@ -2152,7 +2153,7 @@ const stopSpaceSound = () => {
           transform: none !important;
         }
         .q1-topbar {
-          min-height: 46px;
+          min-height: 44px;
           padding: 7px 12px;
           background: linear-gradient(180deg, rgba(5,8,16,.95), rgba(8,11,21,.88)) !important;
           border-bottom: 1px solid rgba(201,194,222,.10) !important;
@@ -2243,19 +2244,19 @@ const stopSpaceSound = () => {
         .ad-star-deco { color: #d8c9a8; }
         .pulse-ticker-bar {
           height: 30px;
-          background: linear-gradient(90deg, #8f242c 0%, #b72e37 48%, #92242c 100%);
-          border-top: 1px solid rgba(255,255,255,.12);
-          box-shadow: 0 -8px 28px rgba(0,0,0,.26), 0 -2px 18px rgba(201,52,61,.08);
+          background: rgba(20,15,31,.97);
+          border-top: 1px solid rgba(216,198,167,.18);
+          box-shadow: 0 -8px 28px rgba(0,0,0,.24);
           backdrop-filter: blur(14px);
         }
         .pulse-ticker-label {
-          color: #fff7e8;
-          background: rgba(40,5,12,.26);
-          border-left-color: rgba(255,255,255,.16);
-          font-weight: 600;
+          color: #e5d3af;
+          background: rgba(216,198,167,.08);
+          border-left-color: rgba(216,198,167,.18);
+          font-weight: 500;
         }
-        .pulse-ticker-item { color: #fff4f2; font-weight: 400; }
-        .pulse-ticker-sep { color: rgba(255,235,220,.42); }
+        .pulse-ticker-item { color: #d6d1df; font-weight: 400; }
+        .pulse-ticker-sep { color: rgba(216,198,167,.42); }
         .item-modal-overlay { background: rgba(2,4,10,.78); backdrop-filter: blur(10px); }
         .item-modal {
           border: 1px solid rgba(201,194,222,.18);
@@ -2264,6 +2265,10 @@ const stopSpaceSound = () => {
           box-shadow: 0 32px 100px rgba(0,0,0,.58);
         }
         @media (max-width: 760px) {
+          .cultural-screen {
+            gap: 8px;
+            padding: 8px 8px 38px;
+          }
           .institution-info { max-width: 68vw; font-size: .7rem; padding: 7px 10px; }
           .q-header { top: 10px; right: 10px; font-size: .67rem; padding-inline: 8px; }
           .q-expand-btn, .quad-plus-btn, .q2-location-btn { width: 29px; height: 29px; }
