@@ -108,7 +108,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div style={{
+    <div className="cosmos-auth cosmos-register-institution" style={{
       minHeight: '100vh',
       background: `linear-gradient(135deg, ${COLORS.darkNavy} 0%, ${COLORS.teal} 100%)`,
       display: 'flex',
@@ -117,7 +117,7 @@ export default function RegisterPage() {
       padding: '20px',
       direction: 'rtl',
     }}>
-      <div style={{
+      <div className="cosmos-auth-card" style={{
         background: 'white',
         borderRadius: 30,
         padding: '50px',

@@ -964,3 +964,127 @@ tbody tr {
     border-radius: 8px;
   }
 }
+
+/* Shared, reference-led account and institution experience. */
+.cosmos-auth {
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(96,72,151,.18), transparent 42%),
+    radial-gradient(ellipse at 12% 88%, rgba(113,213,207,.045), transparent 38%),
+    #060710 !important;
+  min-height: 100dvh !important;
+  color: var(--ink);
+  font-family: var(--font);
+}
+.cosmos-auth::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 18% 24%, rgba(240,237,246,.45), transparent),
+    radial-gradient(1px 1px at 76% 18%, rgba(228,191,117,.38), transparent),
+    radial-gradient(1px 1px at 64% 72%, rgba(167,152,239,.35), transparent);
+  opacity: .55;
+}
+.cosmos-auth .cosmos-auth-card,
+.cosmos-auth-card {
+  background: linear-gradient(145deg, rgba(19,22,36,.96), rgba(9,13,23,.97)) !important;
+  border: 1px solid rgba(201,194,222,.15) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 32px 110px rgba(0,0,0,.55), inset 0 1px rgba(255,255,255,.025) !important;
+  backdrop-filter: blur(24px);
+  color: var(--ink) !important;
+}
+.cosmos-auth .cosmos-auth-card h1,
+.cosmos-auth .cosmos-auth-card h2 {
+  color: var(--ink) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.6px;
+  text-shadow: none !important;
+}
+.cosmos-auth .cosmos-auth-card p,
+.cosmos-auth .cosmos-auth-card label {
+  color: #aaa7bb !important;
+}
+.cosmos-auth .cosmos-auth-card [role="alert"],
+.cosmos-auth .cosmos-auth-card .error {
+  color: #ffb0b0 !important;
+}
+.cosmos-auth .cosmos-auth-card a {
+  text-decoration-color: rgba(228,191,117,.4);
+}
+.cosmos-auth .cosmos-auth-card option {
+  background: #0b0f19;
+  color: var(--ink);
+}
+.cosmos-auth input,
+.cosmos-auth select,
+.cosmos-auth textarea {
+  border-color: rgba(201,194,222,.15) !important;
+  border-radius: 5px !important;
+  background: rgba(3,5,11,.62) !important;
+  color: var(--ink) !important;
+  font-family: var(--font) !important;
+}
+.cosmos-auth input:focus,
+.cosmos-auth select:focus,
+.cosmos-auth textarea:focus {
+  border-color: rgba(228,191,117,.55) !important;
+  box-shadow: 0 0 0 3px rgba(228,191,117,.08) !important;
+}
+.cosmos-auth button[type="submit"],
+.cosmos-auth a[href="/"] {
+  border-radius: 5px !important;
+}
+.cosmos-auth button[type="submit"]:not(:disabled) {
+  color: #251b0c !important;
+  background: #d8c9a8 !important;
+  border: 1px solid #ead9b5 !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2) !important;
+}
+.cosmos-register-institution .cosmos-auth-card {
+  max-width: 620px !important;
+  padding: clamp(28px,5vw,46px) !important;
+}
+
+.cosmos-directory {
+  background:
+    radial-gradient(ellipse at 55% -10%, rgba(167,152,239,.08), transparent 48%),
+    #060710 !important;
+  font-family: var(--font) !important;
+}
+.cosmos-directory > div:first-child {
+  background: linear-gradient(180deg, #090c16, #060710) !important;
+  border-color: rgba(201,194,222,.1) !important;
+}
+.cosmos-directory > div:nth-child(2) {
+  background: rgba(6,9,16,.94) !important;
+  border-color: rgba(201,194,222,.1) !important;
+}
+.cosmos-directory h1 {
+  color: #eadcc3 !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+.cosmos-directory input,
+.cosmos-directory select {
+  border-radius: 5px !important;
+  border-color: rgba(201,194,222,.16) !important;
+  background: rgba(12,16,28,.86) !important;
+}
+.cosmos-directory a > div {
+  background: linear-gradient(145deg, rgba(18,22,36,.94), rgba(10,14,24,.95)) !important;
+  border-color: rgba(201,194,222,.12) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.2);
+}
+.cosmos-directory a > div:hover {
+  border-color: rgba(167,152,239,.34) !important;
+  box-shadow: 0 22px 60px rgba(0,0,0,.32), 0 0 0 1px rgba(167,152,239,.06) !important;
+}
+
+@media (max-width: 640px) {
+  .cosmos-auth { padding: 16px !important; }
+  .cosmos-auth .cosmos-auth-card { padding: 28px 20px !important; }
+  .cosmos-directory h1 { font-size: 1.75rem !important; }
+}

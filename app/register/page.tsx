@@ -288,7 +288,7 @@ export default function RegisterPage() {
     ? form.confirmPassword === form.password : null;
 
   return (
-    <div style={{
+    <div className="cosmos-auth cosmos-register" style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: 'radial-gradient(ellipse at 50% 30%, #171b2b 0%, #0b0c1a 55%, #060710 100%)',
       padding: '24px 16px', direction: 'rtl',
@@ -310,7 +310,7 @@ export default function RegisterPage() {
 
       {/* ─── لوحة تأكيد البريد بعد التسجيل ─── */}
       {emailSent && (
-        <div style={{
+        <div className="cosmos-auth-card" style={{
           width: '100%', maxWidth: 480,
           background: 'rgba(8,10,32,0.95)',
           border: '1px solid rgba(78,141,156,0.4)',
@@ -356,7 +356,7 @@ export default function RegisterPage() {
         </div>
       )}
 
-      {!emailSent && <div style={{
+      {!emailSent && <div className="cosmos-auth-card" style={{
         width: '100%', maxWidth: 500,
         background: 'rgba(8,10,32,0.93)',
         backdropFilter: 'blur(32px)', WebkitBackdropFilter: 'blur(32px)',

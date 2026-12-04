@@ -261,7 +261,7 @@ export default function InstitutionsPage() {
   }
 
   return (
-    <div style={{
+    <div className="cosmos-directory" style={{
       minHeight: '100vh', background: C.bg, direction: 'rtl',
       fontFamily: "'Alexandria', 'Tajawal', 'Segoe UI', sans-serif", color: C.text,
     }}>

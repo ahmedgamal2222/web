@@ -60,7 +60,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div style={{
+    <div className="cosmos-auth cosmos-login" style={{
       minHeight: '100dvh',
       background: 'radial-gradient(ellipse at 30% 20%, #171b2b 0%, #0b0c1a 60%, #060710 100%)',
       display: 'flex',
@@ -89,7 +89,7 @@ export default function LoginPage() {
       }} />
 
       {/* الكارت */}
-      <div style={{
+      <div className="cosmos-auth-card" style={{
         width: '100%',
         maxWidth: 440,
         background: 'linear-gradient(160deg, rgba(18,22,56,0.97) 0%, rgba(10,14,36,0.98) 100%)',
