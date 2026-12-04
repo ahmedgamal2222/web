@@ -94,6 +94,8 @@ export default function ScreenPage() {
   const [lectures, setLectures] = useState<any[]>([]);
   const [currentAd, setCurrentAd] = useState<any>(null);
   const [allAds, setAllAds] = useState<any[]>([]);
+  const [adIndex, setAdIndex] = useState(0);
+  const [adsPaused, setAdsPaused] = useState(false);
   const [agreements, setAgreements] = useState<any[]>([]);
   const [pulse, setPulse] = useState<PulseItem[]>([]);
   const [galaxyData, setGalaxyData] = useState<GalaxyData | null>(null);
@@ -371,20 +373,7 @@ export default function ScreenPage() {
           const j = Math.floor(Math.random() * (i + 1));
           [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
-        let index = 0;
         setCurrentAd(shuffled[0]);
-
-        adIntervalRef.current = setInterval(() => {
-          index = (index + 1) % shuffled.length;
-          // إعادة الخلط عند إكمال دورة كاملة
-          if (index === 0) {
-            for (let i = shuffled.length - 1; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-            }
-          }
-          setCurrentAd(shuffled[index]);
-        }, 5000);
       } catch (err) {
         console.error('Error fetching ads:', err);
       }
@@ -399,6 +388,21 @@ export default function ScreenPage() {
       clearInterval(refreshInterval);
     };
   }, [authenticated, institution]);
+
+  useEffect(() => {
+    if (!authenticated || adsPaused || allAds.length < 2) return;
+    adIntervalRef.current = setInterval(() => {
+      setAdIndex(index => (index + 1) % allAds.length);
+    }, 5000);
+    return () => {
+      if (adIntervalRef.current) clearInterval(adIntervalRef.current);
+    };
+  }, [allAds.length, adsPaused, authenticated]);
+
+  useEffect(() => {
+    if (!allAds.length) return;
+    setCurrentAd(allAds[adIndex % allAds.length]);
+  }, [adIndex, allAds]);
 
   // ─── عداد الإعلان التنازلي ──────────────────────────────────────────────────
   useEffect(() => {
@@ -2148,6 +2152,8 @@ const stopSpaceSound = () => {
           width: 100%;
           height: 100%;
         }
+        .screen-cosmos canvas { touch-action: none; cursor: grab; }
+        .screen-cosmos canvas:active { cursor: grabbing; }
         .screen-cosmos-vignette {
           pointer-events: none;
           background:
@@ -2232,6 +2238,35 @@ const stopSpaceSound = () => {
         }
         .screen-cosmos-caption span { color: #d5bb82; font-size: 20px; }
         .screen-cosmos-caption strong { font-weight: 400; }
+        .screen-cosmos-controls {
+          position: absolute;
+          bottom: 12px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 6;
+          display: flex;
+          align-items: center;
+          gap: 1px;
+          padding: 3px 5px;
+          border: 1px solid rgba(255,255,255,.1);
+          border-radius: 4px;
+          background: rgba(5,8,18,.86);
+          backdrop-filter: blur(12px);
+          direction: ltr;
+        }
+        .screen-cosmos-controls button {
+          width: 29px;
+          height: 29px;
+          display: grid;
+          place-items: center;
+          padding: 0;
+          border: 0;
+          border-radius: 3px;
+          background: transparent;
+          color: #aaa7bc;
+          font: 400 20px/1 var(--font);
+        }
+        .screen-cosmos-controls button:hover { color: #e6d7bf; background: rgba(255,255,255,.05); }
         .galaxy-quadrant > .q-header { display: none; }
         .q-expand-btn,
         .quad-plus-btn,
@@ -2355,6 +2390,48 @@ const stopSpaceSound = () => {
         }
         .ad-no-image .ad-full-title { color: #e7d5b2; text-shadow: 0 0 28px rgba(228,191,117,.12); }
         .ad-star-deco { color: #d8c9a8; }
+        .ad-navigation {
+          position: absolute;
+          inset-inline: 18px;
+          bottom: 14px;
+          z-index: 24;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          pointer-events: auto;
+        }
+        .ad-navigation > button {
+          width: 28px;
+          height: 28px;
+          display: grid;
+          place-items: center;
+          padding: 0;
+          border: 1px solid rgba(216,198,167,.2);
+          border-radius: 4px;
+          background: rgba(7,11,20,.72);
+          color: #b5adbe;
+          font: 500 17px/1 var(--font);
+          backdrop-filter: blur(12px);
+        }
+        .ad-navigation > button:hover { color: #eadcc5; border-color: rgba(216,198,167,.5); }
+        .ad-navigation > button:last-child { margin-inline-start: auto; }
+        .ad-dots { display: flex; align-items: center; gap: 5px; direction: ltr; }
+        .ad-dots button {
+          position: relative;
+          width: 18px;
+          height: 18px;
+          padding: 0;
+          background: transparent;
+          border: 0;
+        }
+        .ad-dots button:after {
+          content: '';
+          position: absolute;
+          inset: 6px;
+          border-radius: 50%;
+          background: #62687a;
+        }
+        .ad-dots button.active:after { background: #e0c992; box-shadow: 0 0 9px rgba(213,187,130,.38); }
         .pulse-ticker-bar {
           height: 30px;
           background: rgba(20,15,31,.97);
@@ -2433,7 +2510,7 @@ const stopSpaceSound = () => {
                 onClick={() => setExpandedQuadrant(expandedQuadrant === 1 ? null : 1)}
                 title={expandedQuadrant === 1 ? 'تصغير' : 'تكبير'}
               >
-                {expandedQuadrant === 1 ? '⊡' : '⊞'}
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
               </button>
             </div>
             </div>
@@ -2640,7 +2717,7 @@ const stopSpaceSound = () => {
         onMouseLeave={stopSpaceSound}
       >
         <button className="q-expand-btn" onClick={() => setExpandedQuadrant(expandedQuadrant === 2 ? null : 2)} title={expandedQuadrant === 2 ? 'تصغير' : 'تكبير'}>
-          {expandedQuadrant === 2 ? '⊡' : '⊞'}
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
         </button>
         <button
           className={`q2-location-btn${focusStarId !== undefined ? ' active' : ''}`}
@@ -2718,14 +2795,14 @@ const stopSpaceSound = () => {
       {/* الربع 3: نبض المجرة — التدفق المدمج */}
       <div className={`quadrant${expandedQuadrant === 3 ? ' expanded' : ''}`}>
         <button className="q-expand-btn" onClick={() => setExpandedQuadrant(expandedQuadrant === 3 ? null : 3)} title={expandedQuadrant === 3 ? 'تصغير' : 'تكبير'}>
-          {expandedQuadrant === 3 ? '⊡' : '⊞'}
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
         </button>
         <button
           onClick={() => setShowTweetModal(true)}
           title="إضافة تغريدة"
           className="quad-plus-btn"
         >+</button>
-        <div className="q-header">💫 نبض المجرة</div>
+        <div className="q-header">نبض المجرة</div>
         <div className="pulse-list">
           {combinedFeed.length > 0 ? combinedFeed.map((item) => {
             const isPulse = item.type === 'pulse';
@@ -2738,8 +2815,12 @@ const stopSpaceSound = () => {
               <div
                 key={`${item.type}-${item.id}`}
                 className={`feed-item feed-${item.type}`}
-                style={{ cursor: canEdit ? 'pointer' : 'default', position: 'relative' }}
-                onClick={() => canEdit && setSelectedPulseId(prev => prev === item.id ? null : item.id)}
+                style={{ cursor: 'pointer', position: 'relative' }}
+                onClick={() => {
+                  if (item.type === 'pulse') setSelectedPulse(item);
+                  else setSelectedItem(item);
+                  if (canEdit) setSelectedPulseId(prev => prev === item.id ? null : item.id);
+                }}
                 onMouseEnter={() => canEdit && setHoveredPulseId(item.id)}
                 onMouseLeave={() => setHoveredPulseId(null)}
               >
@@ -2787,13 +2868,14 @@ const stopSpaceSound = () => {
       {/* الربع 4: إعلانات — عرض إعلان واحد في كل مرة */}
       <div className={`quadrant${expandedQuadrant === 4 ? ' expanded' : ''}`}>
         <button className="q-expand-btn" onClick={() => setExpandedQuadrant(expandedQuadrant === 4 ? null : 4)} title={expandedQuadrant === 4 ? 'تصغير' : 'تكبير'}>
-          {expandedQuadrant === 4 ? '⊡' : '⊞'}
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
         </button>
         <button
           onClick={() => setShowAdModal(true)}
           title="إنشاء إعلان"
           className="quad-plus-btn"
         >+</button>
+        <div className="q-header">الإعلانات</div>
         {currentAd ? (
           <div key={currentAd.id} className="ad-full">
             {/* عداد تنازلي دائري */}
@@ -2849,6 +2931,25 @@ const stopSpaceSound = () => {
                 )}
               </div>
             )}
+            {allAds.length > 1 && (
+              <div className="ad-navigation" aria-label="التحكم في الإعلانات">
+                <button type="button" onClick={() => setAdIndex(i => (i - 1 + allAds.length) % allAds.length)} aria-label="الإعلان السابق">‹</button>
+                <div className="ad-dots">
+                  {allAds.map((ad, index) => (
+                    <button
+                      key={ad.id ?? index}
+                      type="button"
+                      className={index === adIndex ? 'active' : ''}
+                      onClick={() => setAdIndex(index)}
+                      aria-label={`الإعلان ${index + 1}`}
+                      aria-pressed={index === adIndex}
+                    />
+                  ))}
+                </div>
+                <button type="button" onClick={() => setAdIndex(i => (i + 1) % allAds.length)} aria-label="الإعلان التالي">›</button>
+                <button type="button" onClick={() => setAdsPaused(value => !value)} aria-label={adsPaused ? 'تشغيل تبديل الإعلانات' : 'إيقاف تبديل الإعلانات'} aria-pressed={adsPaused}>{adsPaused ? '▷' : 'Ⅱ'}</button>
+              </div>
+            )}
           </div>
         ) : (
           <div className="ad-full-placeholder">
@@ -2862,7 +2963,7 @@ const stopSpaceSound = () => {
       {/* شريط نبض المجرة — مثل شريط الأخبار */}
       {pulse.length > 0 && (
         <div className="pulse-ticker-bar">
-          <div className="pulse-ticker-label">⚡ نبض المجرة</div>
+          <div className="pulse-ticker-label">نبض المجرة</div>
           <div className="pulse-ticker-track">
             <div className="pulse-ticker-scroll">
               {pulse.map((item, i) => (

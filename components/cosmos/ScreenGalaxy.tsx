@@ -105,6 +105,10 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
     let centerX = 0;
     let centerY = 0;
     let yaw = -0.28;
+    let targetPitch = 1.06;
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
     let elapsed = 0;
     let lastFrame = 0;
     let frame = 0;
@@ -114,7 +118,6 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
     const roll = -0.29;
     const cosineRoll = Math.cos(roll);
     const sineRoll = Math.sin(roll);
-    const pitch = 1.06;
 
     const glow = (x: number, y: number, radius: number, rgb: string, strength: number) => {
       const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
@@ -130,11 +133,11 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       const sineYaw = Math.sin(yaw);
       const xx = x * cosineYaw - y * sineYaw;
       const yy = x * sineYaw + y * cosineYaw;
-      const projectedY = yy * Math.cos(pitch) - z * Math.sin(pitch);
-      const depth = 1450 / (1450 + yy * Math.sin(pitch) + z * Math.cos(pitch));
+      const projectedY = yy * Math.cos(targetPitch) - z * Math.sin(targetPitch);
+      const depth = 1450 / (1450 + yy * Math.sin(targetPitch) + z * Math.cos(targetPitch));
       return {
-        x: centerX + (xx * cosineRoll - projectedY * sineRoll) * scale * depth,
-        y: centerY + (xx * sineRoll + projectedY * cosineRoll) * scale * depth,
+        x: centerX + panX + (xx * cosineRoll - projectedY * sineRoll) * scale * zoom * depth,
+        y: centerY + panY + (xx * sineRoll + projectedY * cosineRoll) * scale * zoom * depth,
         depth,
       };
     };
@@ -205,12 +208,72 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       scale = Math.min(width * 0.92, height * 1.08) / 950;
       centerX = width * 0.5;
       centerY = height * 0.51;
+      panX = 0;
+      panY = 0;
       if (focusStarId && selectedPosition) {
         const focus = project(selectedPosition.x, selectedPosition.y, selectedPosition.z);
-        centerX += width * 0.5 - focus.x;
-        centerY += height * 0.5 - focus.y;
+        panX += width * 0.5 - focus.x;
+        panY += height * 0.5 - focus.y;
       }
     };
+
+    const pointers = new Map<number, { x: number; y: number }>();
+    let dragStart: { x: number; y: number; yaw: number; pitch: number } | null = null;
+    let pinchStart: { distance: number; zoom: number } | null = null;
+    const pointerDown = (event: PointerEvent) => {
+      if (event.button !== 0) return;
+      canvas.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 1) dragStart = { x: event.clientX, y: event.clientY, yaw, pitch: targetPitch };
+      if (pointers.size === 2) {
+        const values = [...pointers.values()];
+        pinchStart = { distance: Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y), zoom };
+      }
+    };
+    const pointerMove = (event: PointerEvent) => {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 2 && pinchStart) {
+        const values = [...pointers.values()];
+        const distance = Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y);
+        zoom = Math.max(0.65, Math.min(2.8, pinchStart.zoom * distance / pinchStart.distance));
+      } else if (pointers.size === 1 && dragStart) {
+        yaw = dragStart.yaw + (event.clientX - dragStart.x) * 0.004;
+        targetPitch = Math.max(0.5, Math.min(1.38, dragStart.pitch + (event.clientY - dragStart.y) * 0.0025));
+      }
+    };
+    const pointerUp = (event: PointerEvent) => {
+      pointers.delete(event.pointerId);
+      if (pointers.size === 1) {
+        const point = [...pointers.values()][0];
+        dragStart = { ...point, yaw, pitch: targetPitch };
+      } else if (!pointers.size) {
+        dragStart = null;
+        pinchStart = null;
+      }
+    };
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault();
+      zoom = Math.max(0.65, Math.min(2.8, zoom * Math.exp(-event.deltaY * 0.0012)));
+    };
+    canvas.addEventListener('pointerdown', pointerDown);
+    canvas.addEventListener('pointermove', pointerMove);
+    canvas.addEventListener('pointerup', pointerUp);
+    canvas.addEventListener('pointercancel', pointerUp);
+    canvas.addEventListener('wheel', wheel, { passive: false });
+    const control = (event: Event) => {
+      const action = (event as CustomEvent<string>).detail;
+      if (action === 'in') zoom = Math.min(2.8, zoom + 0.2);
+      if (action === 'out') zoom = Math.max(0.65, zoom - 0.2);
+      if (action === 'reset') {
+        yaw = -0.28;
+        targetPitch = 1.06;
+        zoom = 1;
+        panX = 0;
+        panY = 0;
+      }
+    };
+    canvas.ownerDocument.addEventListener('screen-galaxy-control', control);
 
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
@@ -221,6 +284,12 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       stopped = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
+      canvas.removeEventListener('pointerdown', pointerDown);
+      canvas.removeEventListener('pointermove', pointerMove);
+      canvas.removeEventListener('pointerup', pointerUp);
+      canvas.removeEventListener('pointercancel', pointerUp);
+      canvas.removeEventListener('wheel', wheel);
+      canvas.ownerDocument.removeEventListener('screen-galaxy-control', control);
       nodes.replaceChildren();
     };
   }, [data.links, focusStarId, highlightStarId, selectedId, stars]);
@@ -231,6 +300,13 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       <div className="screen-cosmos-vignette" aria-hidden="true" />
       <div ref={nodesRef} className="screen-cosmos-nodes" aria-hidden="true" />
       <div className="screen-cosmos-caption"><span>✧</span><strong>المجرة الحضارية</strong></div>
+      <div className="screen-cosmos-controls" role="group" aria-label="التحكم في المجرة">
+        <button type="button" onClick={() => document.dispatchEvent(new CustomEvent('screen-galaxy-control', { detail: 'out' }))} aria-label="تصغير المجرة">−</button>
+        <button type="button" onClick={() => document.dispatchEvent(new CustomEvent('screen-galaxy-control', { detail: 'in' }))} aria-label="تكبير المجرة">+</button>
+        <button type="button" onClick={() => document.dispatchEvent(new CustomEvent('screen-galaxy-control', { detail: 'reset' }))} aria-label="المشهد الكامل">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="2"/></svg>
+        </button>
+      </div>
     </div>
   );
 }
