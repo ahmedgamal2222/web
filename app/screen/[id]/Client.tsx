@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { verifyScreen, screenActivate, fetchInstitution, fetchEvents, fetchNews, fetchLectures, fetchGalaxyData, checkLectureRecording, fetchAgreements, fetchPulse, updatePulse, deletePulse, screenConnect, API_BASE } from '@/lib/api';
 import type { PulseItem } from '@/lib/api';
-import GalaxyCanvas from '@/components/GalaxyCanvas';
+import ScreenGalaxy from '@/components/cosmos/ScreenGalaxy';
 import type { GalaxyData } from '@/lib/types';
 import PulseDetailPopup from '@/components/PulseDetailPopup';
 import { AdCreateModal } from '@/app/institutions/[id]/Client';
@@ -2086,7 +2086,7 @@ const stopSpaceSound = () => {
         }
         .cultural-screen {
           gap: 14px;
-          padding: 12px 14px 42px;
+          padding: 46px 14px 42px;
           background:
             radial-gradient(circle at 48% 42%, rgba(105,79,162,.08), transparent 36%),
             #03050b;
@@ -2107,21 +2107,24 @@ const stopSpaceSound = () => {
         .q-header {
           top: 14px;
           right: 16px;
-          padding: 5px 12px;
-          border: 1px solid rgba(216,198,167,.24);
-          border-radius: 4px;
-          color: #d8c6a7;
-          background: rgba(8,12,21,.82);
+          padding: 2px 0;
+          border: 0;
+          border-radius: 0;
+          color: #e0e1e6;
+          background: transparent;
           box-shadow: none;
-          font-size: .78rem;
-          font-weight: 500;
+          font-size: .88rem;
+          font-weight: 400;
           letter-spacing: 0;
-          backdrop-filter: blur(14px);
+          backdrop-filter: none;
+          text-shadow: 0 1px 8px rgba(0,0,0,.8);
         }
         .institution-info {
-          top: 14px;
-          right: 50%;
-          transform: translateX(50%);
+          top: 6px;
+          right: 14px;
+          left: auto;
+          transform: none;
+          max-width: min(520px, calc(100vw - 28px));
           padding: 8px 16px;
           border-radius: 6px;
           border-color: rgba(216,198,167,.23);
@@ -2131,6 +2134,105 @@ const stopSpaceSound = () => {
           backdrop-filter: blur(18px);
         }
         .institution-name { color: #e3d4b8; font-weight: 600; }
+        .screen-cosmos {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #05070b;
+        }
+        .screen-cosmos canvas,
+        .screen-cosmos-nodes,
+        .screen-cosmos-vignette {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+        }
+        .screen-cosmos-vignette {
+          pointer-events: none;
+          background:
+            linear-gradient(0deg, #05070bcc, transparent 25%, transparent 78%, #05070b99),
+            linear-gradient(90deg, #05070b33, transparent 35%, transparent 70%, #05070b66);
+          z-index: 2;
+        }
+        .screen-cosmos-nodes { z-index: 3; pointer-events: none; }
+        .screen-cosmos-node {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 30px;
+          height: 30px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: opacity .25s;
+        }
+        .screen-cosmos-core {
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: var(--node-color);
+          box-shadow: 0 0 8px 2px var(--node-color), 0 0 22px 4px color-mix(in srgb,var(--node-color) 30%,transparent);
+        }
+        .screen-cosmos-ring {
+          position: absolute;
+          inset: 5px;
+          border: 1px solid color-mix(in srgb,var(--node-color) 42%,transparent);
+          border-radius: 50%;
+          opacity: 0;
+          transform: scale(.65);
+          transition: opacity .25s, transform .25s;
+        }
+        .screen-cosmos-name {
+          position: absolute;
+          left: 25px;
+          top: 2px;
+          padding: 3px 7px;
+          color: #d4d0df;
+          background: #05070b99;
+          font-size: 11px;
+          line-height: 1.7;
+          white-space: nowrap;
+          opacity: 0;
+          transition: opacity .25s;
+        }
+        .screen-cosmos-node.is-featured .screen-cosmos-name {
+          opacity: .82;
+        }
+        .screen-cosmos-node.is-selected {
+          z-index: 4;
+        }
+        .screen-cosmos-node.is-selected .screen-cosmos-core {
+          width: 7px;
+          height: 7px;
+          background: #fff7e7;
+          box-shadow: 0 0 8px 3px #fff3, 0 0 26px 7px var(--node-color);
+        }
+        .screen-cosmos-node.is-selected .screen-cosmos-ring {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+        .screen-cosmos-node.is-selected .screen-cosmos-name {
+          opacity: 1;
+          color: #e8dccb;
+          background: #060912e8;
+        }
+        .screen-cosmos-node.is-outside { visibility: hidden; }
+        .screen-cosmos-caption {
+          position: absolute;
+          top: 13px;
+          right: 16px;
+          z-index: 5;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: #c4c8d2;
+          font-size: 12px;
+          pointer-events: none;
+        }
+        .screen-cosmos-caption span { color: #d5bb82; font-size: 20px; }
+        .screen-cosmos-caption strong { font-weight: 400; }
+        .galaxy-quadrant > .q-header { display: none; }
         .q-expand-btn,
         .quad-plus-btn,
         .q2-location-btn {
@@ -2143,6 +2245,11 @@ const stopSpaceSound = () => {
           font: 500 19px/1 Alexandria, sans-serif !important;
           box-shadow: none !important;
           backdrop-filter: blur(12px);
+          position: absolute;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0;
         }
         .q-expand-btn:hover,
         .quad-plus-btn:hover,
@@ -2158,6 +2265,12 @@ const stopSpaceSound = () => {
           background: linear-gradient(180deg, rgba(5,8,16,.95), rgba(8,11,21,.88)) !important;
           border-bottom: 1px solid rgba(201,194,222,.10) !important;
           backdrop-filter: blur(18px);
+        }
+        .q1-panel-title {
+          margin-inline-end: auto;
+          color: #e0e1e6;
+          font-size: .9rem;
+          font-weight: 400;
         }
         .q1-video-wrap { background: #010308; }
         .q1-info-bar {
@@ -2203,15 +2316,15 @@ const stopSpaceSound = () => {
           animation: blink 1.25s infinite;
         }
         .badge-live-dot-only.is-recorded {
-          color: #d6d1df;
-          background: rgba(7,11,20,.82) !important;
-          border-color: rgba(201,194,222,.18);
-          box-shadow: none !important;
-          animation: none;
+          color: #fff;
+          background: #c9343d !important;
+          border-color: rgba(255,255,255,.14);
+          box-shadow: 0 5px 18px rgba(201,52,61,.24) !important;
+          animation: liveTagPulse 2.2s ease-in-out infinite;
         }
         .badge-live-dot-only.is-recorded .badge-live-dot {
-          background: #a798ef;
-          animation: none;
+          background: #fff;
+          animation: blink 1.25s infinite;
         }
         .pulse-list {
           padding: 50px 20px 20px;
@@ -2267,9 +2380,9 @@ const stopSpaceSound = () => {
         @media (max-width: 760px) {
           .cultural-screen {
             gap: 8px;
-            padding: 8px 8px 38px;
+            padding: 40px 8px 38px;
           }
-          .institution-info { max-width: 68vw; font-size: .7rem; padding: 7px 10px; }
+          .institution-info { max-width: calc(100vw - 16px); right: 8px; font-size: .7rem; padding: 7px 10px; }
           .q-header { top: 10px; right: 10px; font-size: .67rem; padding-inline: 8px; }
           .q-expand-btn, .quad-plus-btn, .q2-location-btn { width: 29px; height: 29px; }
           .badge-live-dot-only { height: 28px !important; padding-inline: 9px; font-size: .68rem; }
@@ -2308,6 +2421,7 @@ const stopSpaceSound = () => {
 
           {/* ─ شريط علوي: أزرار + بادج بث دائماً عند وجود فيديو ─ */}
           <div className="q1-topbar">
+            <span className="q1-panel-title">البث</span>
             <div className="q1-action-group">
               <button
                 onClick={() => setShowVideoModal(true)}
@@ -2454,12 +2568,12 @@ const stopSpaceSound = () => {
                 }}
               >
                 <span
-                  className={`badge-live-dot-only${liveLecture ? '' : ' is-recorded'}`}
-                  title={liveLecture ? 'البث الحضاري المباشر' : 'البث الحضاري — فيديو مسجّل'}
-                  aria-label={liveLecture ? 'البث الحضاري المباشر' : 'البث الحضاري، فيديو مسجّل'}
+                  className="badge-live-dot-only"
+                  title="بث مباشر"
+                  aria-label="بث مباشر"
                 >
                   <span className="badge-live-dot" />
-                  <span>البث الحضاري</span>
+                  <span>بث مباشر</span>
                 </span>
                 <button
                   className={`volume-toggle${!isVideoMuted ? ' vol-on' : ''}`}
@@ -2521,7 +2635,7 @@ const stopSpaceSound = () => {
 
       {/* الربع 2: المجرة مع إبراز المؤسسة */}
       <div
-        className={`quadrant${expandedQuadrant === 2 ? ' expanded' : ''}`}
+        className={`quadrant galaxy-quadrant${expandedQuadrant === 2 ? ' expanded' : ''}`}
         onMouseEnter={startSpaceSound}
         onMouseLeave={stopSpaceSound}
       >
@@ -2587,10 +2701,8 @@ const stopSpaceSound = () => {
             تشغيل صوت المجرة
           </button> */}
           {galaxyData ? (
-            <GalaxyCanvas
+            <ScreenGalaxy
               data={galaxyData}
-              autoRotate={true}
-              backgroundStarsCount={15000}
               highlightStarId={Number(resolvedId)}
               focusStarId={focusStarId}
             />
