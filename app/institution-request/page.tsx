@@ -237,6 +237,14 @@ export default function InstitutionRequestPage() {
 
   return (
     <div className="page-wrap page-inner" style={{ direction: 'rtl' }}>
+      <style>{`
+        .cosmos-request-form select option { background: #0b0f19; color: #f0edf6; }
+        .cosmos-request-form input::placeholder,
+        .cosmos-request-form textarea::placeholder { color: rgba(170,167,187,0.5); }
+        .cosmos-request-form input:focus,
+        .cosmos-request-form select:focus,
+        .cosmos-request-form textarea:focus { border-color: rgba(228,191,117,0.55) !important; box-shadow: 0 0 0 3px rgba(228,191,117,0.08); }
+      `}</style>
       <div style={{ maxWidth: 800, margin: '0 auto' }}>
         {/* الهيدر */}
         <div className="page-hero" style={{ marginBottom: 24 }}>
@@ -245,11 +253,12 @@ export default function InstitutionRequestPage() {
         </div>
 
         {/* النموذج */}
-        <form onSubmit={handleSubmit} style={{
-          background: 'white',
-          borderRadius: 'clamp(16px, 2.5vw, 28px)',
+        <form onSubmit={handleSubmit} className="cosmos-request-form" style={{
+          background: 'linear-gradient(145deg, rgba(23,27,43,0.94), rgba(9,13,23,0.96))',
+          border: '1px solid rgba(201,194,222,0.13)',
+          borderRadius: 'clamp(10px, 2vw, 14px)',
           padding: 'clamp(20px, 4vw, 40px)',
-          boxShadow: `0 10px 30px ${COLORS.darkNavy}20`,
+          boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
         }}>
           {error && (
             <div style={{
@@ -332,7 +341,7 @@ export default function InstitutionRequestPage() {
                   ))}
                 </select>
               ) : (
-                <input type="text" name="city" value={formData.city} onChange={handleChange} required style={{ ...inputStyle, background: '#f5f5f5', cursor: 'not-allowed' }} placeholder="اختر الدولة أولا" disabled />
+                <input type="text" name="city" value={formData.city} onChange={handleChange} required style={{ ...inputStyle, background: 'rgba(3,5,11,0.35)', opacity: 0.6, cursor: 'not-allowed' }} placeholder="اختر الدولة أولا" disabled />
               )}
             </Field>
           </div>
@@ -452,10 +461,10 @@ export default function InstitutionRequestPage() {
               style={{
                 flex: 2,
                 padding: '15px',
-                background: (loading || !isEmailVerified) ? `${COLORS.teal}50` : COLORS.teal,
-                color: 'white',
-                border: 'none',
-                borderRadius: 40,
+                background: (loading || !isEmailVerified) ? 'rgba(216,201,168,0.35)' : '#d8c9a8',
+                color: '#251b0c',
+                border: '1px solid #ead9b5',
+                borderRadius: 6,
                 fontSize: '1rem',
                 fontWeight: 600,
                 cursor: (loading || !isEmailVerified) ? 'not-allowed' : 'pointer',
@@ -468,11 +477,11 @@ export default function InstitutionRequestPage() {
               flex: 1,
               padding: '15px',
               background: 'transparent',
-              color: COLORS.teal,
-              border: `2px solid ${COLORS.teal}`,
-              borderRadius: 40,
+              color: '#c5bdd3',
+              border: '1px solid rgba(201,194,222,0.22)',
+              borderRadius: 6,
               fontSize: '1rem',
-              fontWeight: 600,
+              fontWeight: 500,
               textDecoration: 'none',
               textAlign: 'center',
             }}>
@@ -503,7 +512,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 0 }}>
-      <label style={{ display: 'block', marginBottom: 7, fontWeight: 600, color: COLORS.darkNavy, fontSize: '0.9rem' }}>
+      <label style={{ display: 'block', marginBottom: 7, fontWeight: 500, color: '#c5bdd3', fontSize: '0.9rem' }}>
         {label}
       </label>
       {children}
@@ -521,12 +530,13 @@ const grid2: React.CSSProperties = {
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '11px 14px',
-  border: `2px solid ${COLORS.teal}`,
-  borderRadius: 10,
+  border: '1px solid rgba(201,194,222,0.18)',
+  borderRadius: 6,
   fontSize: '0.95rem',
   outline: 'none',
-  background: '#fff',
-  color: '#1a1a2e',
+  background: 'rgba(3,5,11,0.6)',
+  color: '#f0edf6',
   boxSizing: 'border-box',
   transition: 'border-color 0.2s',
+  fontFamily: 'inherit',
 };

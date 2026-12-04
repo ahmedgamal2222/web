@@ -127,81 +127,84 @@ export default function PulseDetailPopup({
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
       style={{
         position: 'fixed', inset: 0, zIndex: 9999,
-        background: 'rgba(5,3,20,0.88)',
+        background: 'rgba(3,4,13,0.73)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '20px',
-        backdropFilter: 'blur(6px)',
+        backdropFilter: 'blur(12px)',
       }}
     >
       <div style={{
-        background: 'linear-gradient(160deg, #1a1650 0%, #0e0c2e 100%)',
-        border: `1.5px solid ${item.is_featured ? GOLD + '66' : 'rgba(78,141,156,0.35)'}`,
-        borderRadius: 24,
-        maxWidth: 580, width: '100%',
-        padding: '32px 28px',
+        background: 'radial-gradient(ellipse at 85% 5%, rgba(39,33,63,0.5), transparent 50%), #090d18',
+        border: `1px solid ${item.is_featured ? GOLD + '55' : 'rgba(201,194,222,0.18)'}`,
+        borderRadius: 10,
+        maxWidth: 560, width: '100%',
+        padding: '38px 34px 32px',
         position: 'relative',
-        boxShadow: '0 32px 80px rgba(0,0,0,0.6)',
+        boxShadow: '0 40px 150px rgba(0,0,0,0.66)',
         maxHeight: '90vh', overflowY: 'auto',
         direction: 'rtl', fontFamily: 'Alexandria, Tajawal, sans-serif',
       }}>
         {/* زر الإغلاق */}
         <button
           onClick={onClose}
+          aria-label="إغلاق"
           style={{
             position: 'absolute', top: 14, left: 14,
-            background: 'rgba(255,255,255,0.08)',
-            border: 'none', borderRadius: '50%',
-            width: 34, height: 34, cursor: 'pointer',
-            color: '#aaa', fontSize: '1.1rem',
+            background: 'rgba(255,255,255,0.05)',
+            border: 'none', borderRadius: 7,
+            width: 32, height: 32, cursor: 'pointer',
+            color: '#a79cb7', fontSize: '1rem',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}
         >✕</button>
 
-        {/* أيقونة + توقيت */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-          <span style={{ fontSize: '2.4rem' }}>{icon}</span>
-          <div>
-            {item.is_featured === 1 && (
-              <div style={{
-                background: GOLD, color: '#1a1a1a',
-                fontSize: '0.65rem', fontWeight: 800,
-                padding: '2px 10px', borderRadius: 20,
-                display: 'inline-block', marginBottom: 4,
-              }}>✦ نبضة مميزة</div>
-            )}
+        {/* النوع + توقيت */}
+        <div style={{ marginBottom: 14 }}>
+          {item.is_featured === 1 && (
+            <span style={{
+              background: 'rgba(228,191,117,0.12)', color: MINT,
+              border: '1px solid rgba(228,191,117,0.3)',
+              fontSize: '0.7rem', fontWeight: 600,
+              padding: '3px 11px', borderRadius: 4,
+              display: 'inline-block', marginBottom: 10,
+            }}>✦ نبضة مميزة</span>
+          )}
+          <div style={{ color: '#b4a0d3', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: '1.1rem' }}>{icon}</span>
+            <span>{type === 'event' ? 'حدث' : type === 'institution' ? 'مؤسسة' : type === 'news' ? 'خبر' : 'نبضة'}</span>
             {(() => {
               const label = timeAgo((item as any).pulse_date || (item as any).created_at || (item as any).date || '');
-              return label ? <div style={{ color: '#6e6a99', fontSize: '0.78rem' }}>⏱ {label}</div> : null;
+              return label ? <span style={{ color: '#6e6a99' }}>· {label}</span> : null;
             })()}
           </div>
         </div>
 
         {/* صورة النبضة */}
         {item.image_url && (
-          <div style={{ borderRadius: 14, overflow: 'hidden', marginBottom: 20, maxHeight: 200 }}>
+          <div style={{ borderRadius: 8, overflow: 'hidden', marginBottom: 18, maxHeight: 200, border: '1px solid rgba(255,255,255,0.06)' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={item.image_url} alt="" style={{ width: '100%', objectFit: 'cover' }} />
           </div>
         )}
 
         {/* نص النبضة */}
-        <p style={{
-          color: '#e0dcff', fontSize: '1.05rem', lineHeight: 1.75,
-          margin: '0 0 24px', fontWeight: 500,
+        <h2 style={{
+          color: '#f0edf6', fontSize: '1.35rem', lineHeight: 1.7,
+          margin: '0 0 8px', fontWeight: 500, letterSpacing: '-0.4px',
         }}>
           {item.content}
-        </p>
+        </h2>
 
         {/* تفاصيل النوع */}
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '20px 0', color: '#556' }}>
+          <div style={{ textAlign: 'center', padding: '20px 0', color: '#6b6782', fontSize: '0.9rem' }}>
             جارٍ تحميل التفاصيل…
           </div>
         ) : detail ? (
           <div style={{
-            background: 'rgba(78,141,156,0.07)',
-            border: '1px solid rgba(78,141,156,0.2)',
-            borderRadius: 14, padding: '18px 20px', marginBottom: 24,
+            background: 'rgba(167,152,239,0.06)',
+            border: '1px solid rgba(167,152,239,0.18)',
+            borderRadius: 8, padding: '18px 20px', marginBottom: 22, marginTop: 18,
           }}>
             {/* مؤسسة */}
             {type === 'institution' && (
@@ -297,11 +300,11 @@ export default function PulseDetailPopup({
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
           <button onClick={onClose} style={{
             padding: '10px 22px',
-            background: 'rgba(255,255,255,0.06)',
-            border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: 30, cursor: 'pointer',
-            color: '#aaa', fontFamily: 'Alexandria, Tajawal, sans-serif',
-            fontWeight: 600, fontSize: '0.9rem',
+            background: 'rgba(255,255,255,0.05)',
+            border: '1px solid rgba(201,194,222,0.14)',
+            borderRadius: 5, cursor: 'pointer',
+            color: '#c5bdd3', fontFamily: 'Alexandria, Tajawal, sans-serif',
+            fontWeight: 500, fontSize: '0.9rem',
           }}>
             إغلاق
           </button>
@@ -309,10 +312,10 @@ export default function PulseDetailPopup({
           {type === 'institution' && item.url && (
             <button onClick={() => { router.push(item.url!); onClose(); }} style={{
               padding: '10px 24px',
-              background: `linear-gradient(135deg,${TEAL},${NAVY})`,
-              border: 'none', borderRadius: 30, cursor: 'pointer',
-              color: '#fff', fontFamily: 'Alexandria, Tajawal, sans-serif',
-              fontWeight: 700, fontSize: '0.9rem',
+              background: '#d8c9a8',
+              border: '1px solid #ead9b5', borderRadius: 5, cursor: 'pointer',
+              color: '#251b0c', fontFamily: 'Alexandria, Tajawal, sans-serif',
+              fontWeight: 600, fontSize: '0.9rem',
             }}>
               🏛️ عرض المؤسسة →
             </button>
@@ -321,10 +324,10 @@ export default function PulseDetailPopup({
           {type === 'event' && item.url && !isEventEnded && (
             <button onClick={() => { router.push(item.url!); onClose(); }} style={{
               padding: '10px 24px',
-              background: `linear-gradient(135deg,${TEAL},${NAVY})`,
-              border: 'none', borderRadius: 30, cursor: 'pointer',
-              color: '#fff', fontFamily: 'Alexandria, Tajawal, sans-serif',
-              fontWeight: 700, fontSize: '0.9rem',
+              background: '#d8c9a8',
+              border: '1px solid #ead9b5', borderRadius: 5, cursor: 'pointer',
+              color: '#251b0c', fontFamily: 'Alexandria, Tajawal, sans-serif',
+              fontWeight: 600, fontSize: '0.9rem',
             }}>
               📅 عرض الفعالية →
             </button>
@@ -333,10 +336,10 @@ export default function PulseDetailPopup({
           {type === 'news' && item.url && (
             <button onClick={() => { router.push(item.url!); onClose(); }} style={{
               padding: '10px 24px',
-              background: `linear-gradient(135deg,${TEAL},${NAVY})`,
-              border: 'none', borderRadius: 30, cursor: 'pointer',
-              color: '#fff', fontFamily: 'Alexandria, Tajawal, sans-serif',
-              fontWeight: 700, fontSize: '0.9rem',
+              background: '#d8c9a8',
+              border: '1px solid #ead9b5', borderRadius: 5, cursor: 'pointer',
+              color: '#251b0c', fontFamily: 'Alexandria, Tajawal, sans-serif',
+              fontWeight: 600, fontSize: '0.9rem',
             }}>
               📢 قراءة الخبر كاملاً →
             </button>
@@ -345,10 +348,10 @@ export default function PulseDetailPopup({
           {type === 'other' && item.url && (
             <button onClick={() => { router.push(item.url!); onClose(); }} style={{
               padding: '10px 24px',
-              background: `linear-gradient(135deg,${TEAL},${NAVY})`,
-              border: 'none', borderRadius: 30, cursor: 'pointer',
-              color: '#fff', fontFamily: 'Alexandria, Tajawal, sans-serif',
-              fontWeight: 700, fontSize: '0.9rem',
+              background: '#d8c9a8',
+              border: '1px solid #ead9b5', borderRadius: 5, cursor: 'pointer',
+              color: '#251b0c', fontFamily: 'Alexandria, Tajawal, sans-serif',
+              fontWeight: 600, fontSize: '0.9rem',
             }}>
               عرض التفاصيل →
             </button>

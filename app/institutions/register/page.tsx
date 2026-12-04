@@ -137,13 +137,13 @@ export default function RegisterPage() {
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: '2rem',
-            color: COLORS.darkNavy,
+            color: '#ece8f4',
           }}>
             ✦
           </div>
           <h1 style={{
             fontSize: '2rem',
-            color: COLORS.darkNavy,
+            color: '#ece8f4',
             margin: 0,
           }}>
             إنشاء حساب جديد
@@ -199,7 +199,7 @@ export default function RegisterPage() {
                 <label style={{
                   display: 'block',
                   marginBottom: 8,
-                  color: COLORS.darkNavy,
+                  color: '#ece8f4',
                   fontWeight: 600,
                 }}>
                   الاسم (بالعربية) *
@@ -225,7 +225,7 @@ export default function RegisterPage() {
                 <label style={{
                   display: 'block',
                   marginBottom: 8,
-                  color: COLORS.darkNavy,
+                  color: '#ece8f4',
                   fontWeight: 600,
                 }}>
                   الاسم (بالإنجليزية) *
@@ -251,7 +251,7 @@ export default function RegisterPage() {
                 <label style={{
                   display: 'block',
                   marginBottom: 8,
-                  color: COLORS.darkNavy,
+                  color: '#ece8f4',
                   fontWeight: 600,
                 }}>
                   البريد الإلكتروني *
@@ -277,7 +277,7 @@ export default function RegisterPage() {
                 <label style={{
                   display: 'block',
                   marginBottom: 8,
-                  color: COLORS.darkNavy,
+                  color: '#ece8f4',
                   fontWeight: 600,
                 }}>
                   رقم الهاتف
@@ -328,7 +328,7 @@ export default function RegisterPage() {
                 <label style={{
                   display: 'block',
                   marginBottom: 8,
-                  color: COLORS.darkNavy,
+                  color: '#ece8f4',
                   fontWeight: 600,
                 }}>
                   نوع الحساب *
@@ -359,7 +359,7 @@ export default function RegisterPage() {
                   <label style={{
                     display: 'block',
                     marginBottom: 8,
-                    color: COLORS.darkNavy,
+                    color: '#ece8f4',
                     fontWeight: 600,
                   }}>
                     اختر المؤسسة *
@@ -393,7 +393,7 @@ export default function RegisterPage() {
                 <label style={{
                   display: 'block',
                   marginBottom: 8,
-                  color: COLORS.darkNavy,
+                  color: '#ece8f4',
                   fontWeight: 600,
                 }}>
                   كلمة المرور *
@@ -420,7 +420,7 @@ export default function RegisterPage() {
                 <label style={{
                   display: 'block',
                   marginBottom: 8,
-                  color: COLORS.darkNavy,
+                  color: '#ece8f4',
                   fontWeight: 600,
                 }}>
                   تأكيد كلمة المرور *

@@ -1297,14 +1297,14 @@ const stopSpaceSound = () => {
           display: inline-flex;
           flex-shrink: 0;
           align-items: center;
-          min-width: 100vw;
         }
         .pulse-ticker-item {
           color: #fff;
           font-size: 0.82rem;
-          font-weight: 600;
+          font-weight: 500;
           padding: 0 20px;
           direction: rtl;
+          white-space: nowrap;
         }
         .pulse-ticker-sep {
           color: rgba(255,255,255,0.35);
@@ -1713,12 +1713,12 @@ const stopSpaceSound = () => {
         /* عداد الإعلان */
         .ad-countdown {
           position: absolute;
-          bottom: 14px; left: 14px;
-          width: 48px; height: 48px;
+          top: 12px; left: 12px;
+          width: 40px; height: 40px;
           z-index: 20;
           pointer-events: none;
         }
-        .ad-countdown svg { display: block; }
+        .ad-countdown svg { display: block; width: 40px; height: 40px; }
         .ad-countdown-num {
           position: absolute;
           top: 50%; left: 50%;
@@ -2251,7 +2251,7 @@ const stopSpaceSound = () => {
           bottom: 12px;
           left: 50%;
           transform: translateX(-50%);
-          z-index: 6;
+          z-index: 8;
           display: flex;
           align-items: center;
           gap: 4px;
@@ -2261,6 +2261,8 @@ const stopSpaceSound = () => {
           background: rgba(11,16,25,.85);
           backdrop-filter: blur(12px);
           direction: ltr;
+          pointer-events: auto;
+          box-shadow: 0 8px 26px rgba(0,0,0,.4);
         }
         .screen-cosmos-controls button {
           width: 34px;
@@ -3034,25 +3036,30 @@ const stopSpaceSound = () => {
       </div>
 
       {/* شريط نبض المجرة — مثل شريط الأخبار */}
-      {pulse.length > 0 && (
-        <div className="pulse-ticker-bar">
-          <div className="pulse-ticker-label">نبض المجرة</div>
-          <div className="pulse-ticker-track">
-            <div className="pulse-ticker-scroll">
-              {[0, 1].map(copy => (
-                <div className="pulse-ticker-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-                  {pulse.map(item => (
-                    <span key={`${copy}-${item.id}`} className="pulse-ticker-item">
-                      {item.content}
-                      <span className="pulse-ticker-sep">◆</span>
-                    </span>
-                  ))}
-                </div>
-              ))}
+      {pulse.length > 0 && (() => {
+        // Repeat items so a single set is always wider than the viewport (no gaps/empty flashes)
+        const unit: PulseItem[] = [];
+        while (unit.length < 14 && pulse.length) unit.push(...pulse);
+        return (
+          <div className="pulse-ticker-bar">
+            <div className="pulse-ticker-label">نبض المجرة</div>
+            <div className="pulse-ticker-track">
+              <div className="pulse-ticker-scroll">
+                {[0, 1].map(copy => (
+                  <div className="pulse-ticker-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                    {unit.map((item, i) => (
+                      <span key={`${copy}-${i}-${item.id}`} className="pulse-ticker-item">
+                        {item.content}
+                        <span className="pulse-ticker-sep">◆</span>
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Backdrop — إغلاق الربع المكبَّر بالنقر خارجه */}
       {expandedQuadrant !== null && (
