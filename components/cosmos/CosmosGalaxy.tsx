@@ -203,14 +203,14 @@ function AuthNav({ user, onLogout }: { user: any; onLogout: () => void }) {
   if (!user) {
     return (
       <>
-        <Link className="nav-item add-nav" href="/login?redirect=/institutions/register">أضف مؤسستك</Link>
+        <Link className="nav-item add-nav" href="/login?redirect=/institution-request">أضف مؤسستك</Link>
         <Link className="nav-item" href="/login">دخول</Link>
       </>
     );
   }
   return (
     <>
-      <Link className="nav-item add-nav" href="/institutions/register">أضف مؤسستك</Link>
+      <Link className="nav-item add-nav" href="/institution-request">أضف مؤسستك</Link>
       {(user?.role === 'admin' || user?.role === 'super_admin') && (
         <Link className="nav-item" href="/admin" style={{ color: '#e4bf75' }}>لوحة التحكم</Link>
       )}

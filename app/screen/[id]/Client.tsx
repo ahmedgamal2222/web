@@ -1288,8 +1288,16 @@ const stopSpaceSound = () => {
         }
         .pulse-ticker-scroll {
           display: flex;
+          width: max-content;
           white-space: nowrap;
           animation: pulse-scroll 45s linear infinite;
+          will-change: transform;
+        }
+        .pulse-ticker-set {
+          display: inline-flex;
+          flex-shrink: 0;
+          align-items: center;
+          min-width: 100vw;
         }
         .pulse-ticker-item {
           color: #fff;
@@ -1305,8 +1313,8 @@ const stopSpaceSound = () => {
           vertical-align: middle;
         }
         @keyframes pulse-scroll {
-          0%   { transform: translateX(100%); }
-          100% { transform: translateX(-100%); }
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
         }
         /* الشريط العلوي */
         .institution-info {
@@ -2966,11 +2974,15 @@ const stopSpaceSound = () => {
           <div className="pulse-ticker-label">نبض المجرة</div>
           <div className="pulse-ticker-track">
             <div className="pulse-ticker-scroll">
-              {pulse.map((item, i) => (
-                <span key={item.id} className="pulse-ticker-item">
-                  {item.content}
-                  <span className="pulse-ticker-sep">◆</span>
-                </span>
+              {[0, 1].map(copy => (
+                <div className="pulse-ticker-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                  {pulse.map(item => (
+                    <span key={`${copy}-${item.id}`} className="pulse-ticker-item">
+                      {item.content}
+                      <span className="pulse-ticker-sep">◆</span>
+                    </span>
+                  ))}
+                </div>
               ))}
             </div>
           </div>
