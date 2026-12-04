@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GalaxyData, GalaxyStar } from '@/lib/types';
 
 interface ScreenGalaxyProps {
@@ -29,6 +29,7 @@ function shortName(star: GalaxyStar) {
 export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: ScreenGalaxyProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const nodesRef = useRef<HTMLDivElement>(null);
+  const zoomValueRef = useRef<HTMLElement>(null);
 
   const stars = useMemo(() => data.stars || [], [data.stars]);
   const selectedId = focusStarId ?? highlightStarId;
@@ -144,6 +145,8 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
     let zoom = 1;
     let panX = 0;
     let panY = 0;
+    let motion = true;
+    let lastZoomShown = -1;
     let elapsed = 0;
     let lastFrame = 0;
     let frame = 0;
@@ -183,9 +186,14 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       if (time - lastFrame < 32) return;
       const delta = Math.min(60, time - (lastFrame || time));
       lastFrame = time;
-      if (!reduceMotion) {
+      if (!reduceMotion && motion) {
         elapsed += delta;
         yaw += delta * 0.000018;
+      }
+      const shown = Math.round(zoom * 100);
+      if (shown !== lastZoomShown && zoomValueRef.current) {
+        zoomValueRef.current.textContent = `${shown}%`;
+        lastZoomShown = shown;
       }
 
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -301,6 +309,10 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       const action = (event as CustomEvent<string>).detail;
       if (action === 'in') zoom = Math.min(2.8, zoom + 0.2);
       if (action === 'out') zoom = Math.max(0.65, zoom - 0.2);
+      if (action === 'motion') {
+        motion = !motion;
+        canvas.ownerDocument.dispatchEvent(new CustomEvent('screen-galaxy-motion', { detail: motion }));
+      }
       if (action === 'reset') {
         yaw = -0.28;
         targetPitch = 1.06;
@@ -336,13 +348,31 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       <div className="screen-cosmos-vignette" aria-hidden="true" />
       <div ref={nodesRef} className="screen-cosmos-nodes" aria-hidden="true" />
       <div className="screen-cosmos-caption"><span>✧</span><strong>المجرة الحضارية</strong></div>
-      <div className="screen-cosmos-controls" role="group" aria-label="التحكم في المجرة">
-        <button type="button" onClick={() => document.dispatchEvent(new CustomEvent('screen-galaxy-control', { detail: 'out' }))} aria-label="تصغير المجرة">−</button>
-        <button type="button" onClick={() => document.dispatchEvent(new CustomEvent('screen-galaxy-control', { detail: 'in' }))} aria-label="تكبير المجرة">+</button>
-        <button type="button" onClick={() => document.dispatchEvent(new CustomEvent('screen-galaxy-control', { detail: 'reset' }))} aria-label="المشهد الكامل">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="2"/></svg>
-        </button>
-      </div>
+      <ScreenGalaxyControls zoomValueRef={zoomValueRef} />
+    </div>
+  );
+}
+
+function ScreenGalaxyControls({ zoomValueRef }: { zoomValueRef: React.RefObject<HTMLElement | null> }) {
+  const [moving, setMoving] = useState(true);
+  useEffect(() => {
+    const onMotion = (e: Event) => setMoving(!!(e as CustomEvent<boolean>).detail);
+    document.addEventListener('screen-galaxy-motion', onMotion);
+    return () => document.removeEventListener('screen-galaxy-motion', onMotion);
+  }, []);
+  const fire = (detail: string) => document.dispatchEvent(new CustomEvent('screen-galaxy-control', { detail }));
+  return (
+    <div className="screen-cosmos-controls" role="group" aria-label="التحكم في المشهد">
+      <button type="button" onClick={() => fire('out')} aria-label="تصغير المجرة">−</button>
+      <output className="screen-cosmos-zoom" aria-label="نسبة التقريب"><span ref={zoomValueRef}>100%</span></output>
+      <button type="button" onClick={() => fire('in')} aria-label="تكبير المجرة">+</button>
+      <span className="screen-cosmos-divider" />
+      <button type="button" onClick={() => fire('reset')} aria-label="المشهد الكامل" title="المشهد الكامل">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="2"/></svg>
+      </button>
+      <button type="button" onClick={() => fire('motion')} aria-label={moving ? 'إيقاف الحركة' : 'تشغيل الحركة'} aria-pressed={!moving} title={moving ? 'إيقاف الحركة' : 'تشغيل الحركة'}>
+        {moving ? 'Ⅱ' : '▷'}
+      </button>
     </div>
   );
 }

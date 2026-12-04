@@ -4,6 +4,7 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { verifyScreen, screenActivate, fetchInstitution, fetchEvents, fetchNews, fetchLectures, fetchGalaxyData, checkLectureRecording, fetchAgreements, fetchPulse, updatePulse, deletePulse, screenConnect, API_BASE } from '@/lib/api';
 import type { PulseItem } from '@/lib/api';
 import ScreenGalaxy from '@/components/cosmos/ScreenGalaxy';
+import PulseTicker from '@/components/PulseTicker';
 import type { GalaxyData } from '@/lib/types';
 import PulseDetailPopup from '@/components/PulseDetailPopup';
 import { AdCreateModal } from '@/app/institutions/[id]/Client';
@@ -112,7 +113,6 @@ export default function ScreenPage() {
   const [expandedQuadrant, setExpandedQuadrant] = useState<number | null>(null);
   const [selectedItem, setSelectedItem] = useState<any>(null);
   const [selectedPulse, setSelectedPulse] = useState<PulseItem | null>(null);
-  const [adCountdown, setAdCountdown] = useState(5);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
   const [showScreenPlusMenu, setShowScreenPlusMenu] = useState(false);
   const [socialBarVisible, setSocialBarVisible] = useState(false);
@@ -403,16 +403,6 @@ export default function ScreenPage() {
     if (!allAds.length) return;
     setCurrentAd(allAds[adIndex % allAds.length]);
   }, [adIndex, allAds]);
-
-  // ─── عداد الإعلان التنازلي ──────────────────────────────────────────────────
-  useEffect(() => {
-    if (!currentAd) return;
-    setAdCountdown(5);
-    const tick = setInterval(() => {
-      setAdCountdown(c => (c > 0 ? c - 1 : 0));
-    }, 1000);
-    return () => clearInterval(tick);
-  }, [currentAd]);
 
   // ─── شريط سوشيال ميديا شفاف: يظهر/يختفي بتحريك الماوس ─────────────────
   useEffect(() => {
@@ -1281,19 +1271,19 @@ const stopSpaceSound = () => {
           white-space: nowrap;
           letter-spacing: 0.5px;
         }
-        .pulse-ticker-track {
+        .pulse-ticker-track-wrap {
           flex: 1;
           overflow: hidden;
           position: relative;
+          min-width: 0;
         }
-        .pulse-ticker-scroll {
-          display: flex;
-          width: max-content;
+        .pulse-ticker-track {
+          display: inline-flex;
+          flex-wrap: nowrap;
           white-space: nowrap;
-          animation: pulse-scroll 45s linear infinite;
           will-change: transform;
         }
-        .pulse-ticker-set {
+        .pulse-ticker-half {
           display: inline-flex;
           flex-shrink: 0;
           align-items: center;
@@ -1311,10 +1301,6 @@ const stopSpaceSound = () => {
           margin: 0 6px;
           font-size: 0.5rem;
           vertical-align: middle;
-        }
-        @keyframes pulse-scroll {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
         }
         /* الشريط العلوي */
         .institution-info {
@@ -1709,24 +1695,6 @@ const stopSpaceSound = () => {
           gap: 12px;
           direction: rtl;
           color: white;
-        }
-        /* عداد الإعلان */
-        .ad-countdown {
-          position: absolute;
-          top: 12px; left: 12px;
-          width: 40px; height: 40px;
-          z-index: 20;
-          pointer-events: none;
-        }
-        .ad-countdown svg { display: block; width: 40px; height: 40px; }
-        .ad-countdown-num {
-          position: absolute;
-          top: 50%; left: 50%;
-          transform: translate(-50%, -50%);
-          color: #e4bf75;
-          font-size: 0.92rem;
-          font-weight: 800;
-          text-shadow: 0 1px 4px rgba(0,0,0,0.7);
         }
         .ad-placeholder-star {
           font-size: 3.5rem;
@@ -2277,6 +2245,19 @@ const stopSpaceSound = () => {
           font: 400 22px/1 var(--font);
         }
         .screen-cosmos-controls button:hover { color: #e6d7bf; background: rgba(255,255,255,.05); }
+        .screen-cosmos-zoom {
+          min-width: 44px;
+          text-align: center;
+          font: 400 12px/1 var(--font);
+          color: #c3bbd4;
+          padding: 0 2px;
+        }
+        .screen-cosmos-divider {
+          width: 1px;
+          height: 18px;
+          background: rgba(255,255,255,.1);
+          margin: 0 4px;
+        }
         .galaxy-quadrant > .q-header { display: none; }
         .q-expand-btn,
         .quad-plus-btn,
@@ -2955,24 +2936,6 @@ const stopSpaceSound = () => {
         <div className="q-header">الإعلانات</div>
         {currentAd ? (
           <div key={currentAd.id} className="ad-full">
-            {/* عداد تنازلي دائري */}
-            <div className="ad-countdown">
-              <svg width="48" height="48" viewBox="0 0 48 48">
-                <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="3" />
-                <circle
-                  cx="24" cy="24" r="19"
-                  fill="none"
-                  stroke="#e4bf75"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeDasharray={`${2 * Math.PI * 19}`}
-                  strokeDashoffset={`${2 * Math.PI * 19 * (1 - adCountdown / 5)}`}
-                  transform="rotate(-90 24 24)"
-                  style={{ transition: 'stroke-dashoffset 0.95s linear' }}
-                />
-              </svg>
-              <div className="ad-countdown-num">{adCountdown}</div>
-            </div>
             {currentAd.image_url ? (
               <>
                 <div
@@ -3036,30 +2999,9 @@ const stopSpaceSound = () => {
       </div>
 
       {/* شريط نبض المجرة — مثل شريط الأخبار */}
-      {pulse.length > 0 && (() => {
-        // Repeat items so a single set is always wider than the viewport (no gaps/empty flashes)
-        const unit: PulseItem[] = [];
-        while (unit.length < 14 && pulse.length) unit.push(...pulse);
-        return (
-          <div className="pulse-ticker-bar">
-            <div className="pulse-ticker-label">نبض المجرة</div>
-            <div className="pulse-ticker-track">
-              <div className="pulse-ticker-scroll">
-                {[0, 1].map(copy => (
-                  <div className="pulse-ticker-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-                    {unit.map((item, i) => (
-                      <span key={`${copy}-${i}-${item.id}`} className="pulse-ticker-item">
-                        {item.content}
-                        <span className="pulse-ticker-sep">◆</span>
-                      </span>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        );
-      })()}
+      {pulse.length > 0 && (
+        <PulseTicker items={pulse.map(p => p.content).filter(Boolean)} />
+      )}
 
       {/* Backdrop — إغلاق الربع المكبَّر بالنقر خارجه */}
       {expandedQuadrant !== null && (
