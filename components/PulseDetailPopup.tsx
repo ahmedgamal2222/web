@@ -27,7 +27,9 @@ function fmtDate(dateStr: string): string {
 }
 
 function timeAgo(dateStr: string): string {
-  const diff = Date.now() - new Date(dateStr).getTime();
+  const time = dateStr ? new Date(dateStr).getTime() : NaN;
+  if (!Number.isFinite(time)) return '';
+  const diff = Date.now() - time;
   const m = Math.floor(diff / 60000);
   if (m < 1)  return 'الآن';
   if (m < 60) return `منذ ${m} دقيقة`;
@@ -140,7 +142,7 @@ export default function PulseDetailPopup({
         position: 'relative',
         boxShadow: '0 32px 80px rgba(0,0,0,0.6)',
         maxHeight: '90vh', overflowY: 'auto',
-        direction: 'rtl', fontFamily: 'Tajawal, sans-serif',
+        direction: 'rtl', fontFamily: 'Alexandria, Tajawal, sans-serif',
       }}>
         {/* زر الإغلاق */}
         <button
@@ -167,9 +169,10 @@ export default function PulseDetailPopup({
                 display: 'inline-block', marginBottom: 4,
               }}>✦ نبضة مميزة</div>
             )}
-            <div style={{ color: '#6e6a99', fontSize: '0.78rem' }}>
-              ⏱ {timeAgo(item.pulse_date || item.created_at || '')}
-            </div>
+            {(() => {
+              const label = timeAgo((item as any).pulse_date || (item as any).created_at || (item as any).date || '');
+              return label ? <div style={{ color: '#6e6a99', fontSize: '0.78rem' }}>⏱ {label}</div> : null;
+            })()}
           </div>
         </div>
 
@@ -297,7 +300,7 @@ export default function PulseDetailPopup({
             background: 'rgba(255,255,255,0.06)',
             border: '1px solid rgba(255,255,255,0.1)',
             borderRadius: 30, cursor: 'pointer',
-            color: '#aaa', fontFamily: 'Tajawal, sans-serif',
+            color: '#aaa', fontFamily: 'Alexandria, Tajawal, sans-serif',
             fontWeight: 600, fontSize: '0.9rem',
           }}>
             إغلاق
@@ -308,7 +311,7 @@ export default function PulseDetailPopup({
               padding: '10px 24px',
               background: `linear-gradient(135deg,${TEAL},${NAVY})`,
               border: 'none', borderRadius: 30, cursor: 'pointer',
-              color: '#fff', fontFamily: 'Tajawal, sans-serif',
+              color: '#fff', fontFamily: 'Alexandria, Tajawal, sans-serif',
               fontWeight: 700, fontSize: '0.9rem',
             }}>
               🏛️ عرض المؤسسة →
@@ -320,7 +323,7 @@ export default function PulseDetailPopup({
               padding: '10px 24px',
               background: `linear-gradient(135deg,${TEAL},${NAVY})`,
               border: 'none', borderRadius: 30, cursor: 'pointer',
-              color: '#fff', fontFamily: 'Tajawal, sans-serif',
+              color: '#fff', fontFamily: 'Alexandria, Tajawal, sans-serif',
               fontWeight: 700, fontSize: '0.9rem',
             }}>
               📅 عرض الفعالية →
@@ -332,7 +335,7 @@ export default function PulseDetailPopup({
               padding: '10px 24px',
               background: `linear-gradient(135deg,${TEAL},${NAVY})`,
               border: 'none', borderRadius: 30, cursor: 'pointer',
-              color: '#fff', fontFamily: 'Tajawal, sans-serif',
+              color: '#fff', fontFamily: 'Alexandria, Tajawal, sans-serif',
               fontWeight: 700, fontSize: '0.9rem',
             }}>
               📢 قراءة الخبر كاملاً →
@@ -344,7 +347,7 @@ export default function PulseDetailPopup({
               padding: '10px 24px',
               background: `linear-gradient(135deg,${TEAL},${NAVY})`,
               border: 'none', borderRadius: 30, cursor: 'pointer',
-              color: '#fff', fontFamily: 'Tajawal, sans-serif',
+              color: '#fff', fontFamily: 'Alexandria, Tajawal, sans-serif',
               fontWeight: 700, fontSize: '0.9rem',
             }}>
               عرض التفاصيل →

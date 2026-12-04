@@ -2254,25 +2254,25 @@ const stopSpaceSound = () => {
           z-index: 6;
           display: flex;
           align-items: center;
-          gap: 1px;
-          padding: 3px 5px;
-          border: 1px solid rgba(255,255,255,.1);
-          border-radius: 4px;
-          background: rgba(5,8,18,.86);
+          gap: 4px;
+          padding: 5px 8px;
+          border: 1px solid rgba(255,255,255,.08);
+          border-radius: 8px;
+          background: rgba(11,16,25,.85);
           backdrop-filter: blur(12px);
           direction: ltr;
         }
         .screen-cosmos-controls button {
-          width: 29px;
-          height: 29px;
+          width: 34px;
+          height: 34px;
           display: grid;
           place-items: center;
           padding: 0;
           border: 0;
-          border-radius: 3px;
+          border-radius: 4px;
           background: transparent;
           color: #aaa7bc;
-          font: 400 20px/1 var(--font);
+          font: 400 22px/1 var(--font);
         }
         .screen-cosmos-controls button:hover { color: #e6d7bf; background: rgba(255,255,255,.05); }
         .galaxy-quadrant > .q-header { display: none; }
@@ -2370,17 +2370,65 @@ const stopSpaceSound = () => {
           animation: blink 1.25s infinite;
         }
         .pulse-list {
-          padding: 50px 20px 20px;
+          padding: 46px 15px 16px;
           scrollbar-color: rgba(216,198,167,.25) transparent;
         }
         .feed-item {
-          padding: 13px 8px;
-          border-bottom-color: rgba(201,194,222,.10);
+          display: grid;
+          grid-template-columns: 35px 1fr auto;
+          align-items: center;
+          gap: 12px;
+          padding: 14px 4px;
+          border-bottom: 1px solid rgba(201,194,222,.08);
           transition: background .2s;
         }
-        .feed-item:hover {
-          border-radius: 3px;
-          background: rgba(167,152,239,.055);
+        .feed-item:hover { background: rgba(255,255,255,.02); }
+        .pulse-glyph {
+          width: 33px;
+          height: 33px;
+          display: grid;
+          place-items: center;
+          border-radius: 6px;
+          color: #b8a37b;
+          border: 1px solid rgba(184,163,123,.22);
+          background: rgba(184,163,123,.04);
+          font-size: 19px;
+        }
+        .feed-event .pulse-glyph {
+          color: #9da9c8;
+          border-color: rgba(157,169,200,.22);
+          background: rgba(157,169,200,.04);
+        }
+        .feed-pulse .pulse-glyph {
+          color: #a798ef;
+          border-color: rgba(167,152,239,.22);
+          background: rgba(167,152,239,.05);
+        }
+        .pulse-body { min-width: 0; }
+        .pulse-title {
+          display: block;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 1.8;
+          color: #d8dae2;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+        }
+        .pulse-label {
+          display: block;
+          color: #737e91;
+          font-size: 12px;
+          margin-top: 1px;
+        }
+        .pulse-type {
+          font-size: 12px;
+          color: #8b95a7;
+          white-space: nowrap;
+          align-self: start;
+          padding-top: 3px;
         }
         .feed-title { color: #ece8f4; font-weight: 500; }
         .feed-subtitle { color: #b8abc9; }
@@ -2464,15 +2512,31 @@ const stopSpaceSound = () => {
         }
         @media (max-width: 760px) {
           .cultural-screen {
-            gap: 8px;
-            padding: 40px 8px 38px;
+            position: relative;
+            grid-template-columns: 1fr;
+            grid-template-rows: 46dvh auto auto auto;
+            gap: 10px;
+            padding: 46px 10px 40px;
+            width: 100%;
+            height: auto;
+            min-height: 100dvh;
+            overflow-y: auto;
           }
-          .institution-info { max-width: calc(100vw - 16px); right: 8px; font-size: .7rem; padding: 7px 10px; }
-          .q-header { top: 10px; right: 10px; font-size: .67rem; padding-inline: 8px; }
-          .q-expand-btn, .quad-plus-btn, .q2-location-btn { width: 29px; height: 29px; }
+          .quadrant { min-height: 300px; }
+          .galaxy-quadrant { min-height: 46dvh; }
+          .institution-info { max-width: calc(100vw - 20px); right: 10px; font-size: .72rem; padding: 7px 11px; }
+          .q-header { top: 10px; right: 12px; font-size: .78rem; }
+          .q-expand-btn, .quad-plus-btn, .q2-location-btn { width: 30px; height: 30px; }
+          .screen-cosmos-controls { bottom: 10px; }
           .badge-live-dot-only { height: 28px !important; padding-inline: 9px; font-size: .68rem; }
           .q1-info-bar { padding: 9px 11px; }
-          .q1-title { font-size: .82rem; }
+          .q1-title { font-size: .85rem; }
+          .ad-copy, .ad-full-content { padding: 18px 16px 52px; }
+          .pulse-list { padding: 44px 12px 14px; }
+        }
+        @media (max-width: 480px) {
+          .cultural-screen { grid-template-rows: 42dvh auto auto auto; }
+          .ad-navigation { inset-inline: 12px; }
         }
 
       `}</style>
@@ -2825,7 +2889,7 @@ const stopSpaceSound = () => {
                 className={`feed-item feed-${item.type}`}
                 style={{ cursor: 'pointer', position: 'relative' }}
                 onClick={() => {
-                  if (item.type === 'pulse') setSelectedPulse(item);
+                  if (item.type === 'pulse') setSelectedPulse(pulse.find(p => p.id === item.id) || (item as any));
                   else setSelectedItem(item);
                   if (canEdit) setSelectedPulseId(prev => prev === item.id ? null : item.id);
                 }}
@@ -2847,16 +2911,19 @@ const stopSpaceSound = () => {
                   </div>
                 ) : (
                   <>
-                    <div className="feed-top">
-                      <span className="feed-icon">{item.icon}</span>
-                      <span className="feed-title" style={{ fontSize: '0.9rem', fontWeight: 600, color: 'white' }}>{item.title}</span>
-                      {item.subtitle && <span className="feed-subtitle" style={{ fontSize: '0.78rem', color: '#e4bf75', opacity: 0.8 }}>{item.subtitle}</span>}
-                      {Number(item.is_featured) === 1 && <span style={{ fontSize: '0.7rem', color: '#e4bf75' }}>⭐</span>}
-                    </div>
+                    <span className="pulse-glyph" aria-hidden="true">{item.type === 'event' ? '◷' : item.type === 'agreement' ? '✦' : '✧'}</span>
+                    <span className="pulse-body">
+                      <strong className="pulse-title">{item.title}</strong>
+                      {item.subtitle && <small className="pulse-label">{item.subtitle}</small>}
+                    </span>
+                    <span className="pulse-type">
+                      {item.type === 'event' ? 'حدث' : item.type === 'agreement' ? 'اتفاقية' : item.type === 'news' ? 'خبر' : 'نبضة'}
+                      {Number(item.is_featured) === 1 && <span style={{ color: '#e0c992', marginInlineStart: 4 }}>✦</span>}
+                    </span>
                     {showActions && (
-                      <div style={{ position: 'absolute', top: 4, left: 4, display: 'flex', gap: 4, zIndex: 5, animation: 'fadeIn 0.2s ease' }}>
-                        <button onClick={(e) => { e.stopPropagation(); setEditingPulseId(item.id); setEditingText(item.content); }} style={{ background: 'rgba(78,141,156,0.25)', backdropFilter: 'blur(8px)', border: '1px solid rgba(78,141,156,0.4)', borderRadius: 8, color: '#4E8D9C', fontSize: '0.75rem', cursor: 'pointer', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 3, transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>✏️</button>
-                        <button onClick={async (e) => { e.stopPropagation(); if (!confirm('حذف هذا العنصر؟')) return; try { const ok = await deletePulse(item.id); if (ok) { setPulse(pulse.filter(p => p.id !== item.id)); setSelectedPulseId(null); } } catch (err) { console.error('Failed to delete pulse:', err); } }} style={{ background: 'rgba(239,68,68,0.25)', backdropFilter: 'blur(8px)', border: '1px solid rgba(239,68,68,0.4)', borderRadius: 8, color: '#ef4444', fontSize: '0.75rem', cursor: 'pointer', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 3, transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>🗑️</button>
+                      <div style={{ position: 'absolute', top: 6, left: 6, display: 'flex', gap: 4, zIndex: 5, animation: 'fadeIn 0.2s ease' }}>
+                        <button onClick={(e) => { e.stopPropagation(); setEditingPulseId(item.id); setEditingText(item.content); }} style={{ background: 'rgba(167,152,239,0.22)', backdropFilter: 'blur(8px)', border: '1px solid rgba(167,152,239,0.4)', borderRadius: 6, color: '#a798ef', fontSize: '0.75rem', cursor: 'pointer', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 3, transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>✏️</button>
+                        <button onClick={async (e) => { e.stopPropagation(); if (!confirm('حذف هذا العنصر؟')) return; try { const ok = await deletePulse(item.id); if (ok) { setPulse(pulse.filter(p => p.id !== item.id)); setSelectedPulseId(null); } } catch (err) { console.error('Failed to delete pulse:', err); } }} style={{ background: 'rgba(239,68,68,0.25)', backdropFilter: 'blur(8px)', border: '1px solid rgba(239,68,68,0.4)', borderRadius: 6, color: '#ef4444', fontSize: '0.75rem', cursor: 'pointer', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: 3, transition: 'all 0.2s', boxShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>🗑️</button>
                       </div>
                     )}
                   </>
@@ -2912,7 +2979,6 @@ const stopSpaceSound = () => {
                 />
                 <div className="ad-bg-overlay" />
                 <div className="ad-full-content ad-has-image">
-                  <div className="ad-badge-pill">📢 إعلان</div>
                   <h2 className="ad-full-title">{currentAd.title}</h2>
                   {currentAd.content && (
                     <p className="ad-full-body">{currentAd.content}</p>
@@ -2926,7 +2992,6 @@ const stopSpaceSound = () => {
               </>
             ) : (
               <div className="ad-full-content ad-no-image">
-                <div className="ad-badge-pill">📢 إعلان</div>
                 <div className="ad-star-deco">✦</div>
                 <h2 className="ad-full-title">{currentAd.title}</h2>
                 {currentAd.content && (

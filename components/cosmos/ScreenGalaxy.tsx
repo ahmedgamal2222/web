@@ -73,6 +73,41 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       });
     }
 
+    // Static background starfield (matches reference galaxy.js)
+    const bgStars: { x: number; y: number; r: number; a: number }[] = [];
+    for (let i = 0; i < 550; i += 1) {
+      bgStars.push({
+        x: random(),
+        y: random(),
+        r: random() < 0.03 ? 1.3 : 0.3 + random() * 0.6,
+        a: 0.08 + random() * 0.38,
+      });
+    }
+    let starfield: HTMLCanvasElement | null = null;
+    const buildStarfield = (w: number, h: number) => {
+      const field = document.createElement('canvas');
+      field.width = w;
+      field.height = h;
+      const sctx = field.getContext('2d');
+      if (!sctx) return field;
+      sctx.fillStyle = '#05070b';
+      sctx.fillRect(0, 0, w, h);
+      for (const s of bgStars) {
+        sctx.fillStyle = `rgba(200,199,226,${s.a})`;
+        sctx.beginPath();
+        sctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        sctx.fill();
+        if (s.r > 1) {
+          const g = sctx.createRadialGradient(s.x * w, s.y * h, 0, s.x * w, s.y * h, 10);
+          g.addColorStop(0, '#bdadee22');
+          g.addColorStop(1, '#bdadee00');
+          sctx.fillStyle = g;
+          sctx.fillRect(s.x * w - 10, s.y * h - 10, 20, 20);
+        }
+      }
+      return field;
+    };
+
     const positions = new Map<number, { x: number; y: number; z: number }>();
     stars.forEach((star, index) => {
       const angle = index * 2.399963 + 0.5;
@@ -154,8 +189,8 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       }
 
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      context.fillStyle = '#05070b';
-      context.fillRect(0, 0, width, height);
+      if (starfield) context.drawImage(starfield, 0, 0, width, height);
+      else { context.fillStyle = '#05070b'; context.fillRect(0, 0, width, height); }
 
       const center = project(0, 0, 0);
       glow(center.x, center.y, 330 * scale, '105,75,162', 0.9);
@@ -210,6 +245,7 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       centerY = height * 0.51;
       panX = 0;
       panY = 0;
+      starfield = buildStarfield(Math.round(width), Math.round(height));
       if (focusStarId && selectedPosition) {
         const focus = project(selectedPosition.x, selectedPosition.y, selectedPosition.z);
         panX += width * 0.5 - focus.x;
