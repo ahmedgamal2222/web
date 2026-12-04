@@ -2072,12 +2072,204 @@ const stopSpaceSound = () => {
 
         /* ── زر اللوكيشن عند التفعيل (التركيز على نجم المؤسسة) ── */
         .q2-location-btn.active {
-          border-color: #4fc3f7;
-          color: #4fc3f7;
-          background: rgba(79,195,247,0.16);
-          box-shadow: 0 0 0 3px rgba(79,195,247,0.22), 0 6px 24px rgba(79,195,247,0.4);
+          border-color: #71d5cf;
+          color: #71d5cf;
+          background: rgba(113,213,207,0.16);
+          box-shadow: 0 0 0 3px rgba(113,213,207,0.18), 0 6px 24px rgba(113,213,207,0.28);
         }
 
+        /* ── Civilisation-screen UI, aligned with majarra reference ── */
+        body {
+          background: #03050b;
+          color: #f0edf6;
+          font-family: 'Alexandria', 'Tajawal', 'Cairo', sans-serif;
+        }
+        .cultural-screen {
+          gap: 2px;
+          padding: 2px;
+          background:
+            radial-gradient(circle at 48% 42%, rgba(105,79,162,.10), transparent 36%),
+            #03050b;
+        }
+        .quadrant {
+          border: 1px solid rgba(201,194,222,.12);
+          border-radius: 3px;
+          background: #090d17;
+          box-shadow: inset 0 0 0 1px rgba(255,255,255,.015);
+        }
+        .quadrant:not(:last-child):after {
+          content: '';
+          pointer-events: none;
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(167,152,239,.025), transparent 35%);
+        }
+        .q-header {
+          top: 14px;
+          right: 16px;
+          padding: 5px 12px;
+          border: 1px solid rgba(216,198,167,.24);
+          border-radius: 3px;
+          color: #d8c6a7;
+          background: rgba(8,12,21,.82);
+          box-shadow: none;
+          font-size: .78rem;
+          font-weight: 500;
+          letter-spacing: 0;
+          backdrop-filter: blur(14px);
+        }
+        .institution-info {
+          top: 14px;
+          right: 50%;
+          transform: translateX(50%);
+          padding: 8px 16px;
+          border-radius: 3px;
+          border-color: rgba(216,198,167,.23);
+          background: rgba(5,8,17,.82);
+          box-shadow: 0 12px 34px rgba(0,0,0,.28);
+          font-size: .82rem;
+          backdrop-filter: blur(18px);
+        }
+        .institution-name { color: #e3d4b8; font-weight: 600; }
+        .q-expand-btn,
+        .quad-plus-btn,
+        .q2-location-btn {
+          width: 32px;
+          height: 32px;
+          border: 1px solid rgba(216,198,167,.23) !important;
+          border-radius: 3px !important;
+          background: rgba(7,11,20,.72) !important;
+          color: #cfc5d9 !important;
+          box-shadow: none !important;
+          backdrop-filter: blur(12px);
+        }
+        .q-expand-btn:hover,
+        .quad-plus-btn:hover,
+        .q2-location-btn:hover {
+          border-color: rgba(216,198,167,.5) !important;
+          color: #eadcc5 !important;
+          background: rgba(216,198,167,.10) !important;
+          transform: none !important;
+        }
+        .q1-topbar {
+          min-height: 46px;
+          padding: 7px 12px;
+          background: linear-gradient(180deg, rgba(5,8,16,.95), rgba(8,11,21,.88)) !important;
+          border-bottom: 1px solid rgba(201,194,222,.10) !important;
+          backdrop-filter: blur(18px);
+        }
+        .q1-video-wrap { background: #010308; }
+        .q1-info-bar {
+          padding: 12px 16px 13px;
+          background: linear-gradient(180deg, rgba(7,10,19,.92), rgba(5,8,16,.98)) !important;
+          border-top: 1px solid rgba(201,194,222,.10) !important;
+        }
+        .q1-title {
+          color: #f0edf6;
+          font-size: .94rem;
+          font-weight: 500;
+          letter-spacing: -.15px;
+        }
+        .q1-time { color: #aaa3bb; }
+        .q-live-border {
+          border-color: rgba(235,68,68,.48) !important;
+          animation: liveQuadrantGlow 2.8s ease-in-out infinite;
+        }
+        @keyframes liveQuadrantGlow {
+          0%,100% { box-shadow: inset 0 0 0 1px rgba(235,68,68,.22), 0 0 14px rgba(235,68,68,.06); }
+          50%      { box-shadow: inset 0 0 0 1px rgba(235,68,68,.46), 0 0 24px rgba(235,68,68,.12); }
+        }
+        .badge-live-dot-only {
+          min-width: 0 !important;
+          width: auto !important;
+          height: 30px !important;
+          padding: 0 11px;
+          gap: 7px;
+          border-radius: 3px !important;
+          border: 1px solid rgba(255,255,255,.14);
+          font-size: .72rem;
+          font-weight: 600;
+          color: #fff;
+          background: #c9343d !important;
+          box-shadow: 0 5px 18px rgba(201,52,61,.24) !important;
+          animation: liveTagPulse 2.2s ease-in-out infinite;
+        }
+        .badge-live-dot-only .badge-live-dot {
+          width: 6px;
+          height: 6px;
+          flex: 0 0 6px;
+          background: #fff;
+          animation: blink 1.25s infinite;
+        }
+        .badge-live-dot-only.is-recorded {
+          color: #d6d1df;
+          background: rgba(7,11,20,.82) !important;
+          border-color: rgba(201,194,222,.18);
+          box-shadow: none !important;
+          animation: none;
+        }
+        .badge-live-dot-only.is-recorded .badge-live-dot {
+          background: #a798ef;
+          animation: none;
+        }
+        .pulse-list {
+          padding: 50px 20px 20px;
+          scrollbar-color: rgba(216,198,167,.25) transparent;
+        }
+        .feed-item {
+          padding: 13px 8px;
+          border-bottom-color: rgba(201,194,222,.10);
+          transition: background .2s;
+        }
+        .feed-item:hover {
+          border-radius: 3px;
+          background: rgba(167,152,239,.055);
+        }
+        .feed-title { color: #ece8f4; font-weight: 500; }
+        .feed-subtitle { color: #b8abc9; }
+        .ad-no-image,
+        .ad-full-placeholder {
+          background:
+            radial-gradient(ellipse at 50% 35%, rgba(92,68,139,.32), transparent 52%),
+            linear-gradient(145deg, #141326, #080d18 72%);
+        }
+        .ad-badge-pill {
+          border-radius: 3px;
+          color: #251b0c;
+          background: #d8c9a8;
+          box-shadow: none;
+        }
+        .ad-no-image .ad-full-title { color: #e7d5b2; text-shadow: 0 0 28px rgba(228,191,117,.12); }
+        .ad-star-deco { color: #d8c9a8; }
+        .pulse-ticker-bar {
+          height: 30px;
+          background: rgba(20,15,31,.97);
+          border-top: 1px solid rgba(216,198,167,.16);
+          box-shadow: 0 -8px 28px rgba(0,0,0,.22);
+          backdrop-filter: blur(14px);
+        }
+        .pulse-ticker-label {
+          color: #ecd8b5;
+          background: rgba(216,198,167,.09);
+          border-left-color: rgba(216,198,167,.18);
+          font-weight: 500;
+        }
+        .pulse-ticker-item { color: #d6d1df; font-weight: 400; }
+        .item-modal-overlay { background: rgba(2,4,10,.78); backdrop-filter: blur(10px); }
+        .item-modal {
+          border: 1px solid rgba(201,194,222,.18);
+          border-radius: 5px;
+          background: #090d18;
+          box-shadow: 0 32px 100px rgba(0,0,0,.58);
+        }
+        @media (max-width: 760px) {
+          .institution-info { max-width: 68vw; font-size: .7rem; padding: 7px 10px; }
+          .q-header { top: 10px; right: 10px; font-size: .67rem; padding-inline: 8px; }
+          .q-expand-btn, .quad-plus-btn, .q2-location-btn { width: 29px; height: 29px; }
+          .badge-live-dot-only { height: 28px !important; padding-inline: 9px; font-size: .68rem; }
+          .q1-info-bar { padding: 9px 11px; }
+          .q1-title { font-size: .82rem; }
+        }
 
       `}</style>
 
@@ -2255,8 +2447,13 @@ const stopSpaceSound = () => {
                   zIndex: 30,
                 }}
               >
-                <span className="badge-live-dot-only" title="بث مباشر">
+                <span
+                  className={`badge-live-dot-only${liveLecture ? '' : ' is-recorded'}`}
+                  title={liveLecture ? 'بث مباشر' : 'فيديو مسجّل'}
+                  aria-label={liveLecture ? 'بث مباشر' : 'فيديو مسجّل'}
+                >
                   <span className="badge-live-dot" />
+                  <span>{liveLecture ? 'بث مباشر' : 'فيديو مسجّل'}</span>
                 </span>
                 <button
                   className={`volume-toggle${!isVideoMuted ? ' vol-on' : ''}`}
