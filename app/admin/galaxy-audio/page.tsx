@@ -226,7 +226,7 @@ const encodeWAV = (samples: Float32Array, sampleRate: number) => {
   const activeCount = tracks.filter(t => t.is_active).length;
 
   return (
-    <div style={{ minHeight: '100vh', fontFamily: "'Alexandria', 'Tajawal', sans-serif", direction: 'rtl', background: '#07091e', color: '#e2eaf2' }}>
+    <div style={{ minHeight: '100vh', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", direction: 'rtl', background: '#07091e', color: '#e2eaf2' }}>
       <style>{`
         @keyframes spin { to { transform: rotate(360deg) } }
         .ga-inp:focus { border-color: ${C.teal} !important; box-shadow: 0 0 0 3px ${C.teal}30 !important; }

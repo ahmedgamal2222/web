@@ -12,7 +12,7 @@ const C = {
   card: '#0d1129',
   border: '#1a1f3d',
   teal: '#a798ef',
-  gold: '#FFD700',
+  gold: '#e4bf75',
   text: '#e2eaf2',
   muted: '#7a96aa',
   green: '#22c55e',
@@ -121,7 +121,7 @@ export default function AdminPulsePage() {
                       fontWeight: 700,
                     }}>{cat.label}</span>
                     {p.is_featured && (
-                      <span style={{ background: 'rgba(255,215,0,0.15)', color: C.gold, padding: '3px 12px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700 }}>
+                      <span style={{ background: 'rgba(228,191,117,0.15)', color: C.gold, padding: '3px 12px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700 }}>
                         ⭐ مميز
                       </span>
                     )}

@@ -12,7 +12,7 @@ const C = {
   border: '#1a1f3d',
   teal: '#a798ef',
   mint: '#e4bf75',
-  gold: '#FFD700',
+  gold: '#e4bf75',
   text: '#e2eaf2',
   muted: '#7a96aa',
 };
@@ -104,7 +104,7 @@ export default function SuggestionsPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, fontFamily: "'Alexandria', 'Tajawal', sans-serif", direction: 'rtl' }}>
+    <div style={{ minHeight: '100vh', background: C.bg, fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", direction: 'rtl' }}>
       <div style={{ maxWidth: 720, margin: '0 auto', padding: '40px 20px' }}>
         {/* Header */}
         <div style={{

@@ -24,7 +24,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 const CATEGORY_COLORS: Record<string, string> = {
   announcement: '#FF9B4E',
-  achievement: '#FFD700',
+  achievement: '#e4bf75',
   event: '#71d5cf',
   news: '#a798ef',
   general: '#9ab0c0',

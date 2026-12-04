@@ -16,7 +16,7 @@ const C = {
 
 const CATEGORIES = [
   { value: 'institution_book', label: 'كتب المؤسسات', color: '#71d5cf' },
-  { value: 'sector_book',      label: 'كتب القطاع',   color: '#FFD700' },
+  { value: 'sector_book',      label: 'كتب القطاع',   color: '#e4bf75' },
   { value: 'report',           label: 'تقارير',        color: '#FF9B4E' },
   { value: 'subscription',     label: 'اشتراكات',      color: '#C084FC' },
 ];

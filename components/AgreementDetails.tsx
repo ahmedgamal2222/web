@@ -158,8 +158,8 @@ export default function AgreementDetails({ agreementId, onClose, onInstitutionCl
               </span>
               {agreement.strength && (
                 <span style={{
-                  background: 'rgba(255,215,0,0.1)',
-                  color: '#FFD700', padding: '4px 12px', borderRadius: 20, fontSize: '0.8rem',
+                  background: 'rgba(228,191,117,0.1)',
+                  color: '#e4bf75', padding: '4px 12px', borderRadius: 20, fontSize: '0.8rem',
                   display: 'flex', alignItems: 'center', gap: 4,
                 }}>
                   {Array(agreement.strength).fill('★').join('')}

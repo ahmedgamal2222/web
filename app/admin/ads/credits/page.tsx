@@ -113,7 +113,7 @@ export default function AdsCreditsPage() {
   }, [user, selectedInstitution]);
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0f172a', direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', sans-serif", padding: '2rem 1rem' }}>
+    <div style={{ minHeight: '100vh', background: '#0f172a', direction: 'rtl', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", padding: '2rem 1rem' }}>
       <div style={{ maxWidth: 800, margin: '0 auto' }}>
         <div style={{ marginBottom: '2rem' }}>
           <Link href="/admin/ads" style={{ color: '#94a3b8', textDecoration: 'none', fontSize: '0.9rem' }}>
@@ -176,7 +176,7 @@ export default function AdsCreditsPage() {
                       padding: '1rem',
                       borderRadius: 16,
                       border: selectedPackage === pkg.id.toString()
-                        ? '2px solid #FFD700'
+                        ? '2px solid #e4bf75'
                         : '1px solid rgba(255, 215, 0, 0.2)',
                       background: selectedPackage === pkg.id.toString()
                         ? 'rgba(255, 215, 0, 0.1)'
@@ -185,7 +185,7 @@ export default function AdsCreditsPage() {
                       transition: 'all 0.2s',
                     }}
                   >
-                    <div style={{ color: '#FFD700', fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.25rem' }}>
+                    <div style={{ color: '#e4bf75', fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.25rem' }}>
                       {pkg.name}
                     </div>
                     <div style={{ color: '#f1f5f9', fontSize: '1.5rem', fontWeight: 800 }}>
@@ -235,7 +235,7 @@ export default function AdsCreditsPage() {
                 border: 'none',
                 background: loading || !selectedInstitution || !selectedPackage
                   ? 'rgba(255, 215, 0, 0.3)'
-                  : 'linear-gradient(135deg, #FFD700, #FFA000)',
+                  : 'linear-gradient(135deg, #e4bf75, #FFA000)',
                 color: '#0f172a',
                 fontSize: '1rem',
                 fontWeight: 700,

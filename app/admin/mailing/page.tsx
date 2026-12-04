@@ -230,7 +230,7 @@ export default function AdminMailingPage() {
   const selectedCount = recipients.filter(r => selectedIds.has(r.id)).length;
 
   return (
-    <div style={{ minHeight: '100vh', background: '#07091e', color: '#e2eaf2', fontFamily: "'Alexandria', 'Tajawal', sans-serif", direction: 'rtl' }}>
+    <div style={{ minHeight: '100vh', background: '#07091e', color: '#e2eaf2', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", direction: 'rtl' }}>
       <style>{`
         @keyframes spin { to { transform: rotate(360deg) } }
         .ml-inp:focus { border-color: ${C.teal} !important; box-shadow: 0 0 0 3px ${C.teal}30 !important; }
@@ -497,7 +497,7 @@ const labelStyle: React.CSSProperties = {
 };
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(78,141,156,0.18)', background: 'rgba(10,16,42,0.60)', color: '#e2eaf2', fontFamily: "'Alexandria', 'Tajawal', sans-serif", fontSize: 14, outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s, box-shadow 0.2s',
+  width: '100%', padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(78,141,156,0.18)', background: 'rgba(10,16,42,0.60)', color: '#e2eaf2', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", fontSize: 14, outline: 'none', boxSizing: 'border-box', transition: 'border-color 0.2s, box-shadow 0.2s',
 };
 
 const selectStyle: React.CSSProperties = {

@@ -9,7 +9,7 @@ const C = {
   card: '#0d1129',
   border: '#1a1f3d',
   teal: '#a798ef',
-  gold: '#FFD700',
+  gold: '#e4bf75',
   text: '#e2eaf2',
   muted: '#7a96aa',
   green: '#22c55e',
@@ -284,7 +284,7 @@ export default function AdminNavbarEditor({ onSaved }: AdminNavbarEditorProps) {
       </div>
 
       {/* Save Button */}
-      <button onClick={handleSave} disabled={saving} style={{ padding: '14px 28px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #FFD700, #FFA000)', color: '#0a0a1a', fontSize: '1rem', fontWeight: 800, cursor: 'pointer', boxShadow: '0 4px 20px rgba(255,215,0,0.3)', transition: 'all 0.2s', opacity: saving ? 0.7 : 1 }}>
+      <button onClick={handleSave} disabled={saving} style={{ padding: '14px 28px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #e4bf75, #FFA000)', color: '#0a0a1a', fontSize: '1rem', fontWeight: 800, cursor: 'pointer', boxShadow: '0 4px 20px rgba(228,191,117,0.3)', transition: 'all 0.2s', opacity: saving ? 0.7 : 1 }}>
         {saving ? 'جاري الحفظ...' : '💾 حفظ جميع الإعدادات'}
       </button>
 

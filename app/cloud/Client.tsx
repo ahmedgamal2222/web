@@ -116,7 +116,7 @@ export default function CloudClient() {
   return (
     <div style={{ minHeight: '100vh', background: COLORS.bg, fontFamily: 'Cairo, sans-serif', direction: 'rtl' }}>
       {/* ─── Nav ─── */}
-      <header style={{ position:'sticky',top:0,zIndex:50,height:72,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 32px',background:'rgba(8,5,32,0.96)',backdropFilter:'blur(24px)',borderBottom:`1px solid ${COLORS.teal}30`,boxShadow:'0 2px 32px rgba(0,0,0,0.5)',fontFamily:"'Alexandria', 'Tajawal', sans-serif" }}>
+      <header style={{ position:'sticky',top:0,zIndex:50,height:72,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 32px',background:'rgba(8,5,32,0.96)',backdropFilter:'blur(24px)',borderBottom:`1px solid ${COLORS.teal}30`,boxShadow:'0 2px 32px rgba(0,0,0,0.5)',fontFamily:"'Alexandria', 'Alexandria', 'Tajawal', sans-serif" }}>
         <GalaxyLogo />
         <nav style={{ display:'flex',gap:6 }}>
           {CLOUD_NAV.map(l=>(

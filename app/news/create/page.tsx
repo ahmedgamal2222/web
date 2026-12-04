@@ -134,7 +134,7 @@ function CreateNewsPageInner() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', sans-serif", position: 'relative' }}>
+    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", position: 'relative' }}>
       <Stars />
 
       {/* ── Header ── */}
@@ -156,7 +156,7 @@ function CreateNewsPageInner() {
         <button onClick={() => router.back()} style={{
           display: 'flex', alignItems: 'center', gap: 7, padding: '7px 18px', borderRadius: 30,
           background: C.tealDim, border: `1px solid ${C.borderAcc}`, color: C.teal,
-          cursor: 'pointer', fontSize: '0.83rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+          cursor: 'pointer', fontSize: '0.83rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
         }}
           onMouseEnter={e => { e.currentTarget.style.background = C.teal; e.currentTarget.style.color = '#fff'; }}
           onMouseLeave={e => { e.currentTarget.style.background = C.tealDim; e.currentTarget.style.color = C.teal; }}
@@ -227,7 +227,7 @@ function CreateNewsPageInner() {
                         border: `1.5px solid ${active ? C.green : C.border}`,
                         background: active ? `linear-gradient(135deg, ${C.green}28, rgba(78,141,156,0.14))` : 'rgba(255,255,255,0.04)',
                         color: active ? C.mint : C.textMuted,
-                        fontSize: '0.82rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+                        fontSize: '0.82rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
                         boxShadow: active ? `0 0 12px ${C.green}35` : 'none',
                       }}>{cat}</button>
                     );
@@ -317,7 +317,7 @@ function CreateNewsPageInner() {
             background: submitting ? 'rgba(133,199,154,0.3)' : `linear-gradient(135deg, ${C.green}, ${C.teal})`,
             color: submitting ? C.textMuted : C.bg, fontSize: '1.05rem', fontWeight: 800,
             boxShadow: submitting ? 'none' : '0 8px 28px rgba(133,199,154,0.35)',
-            transition: 'all 0.25s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+            transition: 'all 0.25s', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
           }}
             onMouseEnter={e => { if (!submitting) { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 36px rgba(133,199,154,0.5)'; } }}
             onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = submitting ? 'none' : '0 8px 28px rgba(133,199,154,0.35)'; }}
@@ -347,7 +347,7 @@ const inputStyle: React.CSSProperties = {
   border: `1.5px solid rgba(78,141,156,0.25)`,
   borderRadius: 14, color: C.text, fontSize: '0.95rem',
   outline: 'none', boxSizing: 'border-box',
-  fontFamily: "'Alexandria', 'Tajawal', sans-serif", transition: 'border-color 0.2s, background 0.2s',
+  fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", transition: 'border-color 0.2s, background 0.2s',
 };
 
 const selectStyle: React.CSSProperties = {
@@ -356,7 +356,7 @@ const selectStyle: React.CSSProperties = {
   border: `1.5px solid rgba(78,141,156,0.25)`,
   borderRadius: 14, color: C.text, fontSize: '0.95rem',
   outline: 'none', boxSizing: 'border-box',
-  cursor: 'pointer', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+  cursor: 'pointer', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
 };
 
 export default function CreateNewsPage() {

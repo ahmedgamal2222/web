@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { verifyScreen, screenActivate, fetchInstitution, fetchEvents, fetchNews, fetchLectures, fetchGalaxyData, checkLectureRecording, fetchAgreements, fetchPulse, updatePulse, deletePulse, screenConnect, API_BASE } from '@/lib/api';
@@ -693,24 +693,24 @@ const stopSpaceSound = () => {
             height: 64px;
             background: rgba(10,10,26,0.95);
             backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255,215,0,0.25);
+            border-bottom: 1px solid rgba(228,191,117,0.25);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 100;
           }
           .auth-navbar h1 {
-            color: #FFD700;
+            color: #e4bf75;
             font-size: 1.6rem;
             font-weight: 900;
             margin: 0;
             letter-spacing: 1px;
-            text-shadow: 0 0 30px rgba(255,215,0,0.4), 0 0 60px rgba(255,215,0,0.2);
+            text-shadow: 0 0 30px rgba(228,191,117,0.4), 0 0 60px rgba(228,191,117,0.2);
             animation: authGlow 3s ease-in-out infinite;
           }
           @keyframes authGlow {
-            0%,100% { text-shadow: 0 0 30px rgba(255,215,0,0.4), 0 0 60px rgba(255,215,0,0.2); }
-            50%      { text-shadow: 0 0 40px rgba(255,215,0,0.6), 0 0 80px rgba(255,215,0,0.35); }
+            0%,100% { text-shadow: 0 0 30px rgba(228,191,117,0.4), 0 0 60px rgba(228,191,117,0.2); }
+            50%      { text-shadow: 0 0 40px rgba(228,191,117,0.6), 0 0 80px rgba(228,191,117,0.35); }
           }
           .auth-container {
             display: flex;
@@ -722,14 +722,14 @@ const stopSpaceSound = () => {
           }
           .auth-box {
             background: rgba(255,255,255,0.05);
-            border: 2px solid #FFD700;
+            border: 2px solid #e4bf75;
             border-radius: 20px;
             padding: 40px;
             width: 380px;
             text-align: center;
-            box-shadow: 0 0 40px rgba(255,215,0,0.15);
+            box-shadow: 0 0 40px rgba(228,191,117,0.15);
           }
-          .auth-box h2 { color: #FFD700; margin-bottom: 8px; }
+          .auth-box h2 { color: #e4bf75; margin-bottom: 8px; }
           .auth-box p  { color: rgba(255,255,255,0.6); margin-bottom: 24px; }
           .auth-error {
             background: rgba(255,80,80,0.12);
@@ -745,7 +745,7 @@ const stopSpaceSound = () => {
             padding: 12px;
             margin-bottom: 20px;
             background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,215,0,0.3);
+            border: 1px solid rgba(228,191,117,0.3);
             border-radius: 8px;
             color: white;
             font-size: 1.2rem;
@@ -754,11 +754,11 @@ const stopSpaceSound = () => {
             box-sizing: border-box;
             outline: none;
           }
-          input:focus { border-color: #FFD700; }
+          input:focus { border-color: #e4bf75; }
           button {
             width: 100%;
             padding: 12px;
-            background: #FFD700;
+            background: #e4bf75;
             border: none;
             border-radius: 8px;
             color: #0a0a1a;
@@ -898,7 +898,7 @@ const stopSpaceSound = () => {
           margin: 0; padding: 0;
           overflow: hidden;
           background: #000;
-          font-family: 'Cairo', 'Arial', sans-serif;
+          font-family: 'Alexandria', 'Cairo', 'Arial', sans-serif;
         }
         .cultural-screen {
           position: fixed;
@@ -914,7 +914,7 @@ const stopSpaceSound = () => {
         }
         .quadrant {
           background: #0a0a1a;
-          border: 1px solid rgba(255,215,0,0.45);
+          border: 1px solid rgba(228,191,117,0.45);
           border-radius: 14px;
           overflow: hidden;
           position: relative;
@@ -922,7 +922,7 @@ const stopSpaceSound = () => {
         .q-header {
           position: absolute;
           top: 12px; right: 12px;
-          background: rgba(255,215,0,0.92);
+          background: rgba(228,191,117,0.92);
           color: #0a0a1a;
           padding: 6px 18px;
           border-radius: 22px;
@@ -930,7 +930,7 @@ const stopSpaceSound = () => {
           z-index: 10;
           font-size: 0.9rem;
           letter-spacing: 0.3px;
-          box-shadow: 0 2px 10px rgba(255,215,0,0.35);
+          box-shadow: 0 2px 10px rgba(228,191,117,0.35);
         }
         /* ربع الفيديو */
         .lecture-video { width: 100%; height: 100%; object-fit: cover; }
@@ -951,14 +951,14 @@ const stopSpaceSound = () => {
         }
         .highlighted-star {
           width: 30px; height: 30px;
-          background: #FFD700;
+          background: #e4bf75;
           border-radius: 50%;
-          box-shadow: 0 0 40px #FFD700;
+          box-shadow: 0 0 40px #e4bf75;
           animation: pulse 2s infinite;
         }
         @keyframes pulse {
-          0%,100% { box-shadow: 0 0 40px #FFD700; }
-          50%      { box-shadow: 0 0 80px #FFD700; }
+          0%,100% { box-shadow: 0 0 40px #e4bf75; }
+          50%      { box-shadow: 0 0 80px #e4bf75; }
         }
         .star-label {
           margin-top: 18px;
@@ -966,12 +966,12 @@ const stopSpaceSound = () => {
           background: rgba(0,0,0,0.75);
           padding: 8px 20px;
           border-radius: 22px;
-          border: 1px solid rgba(255,215,0,0.6);
+          border: 1px solid rgba(228,191,117,0.6);
           white-space: nowrap;
           font-size: 1.05rem;
           font-weight: 700;
           letter-spacing: 0.3px;
-          box-shadow: 0 0 18px rgba(255,215,0,0.18);
+          box-shadow: 0 0 18px rgba(228,191,117,0.18);
         }
         /* ربع الأخبار */
         .news-list {
@@ -982,15 +982,15 @@ const stopSpaceSound = () => {
           direction: rtl;
         }
         .news-list::-webkit-scrollbar { width: 3px; }
-        .news-list::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.3); border-radius: 4px; }
+        .news-list::-webkit-scrollbar-thumb { background: rgba(228,191,117,0.3); border-radius: 4px; }
         .news-list-item {
           padding: 11px 8px;
-          border-bottom: 1px solid rgba(255,215,0,0.15);
+          border-bottom: 1px solid rgba(228,191,117,0.15);
           margin-bottom: 2px;
           transition: background 0.2s;
         }
-        .news-list-item:hover { background: rgba(255,215,0,0.04); border-radius: 8px; }
-        .news-date { font-size: 0.83rem; color: #FFD700; opacity: 0.75; margin-bottom: 4px; }
+        .news-list-item:hover { background: rgba(228,191,117,0.04); border-radius: 8px; }
+        .news-date { font-size: 0.83rem; color: #e4bf75; opacity: 0.75; margin-bottom: 4px; }
         /* نبض المجرة */
         .pulse-list {
           height: calc(100% - 48px);
@@ -1002,29 +1002,29 @@ const stopSpaceSound = () => {
           direction: rtl;
         }
         .pulse-list::-webkit-scrollbar { width: 3px; }
-        .pulse-list::-webkit-scrollbar-thumb { background: rgba(79,195,247,0.35); border-radius: 4px; }
+        .pulse-list::-webkit-scrollbar-thumb { background: rgba(167,152,239,0.35); border-radius: 4px; }
         .pulse-item {
           display: flex;
           gap: 10px;
           padding: 11px 6px;
-          border-bottom: 1px solid rgba(79,195,247,0.1);
+          border-bottom: 1px solid rgba(167,152,239,0.1);
           cursor: pointer;
           transition: background 0.18s;
           position: relative;
         }
-        .pulse-item:hover { background: rgba(79,195,247,0.06); border-radius: 8px; }
-        .pulse-item.featured { border-bottom-color: rgba(255,215,0,0.3); }
+        .pulse-item:hover { background: rgba(167,152,239,0.06); border-radius: 8px; }
+        .pulse-item.featured { border-bottom-color: rgba(228,191,117,0.3); }
         .pulse-dot {
           width: 8px; height: 8px;
           border-radius: 50%;
-          background: #4fc3f7;
+          background: #a798ef;
           flex-shrink: 0;
           margin-top: 5px;
-          box-shadow: 0 0 6px #4fc3f7;
+          box-shadow: 0 0 6px #a798ef;
         }
         .pulse-item.featured .pulse-dot {
-          background: #FFD700;
-          box-shadow: 0 0 8px #FFD700;
+          background: #e4bf75;
+          box-shadow: 0 0 8px #e4bf75;
           width: 10px; height: 10px;
         }
         .pulse-body { flex: 1; min-width: 0; }
@@ -1037,7 +1037,7 @@ const stopSpaceSound = () => {
         .pulse-item.featured .pulse-content { color: #fff; font-weight: 600; }
         .pulse-time {
           font-size: 0.78rem;
-          color: rgba(79,195,247,0.65);
+          color: rgba(167,152,239,0.65);
           margin-top: 3px;
         }
         .pulse-img {
@@ -1061,7 +1061,7 @@ const stopSpaceSound = () => {
           background: rgba(8,5,32,0.72);
           backdrop-filter: blur(18px);
           -webkit-backdrop-filter: blur(18px);
-          border: 1px solid rgba(79,195,247,0.18);
+          border: 1px solid rgba(167,152,239,0.18);
           border-radius: 50px;
           padding: 10px 22px;
           display: flex;
@@ -1104,10 +1104,10 @@ const stopSpaceSound = () => {
           width: 44px;
           height: 44px;
           border-radius: 50%;
-          border: 2px solid rgba(255,215,0,0.6);
+          border: 2px solid rgba(228,191,117,0.6);
           background: rgba(10,15,30,0.85);
           backdrop-filter: blur(12px);
-          color: #FFD700;
+          color: #e4bf75;
           font-size: 1.4rem;
           font-weight: 700;
           cursor: pointer;
@@ -1118,8 +1118,8 @@ const stopSpaceSound = () => {
           box-shadow: 0 4px 20px rgba(0,0,0,0.5);
         }
         .screen-plus-btn:hover {
-          border-color: #FFD700;
-          box-shadow: 0 6px 28px rgba(255,215,0,0.3);
+          border-color: #e4bf75;
+          box-shadow: 0 6px 28px rgba(228,191,117,0.3);
           transform: scale(1.08);
         }
         .screen-plus-dropdown {
@@ -1128,7 +1128,7 @@ const stopSpaceSound = () => {
           left: 0;
           background: rgba(10,15,30,0.95);
           backdrop-filter: blur(16px);
-          border: 1px solid rgba(255,215,0,0.3);
+          border: 1px solid rgba(228,191,117,0.3);
           border-radius: 16px;
           padding: 8px;
           min-width: 220px;
@@ -1150,12 +1150,12 @@ const stopSpaceSound = () => {
           font-weight: 600;
           cursor: pointer;
           transition: all 0.2s;
-          font-family: "'Tajawal', sans-serif";
+          font-family: "'Alexandria', 'Tajawal', sans-serif";
           text-align: right;
         }
         .screen-plus-dropdown button:hover {
-          background: rgba(255,215,0,0.1);
-          color: #FFD700;
+          background: rgba(228,191,117,0.1);
+          color: #e4bf75;
         }
 
         /* ─── بث مباشر أحمر فوق الفيديو ─── */
@@ -1185,7 +1185,7 @@ const stopSpaceSound = () => {
         }
         .q1-institution-name-overlay {
           
-          color: #FFD700;
+          color: #e4bf75;
           padding: 5px 14px;
           font-size: 0.82rem;
           font-weight: 700;
@@ -1204,10 +1204,10 @@ const stopSpaceSound = () => {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          border: 2px solid rgba(255,215,0,0.5);
+          border: 2px solid rgba(228,191,117,0.5);
           background: rgba(10,15,30,0.85);
           backdrop-filter: blur(12px);
-          color: #FFD700;
+          color: #e4bf75;
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -1216,8 +1216,8 @@ const stopSpaceSound = () => {
           box-shadow: 0 4px 16px rgba(0,0,0,0.5);
         }
         .q2-location-btn:hover {
-          border-color: #FFD700;
-          box-shadow: 0 6px 24px rgba(255,215,0,0.35);
+          border-color: #e4bf75;
+          box-shadow: 0 6px 24px rgba(228,191,117,0.35);
           transform: scale(1.1);
         }
 
@@ -1230,11 +1230,11 @@ const stopSpaceSound = () => {
           width: 32px;
           height: 32px;
           border-radius: 50%;
-          border: 2px solid rgba(255,215,0,0.6);
+          border: 2px solid rgba(228,191,117,0.6);
           background: rgba(10,15,30,0.85);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
-          color: #FFD700;
+          color: #e4bf75;
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -1245,10 +1245,10 @@ const stopSpaceSound = () => {
           box-shadow: 0 2px 12px rgba(0,0,0,0.5);
         }
         .quad-plus-btn:hover {
-          border-color: #FFD700;
-          box-shadow: 0 4px 20px rgba(255,215,0,0.35), 0 0 30px rgba(255,215,0,0.15);
+          border-color: #e4bf75;
+          box-shadow: 0 4px 20px rgba(228,191,117,0.35), 0 0 30px rgba(228,191,117,0.15);
           transform: scale(1.15) rotate(90deg);
-          background: rgba(255,215,0,0.15);
+          background: rgba(228,191,117,0.15);
         }
 
         /* ─── شريط نبض المجرة (مثل الجزيرة) ─── */
@@ -1313,13 +1313,13 @@ const stopSpaceSound = () => {
           color: white;
           padding: 9px 22px;
           border-radius: 32px;
-          border: 1px solid rgba(255,215,0,0.55);
+          border: 1px solid rgba(228,191,117,0.55);
           z-index: 100;
           font-size: 0.95rem;
           direction: rtl;
           box-shadow: 0 4px 16px rgba(0,0,0,0.4);
         }
-        .institution-name { color: #FFD700; font-weight: 800; }
+        .institution-name { color: #e4bf75; font-weight: 800; }
         /* مؤشر الحالة */
         .screen-status {
           position: fixed;
@@ -1368,7 +1368,7 @@ const stopSpaceSound = () => {
           background: rgba(8,5,32,0.72);
           backdrop-filter: blur(18px);
           -webkit-backdrop-filter: blur(18px);
-          border: 1px solid rgba(79,195,247,0.18);
+          border: 1px solid rgba(167,152,239,0.18);
           border-radius: 50px;
           padding: 10px 22px;
           display: flex;
@@ -1411,10 +1411,10 @@ const stopSpaceSound = () => {
           width: 44px;
           height: 44px;
           border-radius: 50%;
-          border: 2px solid rgba(255,215,0,0.6);
+          border: 2px solid rgba(228,191,117,0.6);
           background: rgba(10,15,30,0.85);
           backdrop-filter: blur(12px);
-          color: #FFD700;
+          color: #e4bf75;
           font-size: 1.4rem;
           font-weight: 700;
           cursor: pointer;
@@ -1425,8 +1425,8 @@ const stopSpaceSound = () => {
           box-shadow: 0 4px 20px rgba(0,0,0,0.5);
         }
         .screen-plus-btn:hover {
-          border-color: #FFD700;
-          box-shadow: 0 6px 28px rgba(255,215,0,0.3);
+          border-color: #e4bf75;
+          box-shadow: 0 6px 28px rgba(228,191,117,0.3);
           transform: scale(1.08);
         }
         .screen-plus-dropdown {
@@ -1435,7 +1435,7 @@ const stopSpaceSound = () => {
           left: 0;
           background: rgba(10,15,30,0.95);
           backdrop-filter: blur(16px);
-          border: 1px solid rgba(255,215,0,0.3);
+          border: 1px solid rgba(228,191,117,0.3);
           border-radius: 16px;
           padding: 8px;
           min-width: 220px;
@@ -1457,12 +1457,12 @@ const stopSpaceSound = () => {
           font-weight: 600;
           cursor: pointer;
           transition: all 0.2s;
-          font-family: "'Tajawal', sans-serif";
+          font-family: "'Alexandria', 'Tajawal', sans-serif";
           text-align: right;
         }
         .screen-plus-dropdown button:hover {
-          background: rgba(255,215,0,0.1);
-          color: #FFD700;
+          background: rgba(228,191,117,0.1);
+          color: #e4bf75;
         }
 
         /* ─── بث مباشر أحمر فوق الفيديو ─── */
@@ -1492,7 +1492,7 @@ const stopSpaceSound = () => {
         }
         .q1-institution-name-overlay {
           background: rgba(0,0,0,0.75);
-          color: #FFD700;
+          color: #e4bf75;
           padding: 5px 14px;
           font-size: 0.82rem;
           font-weight: 700;
@@ -1515,10 +1515,10 @@ const stopSpaceSound = () => {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          border: 2px solid rgba(255,215,0,0.5);
+          border: 2px solid rgba(228,191,117,0.5);
           background: rgba(10,15,30,0.85);
           backdrop-filter: blur(12px);
-          color: #FFD700;
+          color: #e4bf75;
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -1527,8 +1527,8 @@ const stopSpaceSound = () => {
           box-shadow: 0 4px 16px rgba(0,0,0,0.5);
         }
         .q2-location-btn:hover {
-          border-color: #FFD700;
-          box-shadow: 0 6px 24px rgba(255,215,0,0.35);
+          border-color: #e4bf75;
+          box-shadow: 0 6px 24px rgba(228,191,117,0.35);
           transform: scale(1.1);
         }
         .empty-state {
@@ -1638,19 +1638,19 @@ const stopSpaceSound = () => {
         .ad-badge-pill {
           display: inline-flex;
           align-self: flex-start;
-          background: rgba(255,215,0,0.92);
+          background: rgba(228,191,117,0.92);
           color: #0a0a1a;
           padding: 5px 16px;
           border-radius: 30px;
           font-size: 0.85rem;
           font-weight: 800;
           letter-spacing: 0.4px;
-          box-shadow: 0 2px 8px rgba(255,215,0,0.3);
+          box-shadow: 0 2px 8px rgba(228,191,117,0.3);
         }
         .ad-no-image .ad-badge-pill { align-self: center; }
         .ad-star-deco {
           font-size: 3rem;
-          color: #FFD700;
+          color: #e4bf75;
           animation: adStarPulse 3s ease-in-out infinite;
         }
         @keyframes adStarPulse {
@@ -1666,8 +1666,8 @@ const stopSpaceSound = () => {
           text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
         .ad-no-image .ad-full-title {
-          color: #FFD700;
-          text-shadow: 0 0 24px rgba(255,215,0,0.45);
+          color: #e4bf75;
+          text-shadow: 0 0 24px rgba(228,191,117,0.45);
         }
         .ad-full-body {
           margin: 0;
@@ -1683,9 +1683,9 @@ const stopSpaceSound = () => {
         .ad-no-image .ad-full-body { color: rgba(255,255,255,0.72); text-shadow: none; }
         .ad-full-source {
           font-size: 0.85rem;
-          color: rgba(255,215,0,0.75);
+          color: rgba(228,191,117,0.75);
           margin-top: 4px;
-          border-top: 1px solid rgba(255,215,0,0.22);
+          border-top: 1px solid rgba(228,191,117,0.22);
           padding-top: 9px;
           font-weight: 600;
         }
@@ -1711,7 +1711,7 @@ const stopSpaceSound = () => {
           position: absolute;
           top: 50%; left: 50%;
           transform: translate(-50%, -50%);
-          color: #FFD700;
+          color: #e4bf75;
           font-size: 0.92rem;
           font-weight: 800;
           text-shadow: 0 1px 4px rgba(0,0,0,0.7);
@@ -1723,7 +1723,7 @@ const stopSpaceSound = () => {
         /* عناصر الخبر في التدفق المدمج */
         .feed-item {
           padding: 10px 6px;
-          border-bottom: 1px solid rgba(255,215,0,0.12);
+          border-bottom: 1px solid rgba(228,191,117,0.12);
           margin-bottom: 2px;
         }
         .feed-top {
@@ -1736,14 +1736,14 @@ const stopSpaceSound = () => {
         .feed-title { font-size: 0.95rem; color: white; font-weight: 600; line-height: 1.4; }
         .feed-subtitle {
           font-size: 0.83rem;
-          color: #FFD700;
+          color: #e4bf75;
           opacity: 0.82;
           margin-top: 3px;
           font-weight: 500;
         }
         .feed-event .feed-title { color: #87CEEB; }
         .feed-agreement .feed-title { color: #90EE90; }
-        .feed-pulse .feed-title { color: #FFD700; }
+        .feed-pulse .feed-title { color: #e4bf75; }
         /* ── ربع مكبَّر ── */
         .quadrant.expanded {
           position: fixed !important;
@@ -1757,9 +1757,9 @@ const stopSpaceSound = () => {
           position: absolute;
           top: 12px; left: 12px;
           background: rgba(0,0,0,0.6);
-          border: 1px solid rgba(255,215,0,0.35);
+          border: 1px solid rgba(228,191,117,0.35);
           border-radius: 8px;
-          color: rgba(255,215,0,0.65);
+          color: rgba(228,191,117,0.65);
           width: 32px; height: 32px;
           display: flex; align-items: center; justify-content: center;
           cursor: pointer; z-index: 20;
@@ -1768,7 +1768,7 @@ const stopSpaceSound = () => {
           backdrop-filter: blur(4px);
           padding: 0;
         }
-        .q-expand-btn:hover { background: rgba(255,215,0,0.2); color: #FFD700; border-color: #FFD700; }
+        .q-expand-btn:hover { background: rgba(228,191,117,0.2); color: #e4bf75; border-color: #e4bf75; }
         .q-action-group {
           display: flex;
           align-items: center;
@@ -1801,7 +1801,7 @@ const stopSpaceSound = () => {
         }
         .item-modal {
           background: #0d0d22;
-          border: 1px solid rgba(255,215,0,0.45);
+          border: 1px solid rgba(228,191,117,0.45);
           border-radius: 20px;
           max-width: 640px; width: 100%;
           max-height: 82vh; overflow-y: auto;
@@ -1814,9 +1814,9 @@ const stopSpaceSound = () => {
         }
         .item-modal-img { width: 100%; height: 200px; object-fit: cover; border-radius: 20px 20px 0 0; display: block; }
         .item-modal-body { padding: 22px 26px 28px; }
-        .item-modal-tag { display: inline-block; font-size: 0.78rem; color: #FFD700; letter-spacing: 0.8px; margin-bottom: 8px; font-weight: 600; }
+        .item-modal-tag { display: inline-block; font-size: 0.78rem; color: #e4bf75; letter-spacing: 0.8px; margin-bottom: 8px; font-weight: 600; }
         .item-modal-title { font-size: 1.3rem; color: #fff; font-weight: 800; margin: 0 0 8px; line-height: 1.5; }
-        .item-modal-date { font-size: 0.83rem; color: rgba(255,215,0,0.65); margin-bottom: 14px; }
+        .item-modal-date { font-size: 0.83rem; color: rgba(228,191,117,0.65); margin-bottom: 14px; }
         .item-modal-content { font-size: 0.95rem; color: rgba(255,255,255,0.82); line-height: 1.85; white-space: pre-wrap; }
         .item-modal-close {
           position: absolute; top: 14px; left: 14px;
@@ -1838,7 +1838,7 @@ const stopSpaceSound = () => {
         }
         /* عناصر القائمة قابلة للنقر */
         .news-list-item, .feed-item { cursor: pointer; }
-        .news-list-item:hover { background: rgba(255,215,0,0.09) !important; border-radius: 8px; }
+        .news-list-item:hover { background: rgba(228,191,117,0.09) !important; border-radius: 8px; }
         /* ── ربع 1: تخطيط عمودي بدون تداخل ── */
         .q1-layout {
           display: flex; flex-direction: column;
@@ -1851,7 +1851,7 @@ const stopSpaceSound = () => {
           padding: 9px 14px;
           background: rgba(6,6,18,0.97);
           backdrop-filter: blur(8px);
-          border-bottom: 1px solid rgba(255,215,0,0.25);
+          border-bottom: 1px solid rgba(228,191,117,0.25);
           flex-shrink: 0;
           min-height: 48px;
           gap: 12px;
@@ -1900,10 +1900,10 @@ const stopSpaceSound = () => {
           top: unset !important; left: unset !important;
           width: 32px; height: 32px;
           border-radius: 50%;
-          border: 2px solid rgba(255,215,0,0.6);
+          border: 2px solid rgba(228,191,117,0.6);
           background: rgba(10,15,30,0.85);
           backdrop-filter: blur(12px);
-          color: #FFD700;
+          color: #e4bf75;
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -1914,10 +1914,10 @@ const stopSpaceSound = () => {
           box-shadow: 0 2px 12px rgba(0,0,0,0.5);
         }
         .q1-inline-plus:hover {
-          border-color: #FFD700;
-          box-shadow: 0 4px 20px rgba(255,215,0,0.35), 0 0 30px rgba(255,215,0,0.15);
+          border-color: #e4bf75;
+          box-shadow: 0 4px 20px rgba(228,191,117,0.35), 0 0 30px rgba(228,191,117,0.15);
           transform: scale(1.15) rotate(90deg);
-          background: rgba(255,215,0,0.15);
+          background: rgba(228,191,117,0.15);
         }
         .q1-video-wrap {
           flex: 1;
@@ -1949,7 +1949,7 @@ const stopSpaceSound = () => {
         }
         .q1-time {
           font-size: 0.84rem;
-          color: rgba(255,215,0,0.82);
+          color: rgba(228,191,117,0.82);
           font-weight: 500;
         }
         /* ── زر الصوت ── */
@@ -1958,9 +1958,9 @@ const stopSpaceSound = () => {
           bottom: 18px; right: 16px;
           background: rgba(4,4,16,0.85);
           backdrop-filter: blur(20px);
-          border: 1.5px solid rgba(255,215,0,0.45);
+          border: 1.5px solid rgba(228,191,117,0.45);
           border-radius: 30px;
-          color: #FFD700;
+          color: #e4bf75;
           padding: 9px 18px 9px 14px;
           cursor: pointer;
           display: flex; align-items: center; gap: 9px;
@@ -1974,25 +1974,25 @@ const stopSpaceSound = () => {
           animation: volMutedBreath 3.5s ease-in-out infinite;
         }
         @keyframes volMutedBreath {
-          0%,100% { box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 0 0 rgba(255,215,0,0); }
-          50%      { box-shadow: 0 4px 28px rgba(0,0,0,0.5), 0 0 10px 3px rgba(255,215,0,0.18); }
+          0%,100% { box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 0 0 rgba(228,191,117,0); }
+          50%      { box-shadow: 0 4px 28px rgba(0,0,0,0.5), 0 0 10px 3px rgba(228,191,117,0.18); }
         }
         .volume-toggle:hover {
-          background: rgba(255,215,0,0.14);
-          border-color: #FFD700;
+          background: rgba(228,191,117,0.14);
+          border-color: #e4bf75;
           transform: scale(1.07);
-          box-shadow: 0 6px 32px rgba(255,215,0,0.22);
+          box-shadow: 0 6px 32px rgba(228,191,117,0.22);
           animation: none;
         }
         .volume-toggle:active { transform: scale(0.96); }
         .volume-toggle.vol-on {
           border-color: rgba(100,220,255,0.55);
-          color: #7dd8ff;
+          color: #c9bdf5;
           animation: none;
         }
         .volume-toggle.vol-on:hover {
           background: rgba(100,220,255,0.1);
-          border-color: #7dd8ff;
+          border-color: #c9bdf5;
           box-shadow: 0 6px 32px rgba(100,220,255,0.2);
         }
         .vol-icon { font-size: 1.05rem; line-height: 1; flex-shrink: 0; }
@@ -2055,11 +2055,11 @@ const stopSpaceSound = () => {
         /* ── تحسينات مرئية لشريط البث ── */
         .q1-topbar {
           background: linear-gradient(135deg, rgba(8,6,24,0.98) 0%, rgba(12,10,28,0.96) 100%) !important;
-          border-bottom-color: rgba(255,215,0,0.3) !important;
+          border-bottom-color: rgba(228,191,117,0.3) !important;
         }
         .q1-info-bar {
           background: linear-gradient(180deg, rgba(6,5,18,0.97) 0%, rgba(10,8,22,0.99) 100%) !important;
-          border-top-color: rgba(255,215,0,0.28) !important;
+          border-top-color: rgba(228,191,117,0.28) !important;
         }
         .badge-live {
           box-shadow: 0 0 12px rgba(255,68,68,0.6), 0 2px 10px rgba(255,68,68,0.5);
@@ -2243,18 +2243,19 @@ const stopSpaceSound = () => {
         .ad-star-deco { color: #d8c9a8; }
         .pulse-ticker-bar {
           height: 30px;
-          background: rgba(20,15,31,.97);
-          border-top: 1px solid rgba(216,198,167,.16);
-          box-shadow: 0 -8px 28px rgba(0,0,0,.22);
+          background: linear-gradient(90deg, #8f242c 0%, #b72e37 48%, #92242c 100%);
+          border-top: 1px solid rgba(255,255,255,.12);
+          box-shadow: 0 -8px 28px rgba(0,0,0,.26), 0 -2px 18px rgba(201,52,61,.08);
           backdrop-filter: blur(14px);
         }
         .pulse-ticker-label {
-          color: #ecd8b5;
-          background: rgba(216,198,167,.09);
-          border-left-color: rgba(216,198,167,.18);
-          font-weight: 500;
+          color: #fff7e8;
+          background: rgba(40,5,12,.26);
+          border-left-color: rgba(255,255,255,.16);
+          font-weight: 600;
         }
-        .pulse-ticker-item { color: #d6d1df; font-weight: 400; }
+        .pulse-ticker-item { color: #fff4f2; font-weight: 400; }
+        .pulse-ticker-sep { color: rgba(255,235,220,.42); }
         .item-modal-overlay { background: rgba(2,4,10,.78); backdrop-filter: blur(10px); }
         .item-modal {
           border: 1px solid rgba(201,194,222,.18);
@@ -2284,7 +2285,7 @@ const stopSpaceSound = () => {
           {balance !== null && Number(balance) > 0 && (
             <span style={{
               
-              color: '#FFD700',
+              color: '#e4bf75',
               padding: '3px 12px',
               fontSize: '0.78rem',
               fontWeight: 800,
@@ -2449,11 +2450,11 @@ const stopSpaceSound = () => {
               >
                 <span
                   className={`badge-live-dot-only${liveLecture ? '' : ' is-recorded'}`}
-                  title={liveLecture ? 'بث مباشر' : 'فيديو مسجّل'}
-                  aria-label={liveLecture ? 'بث مباشر' : 'فيديو مسجّل'}
+                  title={liveLecture ? 'البث الحضاري المباشر' : 'البث الحضاري — فيديو مسجّل'}
+                  aria-label={liveLecture ? 'البث الحضاري المباشر' : 'البث الحضاري، فيديو مسجّل'}
                 >
                   <span className="badge-live-dot" />
-                  <span>{liveLecture ? 'بث مباشر' : 'فيديو مسجّل'}</span>
+                  <span>البث الحضاري</span>
                 </span>
                 <button
                   className={`volume-toggle${!isVideoMuted ? ' vol-on' : ''}`}
@@ -2494,12 +2495,12 @@ const stopSpaceSound = () => {
                       rel="noopener noreferrer"
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: 6,
-                        background: 'rgba(255,215,0,0.18)', color: '#FFD700',
-                        border: '1px solid rgba(255,215,0,0.5)',
+                        background: 'rgba(228,191,117,0.18)', color: '#e4bf75',
+                        border: '1px solid rgba(228,191,117,0.5)',
                         padding: '3px 14px', borderRadius: 20,
                         fontSize: '0.82rem', fontWeight: 700,
                         textDecoration: 'none', flexShrink: 0,
-                        boxShadow: '0 2px 8px rgba(255,215,0,0.15)',
+                        boxShadow: '0 2px 8px rgba(228,191,117,0.15)',
                       }}
                     >
                       {icon} {label}
@@ -2538,14 +2539,14 @@ const stopSpaceSound = () => {
         <div className="q-header">✦ موقع المؤسسة في المجرة ✦</div>
         {/* <style jsx global>{`
           @keyframes galaxyBtnPulse {
-            0%,100% { box-shadow: 0 6px 32px 0 rgba(255,215,0,0.25), 0 1.5px 0 0 #fff inset; transform: scale(1); }
-            50%      { box-shadow: 0 0 60px 10px rgba(255,215,0,0.45), 0 1.5px 0 0 #fff inset; transform: scale(1.07); }
+            0%,100% { box-shadow: 0 6px 32px 0 rgba(228,191,117,0.25), 0 1.5px 0 0 #fff inset; transform: scale(1); }
+            50%      { box-shadow: 0 0 60px 10px rgba(228,191,117,0.45), 0 1.5px 0 0 #fff inset; transform: scale(1.07); }
           }
           .galaxy-sound-btn:hover {
-            background: linear-gradient(90deg, #FFB300 0%, #FFD700 100%);
+            background: linear-gradient(90deg, #FFB300 0%, #e4bf75 100%);
             color: #0a0a1a;
             transform: scale(1.08);
-            box-shadow: 0 8px 40px 0 rgba(255,215,0,0.35), 0 1.5px 0 0 #fff inset;
+            box-shadow: 0 8px 40px 0 rgba(228,191,117,0.35), 0 1.5px 0 0 #fff inset;
           }
           .galaxy-sound-btn:active {
             transform: scale(0.97);
@@ -2560,14 +2561,14 @@ const stopSpaceSound = () => {
               top: 24,
               left: 24,
               zIndex: 50,
-              background: 'linear-gradient(90deg, #FFD700 0%, #FFB300 100%)',
+              background: 'linear-gradient(90deg, #e4bf75 0%, #FFB300 100%)',
               color: '#0a0a1a',
               border: 'none',
               borderRadius: 40,
               padding: '16px 38px',
               fontSize: '1.25rem',
               fontWeight: 900,
-              boxShadow: '0 6px 32px 0 rgba(255,215,0,0.25), 0 1.5px 0 0 #fff inset',
+              boxShadow: '0 6px 32px 0 rgba(228,191,117,0.25), 0 1.5px 0 0 #fff inset',
               cursor: 'pointer',
               letterSpacing: '1.5px',
               textTransform: 'uppercase',
@@ -2626,12 +2627,12 @@ const stopSpaceSound = () => {
                 onMouseLeave={() => setHoveredPulseId(null)}
               >
                 {isEditing ? (
-                  <div style={{ padding: '8px 6px', borderBottom: '1px solid rgba(255,215,0,0.12)' }}>
+                  <div style={{ padding: '8px 6px', borderBottom: '1px solid rgba(228,191,117,0.12)' }}>
                     <textarea
                       value={editingText}
                       onChange={e => setEditingText(e.target.value)}
                       rows={2}
-                      style={{ width: '100%', padding: 8, borderRadius: 8, border: '1px solid rgba(255,215,0,0.3)', background: 'rgba(0,0,0,0.4)', color: 'white', fontSize: '0.85rem', outline: 'none', resize: 'vertical' }}
+                      style={{ width: '100%', padding: 8, borderRadius: 8, border: '1px solid rgba(228,191,117,0.3)', background: 'rgba(0,0,0,0.4)', color: 'white', fontSize: '0.85rem', outline: 'none', resize: 'vertical' }}
                     />
                     <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
                       <button onClick={async (e) => { e.stopPropagation(); try { await updatePulse(item.id, { content: editingText }); setEditingPulseId(null); setSelectedPulseId(null); loadPulse(); } catch (err) { console.error('Failed to update pulse:', err); } }} style={{ padding: '4px 14px', borderRadius: 6, border: 'none', background: '#4E8D9C', color: 'white', fontSize: '0.78rem', cursor: 'pointer' }}>💾 حفظ</button>
@@ -2643,8 +2644,8 @@ const stopSpaceSound = () => {
                     <div className="feed-top">
                       <span className="feed-icon">{item.icon}</span>
                       <span className="feed-title" style={{ fontSize: '0.9rem', fontWeight: 600, color: 'white' }}>{item.title}</span>
-                      {item.subtitle && <span className="feed-subtitle" style={{ fontSize: '0.78rem', color: '#FFD700', opacity: 0.8 }}>{item.subtitle}</span>}
-                      {Number(item.is_featured) === 1 && <span style={{ fontSize: '0.7rem', color: '#FFD700' }}>⭐</span>}
+                      {item.subtitle && <span className="feed-subtitle" style={{ fontSize: '0.78rem', color: '#e4bf75', opacity: 0.8 }}>{item.subtitle}</span>}
+                      {Number(item.is_featured) === 1 && <span style={{ fontSize: '0.7rem', color: '#e4bf75' }}>⭐</span>}
                     </div>
                     {showActions && (
                       <div style={{ position: 'absolute', top: 4, left: 4, display: 'flex', gap: 4, zIndex: 5, animation: 'fadeIn 0.2s ease' }}>
@@ -2685,7 +2686,7 @@ const stopSpaceSound = () => {
                 <circle
                   cx="24" cy="24" r="19"
                   fill="none"
-                  stroke="#FFD700"
+                  stroke="#e4bf75"
                   strokeWidth="3"
                   strokeLinecap="round"
                   strokeDasharray={`${2 * Math.PI * 19}`}
@@ -2735,7 +2736,7 @@ const stopSpaceSound = () => {
         ) : (
           <div className="ad-full-placeholder">
             <div className="ad-placeholder-star">✨</div>
-            <p style={{ margin: 0, fontSize: '1.3rem', fontWeight: 700, color: '#FFD700' }}>المجرة الحضارية</p>
+            <p style={{ margin: 0, fontSize: '1.3rem', fontWeight: 700, color: '#e4bf75' }}>المجرة الحضارية</p>
             <p style={{ margin: '8px 0 0', fontSize: '0.9rem', opacity: 0.5 }}>"معاً نزداد توهجاً"</p>
           </div>
         )}
@@ -2800,8 +2801,8 @@ const stopSpaceSound = () => {
       {/* مودال مقترح فيديو */}
       {showVideoModal && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }} onClick={() => setShowVideoModal(false)}>
-          <div style={{ background: '#0f1626', borderRadius: 20, padding: 28, maxWidth: 520, width: '100%', border: '1px solid rgba(255,215,0,0.3)' }} onClick={e => e.stopPropagation()}>
-            <h3 style={{ margin: '0 0 18px', color: '#FFD700', fontSize: '1.1rem', fontWeight: 800 }}>🎥 مقترح فيديو جديد</h3>
+          <div style={{ background: '#0f1626', borderRadius: 20, padding: 28, maxWidth: 520, width: '100%', border: '1px solid rgba(228,191,117,0.3)' }} onClick={e => e.stopPropagation()}>
+            <h3 style={{ margin: '0 0 18px', color: '#e4bf75', fontSize: '1.1rem', fontWeight: 800 }}>🎥 مقترح فيديو جديد</h3>
             <VideoProposalForm institutionId={resolvedId} onClose={() => setShowVideoModal(false)} onSuccess={() => { setShowVideoModal(false); alert('تم إرسال المقترح بنجاح وسيتم مراجعته'); }} />
           </div>
         </div>
@@ -2810,8 +2811,8 @@ const stopSpaceSound = () => {
       {/* مودال تغريدة */}
       {showTweetModal && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }} onClick={() => setShowTweetModal(false)}>
-          <div style={{ background: '#0f1626', borderRadius: 20, padding: 28, maxWidth: 520, width: '100%', border: '1px solid rgba(255,215,0,0.3)' }} onClick={e => e.stopPropagation()}>
-            <h3 style={{ margin: '0 0 18px', color: '#FFD700', fontSize: '1.1rem', fontWeight: 800 }}>🐦 تغريدة جديدة</h3>
+          <div style={{ background: '#0f1626', borderRadius: 20, padding: 28, maxWidth: 520, width: '100%', border: '1px solid rgba(228,191,117,0.3)' }} onClick={e => e.stopPropagation()}>
+            <h3 style={{ margin: '0 0 18px', color: '#e4bf75', fontSize: '1.1rem', fontWeight: 800 }}>🐦 تغريدة جديدة</h3>
             <TweetForm institutionId={resolvedId} onClose={() => setShowTweetModal(false)} onSuccess={() => { setShowTweetModal(false); alert('تم نشر التغريدة بنجاح'); }} />
           </div>
         </div>
@@ -2854,12 +2855,12 @@ function VideoProposalForm({ institutionId, onClose, onSuccess }: { institutionI
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <input value={title} onChange={e => setTitle(e.target.value)} placeholder="عنوان الفيديو" required style={{ padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(255,215,0,0.3)', background: 'rgba(255,255,255,0.04)', color: '#e8f4fd', fontSize: '0.9rem', outline: 'none' }} />
-      <textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="وصف الفيديو" rows={3} style={{ padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(255,215,0,0.3)', background: 'rgba(255,255,255,0.04)', color: '#e8f4fd', fontSize: '0.9rem', outline: 'none', resize: 'vertical' }} />
-      <input value={videoUrl} onChange={e => setVideoUrl(e.target.value)} placeholder="رابط الفيديو (YouTube/Vimeo/Cloudflare)" required style={{ padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(255,215,0,0.3)', background: 'rgba(255,255,255,0.04)', color: '#e8f4fd', fontSize: '0.9rem', outline: 'none' }} />
+      <input value={title} onChange={e => setTitle(e.target.value)} placeholder="عنوان الفيديو" required style={{ padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(228,191,117,0.3)', background: 'rgba(255,255,255,0.04)', color: '#e8f4fd', fontSize: '0.9rem', outline: 'none' }} />
+      <textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="وصف الفيديو" rows={3} style={{ padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(228,191,117,0.3)', background: 'rgba(255,255,255,0.04)', color: '#e8f4fd', fontSize: '0.9rem', outline: 'none', resize: 'vertical' }} />
+      <input value={videoUrl} onChange={e => setVideoUrl(e.target.value)} placeholder="رابط الفيديو (YouTube/Vimeo/Cloudflare)" required style={{ padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(228,191,117,0.3)', background: 'rgba(255,255,255,0.04)', color: '#e8f4fd', fontSize: '0.9rem', outline: 'none' }} />
       <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
-        <button type="button" onClick={onClose} style={{ padding: '8px 18px', borderRadius: 10, border: '1px solid rgba(255,215,0,0.3)', background: 'transparent', color: '#8aa4bc', cursor: 'pointer', fontSize: '0.85rem' }}>إلغاء</button>
-        <button type="submit" disabled={submitting} style={{ padding: '8px 18px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #FFD700, #FFA000)', color: '#0a0a1a', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 700 }}>{submitting ? 'جاري الإرسال...' : 'إرسال المقترح'}</button>
+        <button type="button" onClick={onClose} style={{ padding: '8px 18px', borderRadius: 10, border: '1px solid rgba(228,191,117,0.3)', background: 'transparent', color: '#8aa4bc', cursor: 'pointer', fontSize: '0.85rem' }}>إلغاء</button>
+        <button type="submit" disabled={submitting} style={{ padding: '8px 18px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #e4bf75, #FFA000)', color: '#0a0a1a', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 700 }}>{submitting ? 'جاري الإرسال...' : 'إرسال المقترح'}</button>
       </div>
     </form>
   );
@@ -2893,12 +2894,12 @@ function TweetForm({ institutionId, onClose, onSuccess }: { institutionId: strin
 
   return (
     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <textarea value={content} onChange={e => setContent(e.target.value)} placeholder="ماذا يحدث في مؤسستكم؟" rows={4} required maxLength={500} style={{ padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(255,215,0,0.3)', background: 'rgba(255,255,255,0.04)', color: '#e8f4fd', fontSize: '0.9rem', outline: 'none', resize: 'vertical' }} />
+      <textarea value={content} onChange={e => setContent(e.target.value)} placeholder="ماذا يحدث في مؤسستكم؟" rows={4} required maxLength={500} style={{ padding: '10px 14px', borderRadius: 10, border: '1px solid rgba(228,191,117,0.3)', background: 'rgba(255,255,255,0.04)', color: '#e8f4fd', fontSize: '0.9rem', outline: 'none', resize: 'vertical' }} />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span style={{ fontSize: '0.75rem', color: '#8aa4bc' }}>{content.length}/500</span>
         <div style={{ display: 'flex', gap: 10 }}>
-          <button type="button" onClick={onClose} style={{ padding: '8px 18px', borderRadius: 10, border: '1px solid rgba(255,215,0,0.3)', background: 'transparent', color: '#8aa4bc', cursor: 'pointer', fontSize: '0.85rem' }}>إلغاء</button>
-          <button type="submit" disabled={submitting} style={{ padding: '8px 18px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #FFD700, #FFA000)', color: '#0a0a1a', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 700 }}>{submitting ? 'جاري النشر...' : 'نشر'}</button>
+          <button type="button" onClick={onClose} style={{ padding: '8px 18px', borderRadius: 10, border: '1px solid rgba(228,191,117,0.3)', background: 'transparent', color: '#8aa4bc', cursor: 'pointer', fontSize: '0.85rem' }}>إلغاء</button>
+          <button type="submit" disabled={submitting} style={{ padding: '8px 18px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg, #e4bf75, #FFA000)', color: '#0a0a1a', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 700 }}>{submitting ? 'جاري النشر...' : 'نشر'}</button>
         </div>
       </div>
     </form>

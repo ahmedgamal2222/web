@@ -269,7 +269,6 @@ function printAgreement(ag: Agreement) {
   <meta charset="UTF-8">
   <title>اتفاقية: ${ag.title || typeLabel}</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
     * { font-family: 'Cairo', sans-serif; }
     body { margin: 40px; color: #1a1a2e; line-height: 1.8; }
     h1 { font-size: 1.6rem; color: #10121e; border-bottom: 3px solid #a798ef; padding-bottom: 10px; text-align: center; }

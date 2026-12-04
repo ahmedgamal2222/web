@@ -169,7 +169,7 @@ function HeroSection({ institution }: { institution: Institution }) {
             ) : getInitial(institution)}
           </div>
           <div style={{ flex: 1, minWidth: 240 }}>
-            <h1 style={{ fontSize: 'clamp(1.7rem,4vw,2.65rem)', fontWeight: 900, color: C.text, marginBottom: 14, lineHeight: 1.25, fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>
+            <h1 style={{ fontSize: 'clamp(1.7rem,4vw,2.65rem)', fontWeight: 900, color: C.text, marginBottom: 14, lineHeight: 1.25, fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif" }}>
               {institution.name_ar || institution.name || institution.name_en || 'مؤسسة غير مسماة'}
             </h1>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
@@ -536,14 +536,14 @@ function KPIDashboard({ institution, agreementsCount }: { institution: Instituti
                   y={(cy + 24).toFixed(1)}
                   textAnchor="middle"
                   fill="rgba(255,255,255,0.28)"
-                  fontSize="10" fontFamily="'Alexandria', 'Tajawal', sans-serif" fontWeight="600"
+                  fontSize="10" fontFamily="'Alexandria', 'Alexandria', 'Tajawal', sans-serif" fontWeight="600"
                 >0</text>
                 <text
                   x={(cx + R + 12).toFixed(1)}
                   y={(cy + 24).toFixed(1)}
                   textAnchor="middle"
                   fill="rgba(255,255,255,0.28)"
-                  fontSize="10" fontFamily="'Alexandria', 'Tajawal', sans-serif" fontWeight="600"
+                  fontSize="10" fontFamily="'Alexandria', 'Alexandria', 'Tajawal', sans-serif" fontWeight="600"
                 >100</text>
 
                 {/* ── Needle shadow ── */}
@@ -600,7 +600,7 @@ function KPIDashboard({ institution, agreementsCount }: { institution: Instituti
                       fill={isActive ? tier.color : 'rgba(255,255,255,0.18)'}
                       fontSize={isActive ? 10 : 9}
                       fontWeight={isActive ? 700 : 400}
-                      fontFamily="'Alexandria', 'Tajawal', sans-serif"
+                      fontFamily="'Alexandria', 'Alexandria', 'Tajawal', sans-serif"
                       filter={isActive ? 'url(#gGlowS)' : undefined}
                     >{tier.label}</text>
                   );
@@ -614,7 +614,7 @@ function KPIDashboard({ institution, agreementsCount }: { institution: Instituti
               }}>
                 <div style={{
                   fontSize: '3.2rem', fontWeight: 900,
-                  fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+                  fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
                   color: animTier.color,
                   letterSpacing: '-0.03em', lineHeight: 1,
                   textShadow: `0 0 28px ${animTier.color}70, 0 0 8px ${animTier.color}40`,
@@ -622,7 +622,7 @@ function KPIDashboard({ institution, agreementsCount }: { institution: Instituti
                 }}>{animScore}</div>
                 <div style={{
                   fontSize: '0.72rem', color: 'rgba(255,255,255,0.3)',
-                  marginTop: 4, fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+                  marginTop: 4, fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
                   letterSpacing: '0.06em', fontWeight: 500,
                 }}>من ١٠٠ نقطة</div>
               </div>
@@ -959,7 +959,7 @@ export function AdCreateModal({ institutionId, onClose, onSuccess }: {
     border: `1.5px solid rgba(78,141,156,0.28)`,
     borderRadius: 12, color: C.text, fontSize: '0.93rem',
     outline: 'none', boxSizing: 'border-box',
-    fontFamily: "'Alexandria', 'Tajawal', sans-serif", transition: 'border-color 0.2s',
+    fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", transition: 'border-color 0.2s',
   };
   const lStyle: React.CSSProperties = { fontSize: '0.8rem', color: C.teal, fontWeight: 700, marginBottom: 6, display: 'block' };
 
@@ -974,7 +974,7 @@ export function AdCreateModal({ institutionId, onClose, onSuccess }: {
         border: `1px solid ${C.borderAcc}`,
         borderRadius: 24, padding: 0, width: '100%', maxWidth: 540,
         boxShadow: '0 30px 80px rgba(0,0,0,0.75), 0 0 60px rgba(78,141,156,0.08)',
-        maxHeight: '92vh', overflowY: 'auto', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+        maxHeight: '92vh', overflowY: 'auto', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
       }}>
         {/* Header */}
         <div style={{
@@ -1056,9 +1056,9 @@ export function AdCreateModal({ institutionId, onClose, onSuccess }: {
               </p>
               <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
                 <Link href="/admin/ads/credits" style={{
-                  display: 'inline-block', background: 'linear-gradient(135deg, #FFD700, #FFA000)', color: '#0a0a1a',
+                  display: 'inline-block', background: 'linear-gradient(135deg, #e4bf75, #FFA000)', color: '#0a0a1a',
                   padding: '11px 26px', borderRadius: 30, textDecoration: 'none',
-                  fontWeight: 700, fontSize: '0.9rem', boxShadow: '0 4px 16px rgba(255,215,0,0.35)',
+                  fontWeight: 700, fontSize: '0.9rem', boxShadow: '0 4px 16px rgba(228,191,117,0.35)',
                 }}>💰 تعبئة الرصيد</Link>
                 <a href="https://paypal.me/hadmaj?amount=30" target="_blank" rel="noopener noreferrer" style={{
                   display: 'inline-block', background: '#0070ba', color: 'white',
@@ -1169,7 +1169,7 @@ export function AdCreateModal({ institutionId, onClose, onSuccess }: {
               {/* Financial summary */}
               {durationDays > 0 && (
                 <div style={{
-                  background: 'rgba(255,215,0,0.05)', border: '1px solid rgba(255,215,0,0.18)',
+                  background: 'rgba(228,191,117,0.05)', border: '1px solid rgba(228,191,117,0.18)',
                   borderRadius: 14, padding: '14px 16px',
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                 }}>
@@ -1190,7 +1190,7 @@ export function AdCreateModal({ institutionId, onClose, onSuccess }: {
                 background: (submitting || !canAfford) ? 'rgba(78,141,156,0.2)' : 'linear-gradient(135deg, #f9a825, #e65100)',
                 color: 'white', fontSize: '0.95rem', fontWeight: 800,
                 boxShadow: submitting ? 'none' : '0 4px 18px rgba(249,168,37,0.3)',
-                transition: 'all 0.2s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+                transition: 'all 0.2s', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
                 opacity: (submitting || !canAfford) ? 0.5 : 1,
               }}>
                 {submitting ? '⏳ جاري النشر...' : durationDays > 0 ? `📢 نشر الإعلان — $${cost}` : '📢 نشر الإعلان'}
@@ -1402,7 +1402,7 @@ function AnnouncementsSection({ events, news, institutionId, isOwner, isAdmin }:
           {TABS.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)} style={{
               padding: '8px 16px', borderRadius: '10px 10px 0 0', border: 'none', cursor: 'pointer',
-              fontWeight: 700, fontSize: '0.8rem', transition: 'all 0.2s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+              fontWeight: 700, fontSize: '0.8rem', transition: 'all 0.2s', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
               background: tab === t.id ? 'rgba(78,141,156,0.15)' : 'transparent',
               color: tab === t.id ? C.cyan : C.textMuted,
               borderBottom: tab === t.id ? `2px solid ${C.teal}` : '2px solid transparent',
@@ -1806,14 +1806,14 @@ export default function InstitutionClient() {
         <style>{spinStyle}</style>
         <div style={{ textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <div style={{ width: 60, height: 60, borderRadius: '50%', border: `3px solid rgba(78,141,156,0.2)`, borderTop: `3px solid ${C.teal}`, animation: 'spin 0.9s linear infinite', margin: '0 auto 18px' }} />
-          <p style={{ color: C.textMuted, fontSize: '0.95rem', fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>جاري تحميل بيانات المؤسسة...</p>
+          <p style={{ color: C.textMuted, fontSize: '0.95rem', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif" }}>جاري تحميل بيانات المؤسسة...</p>
         </div>
       </div>
     );
   }
 
   const StateScreen = ({ emoji, title, desc }: { emoji: string; title: string; desc: string }) => (
-    <div style={{ minHeight: '100vh', background: C.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: C.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif" }}>
       <Stars />
       <div style={{ textAlign: 'center', padding: '50px', background: C.bgCard, borderRadius: 28, border: `1px solid ${C.border}`, position: 'relative', zIndex: 1, maxWidth: 420, margin: '0 20px' }}>
         <span style={{ fontSize: '3.2rem', display: 'block', marginBottom: 14 }}>{emoji}</span>
@@ -1848,40 +1848,40 @@ export default function InstitutionClient() {
         position: 'relative', zIndex: 10,
       }}>
         <div style={{
-          background: `linear-gradient(135deg, rgba(255,215,0,0.12) 0%, rgba(40,28,89,0.95) 100%)`,
-          borderRadius: 24, border: `1.5px solid rgba(255,215,0,0.3)`,
+          background: `linear-gradient(135deg, rgba(228,191,117,0.12) 0%, rgba(40,28,89,0.95) 100%)`,
+          borderRadius: 24, border: `1.5px solid rgba(228,191,117,0.3)`,
           padding: '22px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           flexWrap: 'wrap', gap: 16,
-          boxShadow: `0 8px 32px rgba(255,215,0,0.12)`,
+          boxShadow: `0 8px 32px rgba(228,191,117,0.12)`,
           backdropFilter: 'blur(12px)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <div style={{
               width: 56, height: 56, borderRadius: 16,
-              background: `linear-gradient(135deg, #FFD700, #FFA500)`,
+              background: `linear-gradient(135deg, #e4bf75, #FFA500)`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '1.6rem', boxShadow: `0 4px 20px rgba(255,215,0,0.35)`,
+              fontSize: '1.6rem', boxShadow: `0 4px 20px rgba(228,191,117,0.35)`,
             }}>💰</div>
             <div>
-              <div style={{ fontSize: '0.85rem', color: '#FFD700', fontWeight: 700, marginBottom: 4 }}>
+              <div style={{ fontSize: '0.85rem', color: '#e4bf75', fontWeight: 700, marginBottom: 4 }}>
                 رصيد الإعلانات
               </div>
-              <div style={{ fontSize: '2rem', fontWeight: 900, color: '#FFD700', letterSpacing: '-0.02em' }}>
+              <div style={{ fontSize: '2rem', fontWeight: 900, color: '#e4bf75', letterSpacing: '-0.02em' }}>
                 {loading ? 'جاري التحميل...' : `$${balance ?? 0}`}
               </div>
             </div>
           </div>
           <Link href="/admin/ads/credits" style={{
             padding: '12px 28px', borderRadius: 30,
-            background: `linear-gradient(135deg, #FFD700, #FFA500)`,
+            background: `linear-gradient(135deg, #e4bf75, #FFA500)`,
             color: '#0a0a1a', textDecoration: 'none',
             fontWeight: 800, fontSize: '0.95rem',
-            boxShadow: `0 4px 16px rgba(255,215,0,0.3)`,
+            boxShadow: `0 4px 16px rgba(228,191,117,0.3)`,
             transition: 'all 0.2s',
             whiteSpace: 'nowrap',
           }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = `0 8px 24px rgba(255,215,0,0.45)`; }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = `0 4px 16px rgba(255,215,0,0.3)`; }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = `0 8px 24px rgba(228,191,117,0.45)`; }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = `0 4px 16px rgba(228,191,117,0.3)`; }}
           >
             تعبئة الرصيد
           </Link>

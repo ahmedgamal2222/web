@@ -114,13 +114,13 @@ export default function MajarraEventBanner() {
                 <defs>
                   <linearGradient id="mjl-gold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
                     <stop stopColor="#FFF3C4" />
-                    <stop offset="0.45" stopColor="#FFD700" />
+                    <stop offset="0.45" stopColor="#e4bf75" />
                     <stop offset="0.75" stopColor="#FFB300" />
                     <stop offset="1" stopColor="#C9962E" />
                   </linearGradient>
                   <radialGradient id="mjl-core" cx="0.5" cy="0.5" r="0.5">
                     <stop stopColor="#FFF9DC" />
-                    <stop offset="0.45" stopColor="#FFD700" stopOpacity="0.85" />
+                    <stop offset="0.45" stopColor="#e4bf75" stopOpacity="0.85" />
                     <stop offset="1" stopColor="#FFB300" stopOpacity="0" />
                   </radialGradient>
                 </defs>
@@ -131,7 +131,7 @@ export default function MajarraEventBanner() {
                 </g>
                 <g className="mjl-orbit mjl-orbit--b">
                   <ellipse cx="32" cy="32" rx="24" ry="10.5" stroke="#71d5cf" strokeWidth="1.1" opacity="0.6" transform="rotate(60 32 32)" />
-                  <circle cx="32" cy="8" r="1.9" fill="#FFD700" />
+                  <circle cx="32" cy="8" r="1.9" fill="#e4bf75" />
                 </g>
                 <path
                   d="M32 23.5l2.3 6.2 6.2 2.3-6.2 2.3-2.3 6.2-2.3-6.2-6.2-2.3 6.2-2.3z"
@@ -227,14 +227,14 @@ const BANNER_CSS = `
     padding: 1.5px;
     border-radius: 22px;
     background: conic-gradient(from var(--mjl-angle, 0deg),
-      rgba(255,215,0,0.95),
+      rgba(228,191,117,0.95),
       rgba(133,199,154,0.85),
       rgba(78,141,156,0.95),
       rgba(40,28,89,0.85),
-      rgba(255,215,0,0.95));
+      rgba(228,191,117,0.95));
     box-shadow:
       0 18px 50px rgba(0,0,0,0.55),
-      0 0 44px rgba(255,215,0,0.13),
+      0 0 44px rgba(228,191,117,0.13),
       0 0 90px rgba(78,141,156,0.16);
     animation: mjlBorderSpin 9s linear infinite;
   }
@@ -252,7 +252,7 @@ const BANNER_CSS = `
     isolation: isolate;
     text-decoration: none;
     background:
-      radial-gradient(120% 170% at 88% -30%, rgba(255,215,0,0.13), transparent 55%),
+      radial-gradient(120% 170% at 88% -30%, rgba(228,191,117,0.13), transparent 55%),
       radial-gradient(120% 170% at 6% 130%, rgba(78,141,156,0.20), transparent 60%),
       linear-gradient(135deg, rgba(17,14,48,0.97) 0%, rgba(7,7,26,0.98) 55%, rgba(24,19,64,0.96) 100%);
   }
@@ -265,7 +265,7 @@ const BANNER_CSS = `
     background:
       radial-gradient(circle at 76% 40%, rgba(237,247,189,0.16), transparent 42%),
       radial-gradient(circle at 18% 62%, rgba(78,141,156,0.24), transparent 48%),
-      radial-gradient(circle at 46% 120%, rgba(255,215,0,0.10), transparent 55%);
+      radial-gradient(circle at 46% 120%, rgba(228,191,117,0.10), transparent 55%);
     filter: blur(4px);
     animation: mjlNebula 10s ease-in-out infinite alternate;
   }
@@ -300,7 +300,7 @@ const BANNER_CSS = `
     pointer-events: none;
     border-radius: 50%;
     background: #FFF3C4;
-    box-shadow: 0 0 10px rgba(255,215,0,0.9);
+    box-shadow: 0 0 10px rgba(228,191,117,0.9);
     animation: mjlTwinkle 3.4s ease-in-out infinite;
   }
 
@@ -320,8 +320,8 @@ const BANNER_CSS = `
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 50%, rgba(255,215,0,0.16), rgba(78,141,156,0.10) 55%, transparent 72%);
-    box-shadow: inset 0 0 0 1px rgba(255,215,0,0.18);
+    background: radial-gradient(circle at 50% 50%, rgba(228,191,117,0.16), rgba(78,141,156,0.10) 55%, transparent 72%);
+    box-shadow: inset 0 0 0 1px rgba(228,191,117,0.18);
   }
 
   .mjl-emblem::after {
@@ -329,7 +329,7 @@ const BANNER_CSS = `
     position: absolute;
     inset: 5px;
     border-radius: 50%;
-    box-shadow: 0 0 26px rgba(255,215,0,0.35);
+    box-shadow: 0 0 26px rgba(228,191,117,0.35);
     animation: mjlPulseGlow 3.4s ease-in-out infinite;
   }
 
@@ -366,9 +366,9 @@ const BANNER_CSS = `
     gap: 6px;
     padding: 2px 9px;
     border-radius: 999px;
-    background: rgba(255,215,0,0.12);
-    border: 1px solid rgba(255,215,0,0.28);
-    color: #FFD700;
+    background: rgba(228,191,117,0.12);
+    border: 1px solid rgba(228,191,117,0.28);
+    color: #e4bf75;
     font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -394,13 +394,13 @@ const BANNER_CSS = `
     font-weight: 900;
     line-height: 1.4;
     letter-spacing: -0.01em;
-    background-image: linear-gradient(100deg, #FFF6D0 0%, #FFD700 34%, #FFE9A3 55%, #FFD700 74%, #C9962E 100%);
+    background-image: linear-gradient(100deg, #FFF6D0 0%, #e4bf75 34%, #FFE9A3 55%, #e4bf75 74%, #C9962E 100%);
     background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 10px rgba(255,215,0,0.22));
+    filter: drop-shadow(0 2px 10px rgba(228,191,117,0.22));
     animation: mjlShimmer 7s linear infinite;
   }
 
@@ -443,7 +443,7 @@ const BANNER_CSS = `
     padding: 4px 0 3px;
     border-radius: 10px;
     background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02));
-    border: 1px solid rgba(255,215,0,0.20);
+    border: 1px solid rgba(228,191,117,0.20);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
   }
 
@@ -453,7 +453,7 @@ const BANNER_CSS = `
     line-height: 1;
     color: #FFF3C4;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 12px rgba(255,215,0,0.35);
+    text-shadow: 0 0 12px rgba(228,191,117,0.35);
   }
 
   .mjl-cd-lbl {
@@ -491,7 +491,7 @@ const BANNER_CSS = `
     padding: 11px 18px;
     overflow: hidden;
     border-radius: 999px;
-    background: linear-gradient(135deg, #FFE27A 0%, #FFD700 42%, #FFB300 100%);
+    background: linear-gradient(135deg, #FFE27A 0%, #e4bf75 42%, #FFB300 100%);
     color: #241a05;
     font-size: 0.82rem;
     font-weight: 900;
@@ -577,25 +577,25 @@ const BANNER_CSS = `
     border-radius: 999px;
     text-decoration: none;
     background: linear-gradient(135deg, rgba(17,14,48,0.96), rgba(8,9,28,0.96));
-    border: 1px solid rgba(255,215,0,0.35);
+    border: 1px solid rgba(228,191,117,0.35);
     color: #e4bf75;
     font-size: 0.78rem;
     font-weight: 700;
     white-space: nowrap;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 24px rgba(255,215,0,0.12);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 24px rgba(228,191,117,0.12);
     transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   }
 
   .mjl-pill:hover {
-    border-color: rgba(255,215,0,0.7);
+    border-color: rgba(228,191,117,0.7);
     transform: translateY(-1px);
-    box-shadow: 0 16px 34px rgba(0,0,0,0.55), 0 0 32px rgba(255,215,0,0.22);
+    box-shadow: 0 16px 34px rgba(0,0,0,0.55), 0 0 32px rgba(228,191,117,0.22);
   }
 
-  .mjl-pill b { color: #FFD700; font-weight: 900; }
+  .mjl-pill b { color: #e4bf75; font-weight: 900; }
 
   .mjl-pill-star {
-    color: #FFD700;
+    color: #e4bf75;
     font-size: 0.85rem;
     animation: mjlTwinkle 2.8s ease-in-out infinite;
   }
@@ -618,9 +618,9 @@ const BANNER_CSS = `
   }
 
   .mjl-pill-expand:hover {
-    background: rgba(255,215,0,0.16);
-    border-color: rgba(255,215,0,0.5);
-    color: #FFD700;
+    background: rgba(228,191,117,0.16);
+    border-color: rgba(228,191,117,0.5);
+    color: #e4bf75;
   }
 
   /* ============================================================

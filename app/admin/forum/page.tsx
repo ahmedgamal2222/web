@@ -14,7 +14,7 @@ const C = {
 };
 
 const CAT_MAP: Record<string, { label: string; color: string }> = {
-  success_story: { label: 'قصة نجاح',    color: '#FFD700' },
+  success_story: { label: 'قصة نجاح',    color: '#e4bf75' },
   experience:    { label: 'تجربة',        color: '#71d5cf' },
   challenge:     { label: 'تحدي',         color: '#FF6B6B' },
   solution:      { label: 'حل',           color: '#a798ef' },
@@ -154,7 +154,7 @@ export default function AdminForumPage() {
         {[
           { label: 'إجمالي المواضيع', val: stats.total,        color: C.purple, icon: '💬' },
           { label: 'نشطة',            val: stats.active,        color: C.green,  icon: '✅' },
-          { label: 'مثبتة',           val: stats.pinned,        color: '#FFD700', icon: '📌' },
+          { label: 'مثبتة',           val: stats.pinned,        color: '#e4bf75', icon: '📌' },
           { label: 'إجمالي الردود',   val: stats.totalReplies,  color: C.teal,   icon: '↩️' },
           { label: 'إجمالي المشاهدات', val: stats.totalViews,   color: '#FF9B4E', icon: '👁️' },
         ].map(s => (

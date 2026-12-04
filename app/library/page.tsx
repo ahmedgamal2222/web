@@ -19,7 +19,7 @@ const COLORS = {
 const CATEGORIES = [
   { value: 'all', label: 'Ø§Ù„ÙƒÙ„', icon: 'ðŸ“š', color: COLORS.teal },
   { value: 'institution_book', label: 'ÙƒØªØ¨ Ø§Ù„Ù…Ø¤Ø³Ø³Ø§Øª', icon: 'ðŸ›ï¸', color: '#71d5cf' },
-  { value: 'sector_book', label: 'ÙƒØªØ¨ Ø§Ù„Ù‚Ø·Ø§Ø¹ Ø§Ù„Ø­Ø¶Ø§Ø±ÙŠ', icon: 'ðŸŒŸ', color: '#FFD700' },
+  { value: 'sector_book', label: 'ÙƒØªØ¨ Ø§Ù„Ù‚Ø·Ø§Ø¹ Ø§Ù„Ø­Ø¶Ø§Ø±ÙŠ', icon: 'ðŸŒŸ', color: '#e4bf75' },
   { value: 'report', label: 'Ø§Ù„ØªÙ‚Ø§Ø±ÙŠØ±', icon: 'ðŸ“Š', color: '#FF9B4E' },
   { value: 'subscription', label: 'Ø§Ø´ØªØ±Ø§ÙƒØ§Øª Ø®Ø§Ø±Ø¬ÙŠØ©', icon: 'ðŸ”—', color: '#C084FC' },
 ];
@@ -33,7 +33,7 @@ const CATEGORY_LABEL: Record<string, string> = {
 
 const CATEGORY_COLOR: Record<string, string> = {
   institution_book: '#71d5cf',
-  sector_book: '#FFD700',
+  sector_book: '#e4bf75',
   report: '#FF9B4E',
   subscription: '#C084FC',
 };

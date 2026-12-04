@@ -16,7 +16,7 @@ const COLORS = {
 
 const CATEGORIES = [
   { value: 'all', label: 'جميع المواضيع', icon: '🌐', color: COLORS.teal },
-  { value: 'success_story', label: 'قصص النجاح', icon: '🌟', color: '#FFD700' },
+  { value: 'success_story', label: 'قصص النجاح', icon: '🌟', color: '#e4bf75' },
   { value: 'experience', label: 'التجارب', icon: '🔬', color: '#71d5cf' },
   { value: 'challenge', label: 'التحديات', icon: '⚡', color: '#FF6B6B' },
   { value: 'solution', label: 'الحلول', icon: '💡', color: '#a798ef' },
@@ -27,7 +27,7 @@ const CAT_LABEL: Record<string, string> = {
   success_story: 'قصة نجاح', experience: 'تجربة', challenge: 'تحدي', solution: 'حل', general: 'نقاش',
 };
 const CAT_COLOR: Record<string, string> = {
-  success_story: '#FFD700', experience: '#71d5cf', challenge: '#FF6B6B', solution: '#a798ef', general: '#C084FC',
+  success_story: '#e4bf75', experience: '#71d5cf', challenge: '#FF6B6B', solution: '#a798ef', general: '#C084FC',
 };
 
 interface Thread {
@@ -416,16 +416,16 @@ function ThreadRow({ thread, onClick, pinned }: { thread: Thread; onClick: () =>
   return (
     <div
       onClick={onClick}
-      style={{ background: `linear-gradient(135deg, rgba(26,18,64,0.97), rgba(15,10,46,0.9))`, border: `1px solid ${pinned ? '#FFD70030' : catColor + '22'}`, borderRadius: 16, padding: '18px 24px', cursor: 'pointer', transition: 'all 0.25s', display: 'flex', gap: 16, alignItems: 'flex-start', boxShadow: pinned ? '0 0 24px rgba(255,215,0,0.06)' : 'none' }}
+      style={{ background: `linear-gradient(135deg, rgba(26,18,64,0.97), rgba(15,10,46,0.9))`, border: `1px solid ${pinned ? '#e4bf7530' : catColor + '22'}`, borderRadius: 16, padding: '18px 24px', cursor: 'pointer', transition: 'all 0.25s', display: 'flex', gap: 16, alignItems: 'flex-start', boxShadow: pinned ? '0 0 24px rgba(228,191,117,0.06)' : 'none' }}
       onMouseEnter={e => { e.currentTarget.style.transform = 'translateX(-4px)'; e.currentTarget.style.borderColor = catColor + '55'; e.currentTarget.style.boxShadow = `0 8px 32px ${catColor}18`; }}
-      onMouseLeave={e => { e.currentTarget.style.transform = 'translateX(0)'; e.currentTarget.style.borderColor = pinned ? '#FFD70030' : catColor + '22'; e.currentTarget.style.boxShadow = pinned ? '0 0 24px rgba(255,215,0,0.06)' : 'none'; }}
+      onMouseLeave={e => { e.currentTarget.style.transform = 'translateX(0)'; e.currentTarget.style.borderColor = pinned ? '#e4bf7530' : catColor + '22'; e.currentTarget.style.boxShadow = pinned ? '0 0 24px rgba(228,191,117,0.06)' : 'none'; }}
     >
       <div style={{ flexShrink: 0, paddingTop: 2 }}>
         <Avatar name={thread.author_name_ar || thread.author_name} avatarUrl={thread.avatar_url} size={42} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
-          {pinned && <span style={{ background: 'rgba(255,215,0,0.15)', color: '#FFD700', padding: '2px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700 }}>📌 مثبّت</span>}
+          {pinned && <span style={{ background: 'rgba(228,191,117,0.15)', color: '#e4bf75', padding: '2px 10px', borderRadius: 20, fontSize: '0.72rem', fontWeight: 700 }}>📌 مثبّت</span>}
           <span style={{ background: `${catColor}18`, color: catColor, padding: '3px 12px', borderRadius: 20, fontSize: '0.75rem', fontWeight: 700 }}>{CAT_LABEL[thread.category] || thread.category}</span>
         </div>
         <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#f1f5f9', margin: '0 0 8px', lineHeight: 1.4 }}>{thread.title}</h3>

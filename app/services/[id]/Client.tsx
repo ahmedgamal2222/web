@@ -266,7 +266,7 @@ export default function ServiceDetailsPage() {
               marginBottom: 20,
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                <span style={{ color: '#FFD700' }}>⭐</span>
+                <span style={{ color: '#e4bf75' }}>⭐</span>
                 <span style={{ fontWeight: 600, color: COLORS.darkNavy }}>
                   {service.average_rating?.toFixed(1) || 'جديد'}
                 </span>
@@ -541,7 +541,7 @@ export default function ServiceDetailsPage() {
                     <div style={{ display: 'flex', gap: 5 }}>
                       {[1, 2, 3, 4, 5].map((star) => (
                         <span key={star} style={{
-                          color: star <= review.rating ? '#FFD700' : '#ddd',
+                          color: star <= review.rating ? '#e4bf75' : '#ddd',
                         }}>★</span>
                       ))}
                     </div>

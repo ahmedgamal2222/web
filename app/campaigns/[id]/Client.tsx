@@ -12,7 +12,7 @@ function getSessionId() {
 }
 
 const CATEGORIES: Record<string,{label:string;icon:string;color:string}> = {
-  social:{label:'اجتماعية',icon:'🤝',color:'#71d5cf'},cultural:{label:'ثقافية',icon:'🎭',color:'#FFD700'},
+  social:{label:'اجتماعية',icon:'🤝',color:'#71d5cf'},cultural:{label:'ثقافية',icon:'🎭',color:'#e4bf75'},
   educational:{label:'تعليمية',icon:'📚',color:'#a798ef'},charitable:{label:'خيرية',icon:'❤️',color:'#FF8BA0'},
   environmental:{label:'بيئية',icon:'🌿',color:'#6DBF67'},media:{label:'إعلامية',icon:'📡',color:'#B47FE6'},
   general:{label:'عامة',icon:'⭐',color:'#e4bf75'},

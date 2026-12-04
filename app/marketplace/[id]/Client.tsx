@@ -9,7 +9,7 @@ const C = { mint: '#e4bf75', green: '#71d5cf', teal: '#a798ef', navy: '#10121e' 
 const CATEGORIES: Record<string,{label:string;icon:string;color:string}> = {
   service:{label:'خدمة',icon:'⚙️',color:'#71d5cf'}, program:{label:'برنامج',icon:'📋',color:'#a798ef'},
   subscription:{label:'اشتراك',icon:'🔄',color:'#B47FE6'}, digital_product:{label:'منتج رقمي',icon:'💾',color:'#e4bf75'},
-  course:{label:'دورة',icon:'🎓',color:'#FFD700'}, tool:{label:'أداة',icon:'🛠️',color:'#FF9B4E'},
+  course:{label:'دورة',icon:'🎓',color:'#e4bf75'}, tool:{label:'أداة',icon:'🛠️',color:'#FF9B4E'},
 };
 
 const INST_TYPE_LABELS: Record<string, string> = {

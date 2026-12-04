@@ -440,7 +440,7 @@ function FinancialSection({ data, loading }: { data: any; loading: boolean }) {
           title="شاشات نشطة"
           value={stats.active_screens}
           icon="✨"
-          color="#FFD700"
+          color="#e4bf75"
           link="/admin/screens"
         />
         <StatCard
@@ -559,7 +559,7 @@ function FinancialSection({ data, loading }: { data: any; loading: boolean }) {
           title="الاقتراحات"
           value="💡"
           icon="💡"
-          color="#FFD700"
+          color="#e4bf75"
           link="/admin/suggestions"
         />
       </div>

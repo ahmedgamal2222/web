@@ -41,7 +41,7 @@ export default function AppNavBar({ activePage }: AppNavBarProps) {
   return (
     <>
       <style>{`
-        * { font-family: 'Alexandria', 'Tajawal', sans-serif !important; }
+        * { font-family: 'Alexandria', 'Alexandria', 'Tajawal', sans-serif !important; }
         .appnav-link { transition: all .18s; }
         .appnav-link:hover { color: #a798ef !important; }
         @media (max-width: 768px) {
@@ -57,7 +57,7 @@ export default function AppNavBar({ activePage }: AppNavBarProps) {
         background: 'rgba(8,5,32,.96)', backdropFilter: 'blur(24px)',
         borderBottom: '1px solid rgba(78,141,156,.2)',
         boxShadow: '0 2px 32px rgba(0,0,0,0.5)',
-        fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+        fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
       }}>
         <GalaxyLogo />
 

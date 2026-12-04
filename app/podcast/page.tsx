@@ -12,7 +12,7 @@ const COLORS = {
   softGreen: '#71d5cf',
   teal: '#a798ef',
   darkNavy: '#10121e',
-  gold: '#FFD700',
+  gold: '#e4bf75',
   coral: '#FF6B6B',
 };
 
@@ -451,7 +451,7 @@ export default function PodcastPage() {
             <span style={{ fontSize: '1.2rem' }}>🎙️</span>
             <span style={{ fontSize: '0.85rem', color: COLORS.coral, fontWeight: 700, letterSpacing: '0.1em' }}>GALAXY PODCAST</span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 900, lineHeight: 1.08, margin: '0 0 16px', background: 'linear-gradient(135deg, #fff 0%, #FFD700 35%, #FF6B6B 70%, #C084FC 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 900, lineHeight: 1.08, margin: '0 0 16px', background: 'linear-gradient(135deg, #fff 0%, #e4bf75 35%, #FF6B6B 70%, #C084FC 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             بودكاست المجرة الحضارية
           </h1>
           <p style={{ fontSize: '1.1rem', color: '#64748b', maxWidth: 560, margin: '0 auto', lineHeight: 1.8 }}>
@@ -481,7 +481,7 @@ export default function PodcastPage() {
             </div>
             <div>
               <div style={{ display: 'flex', gap: 10, marginBottom: 14, flexWrap: 'wrap' }}>
-                <span style={{ background: 'rgba(255,215,0,0.15)', color: COLORS.gold, padding: '4px 16px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700 }}>✦ أحدث حلقة</span>
+                <span style={{ background: 'rgba(228,191,117,0.15)', color: COLORS.gold, padding: '4px 16px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700 }}>✦ أحدث حلقة</span>
                 {latestEpisode.episode_number && <span style={{ background: 'rgba(255,107,107,0.15)', color: COLORS.coral, padding: '4px 16px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 700 }}>الحلقة #{latestEpisode.episode_number}</span>}
                 {latestEpisode.duration && <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>⏱ {formatDuration(latestEpisode.duration)}</span>}
               </div>

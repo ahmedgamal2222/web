@@ -13,7 +13,7 @@ const C = {
   border: '#1a1f3d',
   teal: '#a798ef',
   mint: '#e4bf75',
-  gold: '#FFD700',
+  gold: '#e4bf75',
   text: '#e2eaf2',
   muted: '#7a96aa',
   green: '#22c55e',

@@ -53,7 +53,7 @@ function ResetPasswordForm() {
   return (
     <div style={{
       minHeight: '100dvh',
-      background: 'radial-gradient(ellipse at 30% 20%, #0f1f4a 0%, #08091e 60%, #000010 100%)',
+      background: 'radial-gradient(ellipse at 30% 20%, #0f1f4a 0%, #08091e 60%, #060710 100%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',

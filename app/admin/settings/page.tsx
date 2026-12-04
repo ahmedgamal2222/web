@@ -13,7 +13,7 @@ const C = {
   card: '#0d1129',
   border: '#1a1f3d',
   teal: '#a798ef',
-  gold: '#FFD700',
+  gold: '#e4bf75',
   text: '#e2eaf2',
   muted: '#7a96aa',
   green: '#22c55e',
@@ -48,7 +48,7 @@ export default function AdminSettingsPage() {
     site_name: '',
     site_tagline: '',
     logo_url: '',
-    primary_color: '#FFD700',
+    primary_color: '#e4bf75',
     secondary_color: '#a798ef',
     background_color: '#0a0a1a',
     text_color: '#e2eaf2',
@@ -85,7 +85,7 @@ export default function AdminSettingsPage() {
           site_name: data.settings.site_name || '',
           site_tagline: data.settings.site_tagline || '',
           logo_url: data.settings.logo_url || '',
-          primary_color: data.settings.primary_color || '#FFD700',
+          primary_color: data.settings.primary_color || '#e4bf75',
           secondary_color: data.settings.secondary_color || '#a798ef',
           background_color: data.settings.background_color || '#0a0a1a',
           text_color: data.settings.text_color || '#e2eaf2',
@@ -203,7 +203,7 @@ export default function AdminSettingsPage() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', background: C.bg, color: C.text, display: 'flex', alignItems: 'center', justifyContent: 'center', direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>
+      <div style={{ minHeight: '100vh', background: C.bg, color: C.text, display: 'flex', alignItems: 'center', justifyContent: 'center', direction: 'rtl', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif" }}>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '3rem', marginBottom: 16 }}>⚙️</div>
           <div style={{ color: C.muted }}>جاري تحميل الإعدادات...</div>
@@ -349,7 +349,7 @@ export default function AdminSettingsPage() {
             )}
 
             {/* Save Button */}
-            <button onClick={handleSave} disabled={saving} style={{ padding: '14px 28px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #FFD700, #FFA000)', color: '#0a0a1a', fontSize: '1rem', fontWeight: 800, cursor: 'pointer', boxShadow: '0 4px 20px rgba(255,215,0,0.3)', transition: 'all 0.2s', opacity: saving ? 0.7 : 1 }}>
+            <button onClick={handleSave} disabled={saving} style={{ padding: '14px 28px', borderRadius: 12, border: 'none', background: 'linear-gradient(135deg, #e4bf75, #FFA000)', color: '#0a0a1a', fontSize: '1rem', fontWeight: 800, cursor: 'pointer', boxShadow: '0 4px 20px rgba(228,191,117,0.3)', transition: 'all 0.2s', opacity: saving ? 0.7 : 1 }}>
               {saving ? 'جاري الحفظ...' : '💾 حفظ جميع الإعدادات'}
             </button>
           </div>
@@ -359,7 +359,7 @@ export default function AdminSettingsPage() {
             {/* Navbar Preview - Realistic */}
             <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: '20px 24px' }}>
               <h3 style={{ margin: '0 0 16px', fontSize: '1.1rem', fontWeight: 800, color: C.gold }}>👁 معاينة الناف بار</h3>
-              <div style={{ borderRadius: 12, overflow: 'hidden', border: `1px solid ${C.border}`, direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', sans-serif" }}>
+              <div style={{ borderRadius: 12, overflow: 'hidden', border: `1px solid ${C.border}`, direction: 'rtl', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif" }}>
                 {/* Realistic navbar matching app/page.tsx */}
                 <header style={{
                   position: 'relative',

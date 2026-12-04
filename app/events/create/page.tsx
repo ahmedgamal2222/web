@@ -155,7 +155,7 @@ function CreateEventPageInner() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Alexandria', 'Tajawal', sans-serif", position: 'relative' }}>
+    <div style={{ minHeight: '100vh', background: C.bg, color: C.text, direction: 'rtl', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", position: 'relative' }}>
       <Stars />
 
       {/* ── Header ── */}
@@ -177,7 +177,7 @@ function CreateEventPageInner() {
         <button onClick={() => router.back()} style={{
           display: 'flex', alignItems: 'center', gap: 7, padding: '7px 18px', borderRadius: 30,
           background: C.tealDim, border: `1px solid ${C.borderAcc}`, color: C.teal,
-          cursor: 'pointer', fontSize: '0.83rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+          cursor: 'pointer', fontSize: '0.83rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
         }}
           onMouseEnter={e => { e.currentTarget.style.background = C.teal; e.currentTarget.style.color = '#fff'; }}
           onMouseLeave={e => { e.currentTarget.style.background = C.tealDim; e.currentTarget.style.color = C.teal; }}
@@ -245,7 +245,7 @@ function CreateEventPageInner() {
                       border: `1.5px solid ${form.type === t.value ? C.teal : C.border}`,
                       background: form.type === t.value ? `linear-gradient(135deg, ${C.teal}30, rgba(113,213,207,0.18))` : 'rgba(255,255,255,0.04)',
                       color: form.type === t.value ? C.mint : C.textMuted,
-                      fontSize: '0.85rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+                      fontSize: '0.85rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
                       boxShadow: form.type === t.value ? `0 0 14px ${C.teal}40` : 'none',
                     }}>{t.icon} {t.label}</button>
                   ))}
@@ -294,7 +294,7 @@ function CreateEventPageInner() {
                       border: `1.5px solid ${form.is_online === opt.val ? C.teal : C.border}`,
                       background: form.is_online === opt.val ? `linear-gradient(135deg, ${C.teal}28, rgba(113,213,207,0.14))` : 'rgba(255,255,255,0.03)',
                       color: form.is_online === opt.val ? C.mint : C.textMuted,
-                      fontSize: '0.88rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+                      fontSize: '0.88rem', fontWeight: 700, transition: 'all 0.2s', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
                       boxShadow: form.is_online === opt.val ? `0 0 14px ${C.teal}35` : 'none',
                     }}>{opt.icon} {opt.label}</button>
                   ))}
@@ -377,7 +377,7 @@ function CreateEventPageInner() {
             background: submitting ? 'rgba(78,141,156,0.35)' : `linear-gradient(135deg, ${C.teal}, ${C.purple})`,
             color: 'white', fontSize: '1.05rem', fontWeight: 800,
             boxShadow: submitting ? 'none' : '0 8px 28px rgba(78,141,156,0.4)',
-            transition: 'all 0.25s', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+            transition: 'all 0.25s', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
           }}
             onMouseEnter={e => { if (!submitting) { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 36px rgba(78,141,156,0.55)'; } }}
             onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = submitting ? 'none' : '0 8px 28px rgba(78,141,156,0.4)'; }}
@@ -407,7 +407,7 @@ const inputStyle: React.CSSProperties = {
   border: `1.5px solid rgba(78,141,156,0.25)`,
   borderRadius: 14, color: C.text, fontSize: '0.95rem',
   outline: 'none', boxSizing: 'border-box',
-  fontFamily: "'Alexandria', 'Tajawal', sans-serif", transition: 'border-color 0.2s, background 0.2s',
+  fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif", transition: 'border-color 0.2s, background 0.2s',
 };
 
 const selectStyle: React.CSSProperties = {
@@ -416,7 +416,7 @@ const selectStyle: React.CSSProperties = {
   border: `1.5px solid rgba(78,141,156,0.25)`,
   borderRadius: 14, color: C.text, fontSize: '0.95rem',
   outline: 'none', boxSizing: 'border-box',
-  cursor: 'pointer', fontFamily: "'Alexandria', 'Tajawal', sans-serif",
+  cursor: 'pointer', fontFamily: "'Alexandria', 'Alexandria', 'Tajawal', sans-serif",
 };
 
 export default function CreateEventPage() {

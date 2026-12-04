@@ -21,7 +21,7 @@ const NAV_LINKS = [
 const CATEGORIES: Record<string, { label:string; icon:string; color:string }> = {
   all:           { label:'Ø§Ù„ÙƒÙ„', icon:'ðŸŒ', color: C.teal },
   social:        { label:'Ø§Ø¬ØªÙ…Ø§Ø¹ÙŠØ©', icon:'ðŸ¤', color:'#71d5cf' },
-  cultural:      { label:'Ø«Ù‚Ø§ÙÙŠØ©', icon:'ðŸŽ­', color:'#FFD700' },
+  cultural:      { label:'Ø«Ù‚Ø§ÙÙŠØ©', icon:'ðŸŽ­', color:'#e4bf75' },
   educational:   { label:'ØªØ¹Ù„ÙŠÙ…ÙŠØ©', icon:'ðŸ“š', color:'#a798ef' },
   charitable:    { label:'Ø®ÙŠØ±ÙŠØ©', icon:'â¤ï¸', color:'#FF8BA0' },
   environmental: { label:'Ø¨ÙŠØ¦ÙŠØ©', icon:'ðŸŒ¿', color:'#6DBF67' },

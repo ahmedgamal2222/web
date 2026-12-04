@@ -201,7 +201,7 @@ export default function ReviewPage() {
                     border: 'none',
                     fontSize: '2.5rem',
                     cursor: 'pointer',
-                    color: star <= (hoverRating || rating) ? '#FFD700' : '#ddd',
+                    color: star <= (hoverRating || rating) ? '#e4bf75' : '#ddd',
                     transition: 'color 0.2s',
                     padding: '0 5px',
                   }}

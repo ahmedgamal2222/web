@@ -504,7 +504,7 @@ function ServiceCard({ service }: { service: Service }) {
               background: 'rgba(237,247,189,0.6)',
               padding: '6px 12px', borderRadius: 20,
             }}>
-              <span style={{ color: '#FFD700' }}>⭐</span>
+              <span style={{ color: '#e4bf75' }}>⭐</span>
               <span style={{ fontWeight: 700, color: '#10121e', fontSize: '0.95rem' }}>
                 {service.rating > 0 ? service.rating.toFixed(1) : 'جديد'}
               </span>
