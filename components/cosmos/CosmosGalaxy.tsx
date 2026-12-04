@@ -203,8 +203,8 @@ function AuthNav({ user, onLogout }: { user: any; onLogout: () => void }) {
   if (!user) {
     return (
       <>
+        <Link className="nav-item add-nav" href="/login?redirect=/institutions/register">أضف مؤسستك</Link>
         <Link className="nav-item" href="/login">دخول</Link>
-        <Link className="nav-item add-nav" href="/register">حساب جديد</Link>
       </>
     );
   }

@@ -32,6 +32,12 @@ export default function LoginPage() {
         localStorage.setItem('user', JSON.stringify(data.user));
         localStorage.setItem('sessionId', data.sessionId);
 
+        const redirect = new URLSearchParams(window.location.search).get('redirect');
+        if (redirect?.startsWith('/') && !redirect.startsWith('//')) {
+          router.push(redirect);
+          return;
+        }
+
         switch (data.user.role) {
           case 'admin':
             router.push('/admin');
