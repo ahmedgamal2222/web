@@ -30,9 +30,14 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const nodesRef = useRef<HTMLDivElement>(null);
   const zoomValueRef = useRef<HTMLElement>(null);
+  const focusIdRef = useRef<number | undefined>(focusStarId);
+  const highlightIdRef = useRef<number | undefined>(highlightStarId);
 
   const stars = useMemo(() => data.stars || [], [data.stars]);
-  const selectedId = focusStarId ?? highlightStarId;
+
+  // Keep refs in sync without rebuilding the whole engine (smooth focus toggle)
+  useEffect(() => { focusIdRef.current = focusStarId; }, [focusStarId]);
+  useEffect(() => { highlightIdRef.current = highlightStarId; }, [highlightStarId]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -142,17 +147,19 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
     let centerY = 0;
     let yaw = -0.28;
     let targetPitch = 1.06;
-    let zoom = focusStarId ? 1.7 : 1;
+    let zoom = focusIdRef.current ? 1.7 : 1;
+    let targetZoom = zoom;
     let panX = 0;
     let panY = 0;
     let motion = true;
+    let userZoomed = false;
+    let lastFocusId: number | undefined = focusIdRef.current;
     let lastZoomShown = -1;
     let elapsed = 0;
     let lastFrame = 0;
     let frame = 0;
     let stopped = false;
 
-    const focusPosition = focusStarId ? positions.get(focusStarId) : undefined;
     const roll = -0.29;
     const cosineRoll = Math.cos(roll);
     const sineRoll = Math.sin(roll);
@@ -186,11 +193,26 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       if (time - lastFrame < 32) return;
       const delta = Math.min(60, time - (lastFrame || time));
       lastFrame = time;
-      if (!reduceMotion && motion && !focusPosition) {
+
+      const focusId = focusIdRef.current;
+      const highlightId = highlightIdRef.current;
+      const selectedId = focusId ?? highlightId;
+      const focusPosition = (focusId != null && Number.isFinite(focusId)) ? positions.get(focusId) : undefined;
+
+      // On every location-button toggle, re-apply the automatic focus zoom
+      if (focusId !== lastFocusId) {
+        lastFocusId = focusId;
+        userZoomed = false;
+      }
+
+      // Desired zoom: zoomed-in when focusing a location, otherwise user/base level
+      if (!userZoomed) targetZoom = focusPosition ? 1.7 : 1;
+      // Smoothly ease zoom toward its target (professional transition, no jump)
+      if (Math.abs(targetZoom - zoom) > 0.0005) zoom += (targetZoom - zoom) * 0.12;
+
+      if (!reduceMotion && motion) {
         elapsed += delta;
-        yaw += delta * 0.000018;
-      } else if (!reduceMotion && motion) {
-        elapsed += delta;
+        if (!focusPosition) yaw += delta * 0.000018;
       }
       const shown = Math.round(zoom * 100);
       if (shown !== lastZoomShown && zoomValueRef.current) {
@@ -202,11 +224,14 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       if (starfield) context.drawImage(starfield, 0, 0, width, height);
       else { context.fillStyle = '#05070b'; context.fillRect(0, 0, width, height); }
 
-      // Keep the focused institution centred each frame (zoom-to-location)
+      // Ease the camera: centre the focused institution, or return to origin
       if (focusPosition) {
         const fp = project(focusPosition.x, focusPosition.y, focusPosition.z);
-        panX += (width * 0.5 - fp.x) * 0.2;
-        panY += (height * 0.5 - fp.y) * 0.2;
+        panX += (width * 0.5 - fp.x) * 0.12;
+        panY += (height * 0.5 - fp.y) * 0.12;
+      } else if (!userZoomed && (Math.abs(panX) > 0.5 || Math.abs(panY) > 0.5)) {
+        panX += (0 - panX) * 0.12;
+        panY += (0 - panY) * 0.12;
       }
 
       const center = project(0, 0, 0);
@@ -245,7 +270,7 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
         const point = project(world.x, world.y, world.z);
         element.style.transform = `translate3d(${point.x - 15}px,${point.y - 15}px,0)`;
         element.classList.toggle('is-selected', star.id === selectedId);
-        element.classList.toggle('is-featured', star.id === highlightStarId || star.id === selectedId);
+        element.classList.toggle('is-featured', star.id === highlightId || star.id === selectedId);
         element.classList.toggle('is-outside', point.x < 8 || point.x > width - 8 || point.y < 32 || point.y > height - 24);
       });
     };
@@ -260,7 +285,6 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       scale = Math.min(width * 0.92, height * 1.08) / 950;
       centerX = width * 0.5;
       centerY = height * 0.51;
-      if (!focusPosition) { panX = 0; panY = 0; }
       starfield = buildStarfield(Math.round(width), Math.round(height));
     };
 
@@ -283,7 +307,8 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       if (pointers.size === 2 && pinchStart) {
         const values = [...pointers.values()];
         const distance = Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y);
-        zoom = Math.max(0.65, Math.min(2.8, pinchStart.zoom * distance / pinchStart.distance));
+        targetZoom = Math.max(0.65, Math.min(2.8, pinchStart.zoom * distance / pinchStart.distance));
+        userZoomed = true;
       } else if (pointers.size === 1 && dragStart) {
         yaw = dragStart.yaw + (event.clientX - dragStart.x) * 0.004;
         targetPitch = Math.max(0.5, Math.min(1.38, dragStart.pitch + (event.clientY - dragStart.y) * 0.0025));
@@ -301,7 +326,8 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
     };
     const wheel = (event: WheelEvent) => {
       event.preventDefault();
-      zoom = Math.max(0.65, Math.min(2.8, zoom * Math.exp(-event.deltaY * 0.0012)));
+      targetZoom = Math.max(0.65, Math.min(2.8, targetZoom * Math.exp(-event.deltaY * 0.0012)));
+      userZoomed = true;
     };
     canvas.addEventListener('pointerdown', pointerDown);
     canvas.addEventListener('pointermove', pointerMove);
@@ -310,8 +336,8 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
     canvas.addEventListener('wheel', wheel, { passive: false });
     const control = (event: Event) => {
       const action = (event as CustomEvent<string>).detail;
-      if (action === 'in') zoom = Math.min(2.8, zoom + 0.2);
-      if (action === 'out') zoom = Math.max(0.65, zoom - 0.2);
+      if (action === 'in') { targetZoom = Math.min(2.8, targetZoom + 0.2); userZoomed = true; }
+      if (action === 'out') { targetZoom = Math.max(0.65, targetZoom - 0.2); userZoomed = true; }
       if (action === 'motion') {
         motion = !motion;
         canvas.ownerDocument.dispatchEvent(new CustomEvent('screen-galaxy-motion', { detail: motion }));
@@ -319,7 +345,8 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       if (action === 'reset') {
         yaw = -0.28;
         targetPitch = 1.06;
-        zoom = 1;
+        targetZoom = 1;
+        userZoomed = false;
         panX = 0;
         panY = 0;
       }
@@ -343,7 +370,7 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       canvas.ownerDocument.removeEventListener('screen-galaxy-control', control);
       nodes.replaceChildren();
     };
-  }, [data.links, focusStarId, highlightStarId, selectedId, stars]);
+  }, [data.links, stars]);
 
   return (
     <div className="screen-cosmos" aria-label="مجرة المؤسسات الحضارية">
