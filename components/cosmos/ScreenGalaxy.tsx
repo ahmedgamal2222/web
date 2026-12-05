@@ -142,7 +142,7 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
     let centerY = 0;
     let yaw = -0.28;
     let targetPitch = 1.06;
-    let zoom = 1;
+    let zoom = focusStarId ? 1.7 : 1;
     let panX = 0;
     let panY = 0;
     let motion = true;
@@ -152,7 +152,7 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
     let frame = 0;
     let stopped = false;
 
-    const selectedPosition = selectedId ? positions.get(selectedId) : undefined;
+    const focusPosition = focusStarId ? positions.get(focusStarId) : undefined;
     const roll = -0.29;
     const cosineRoll = Math.cos(roll);
     const sineRoll = Math.sin(roll);
@@ -186,9 +186,11 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       if (time - lastFrame < 32) return;
       const delta = Math.min(60, time - (lastFrame || time));
       lastFrame = time;
-      if (!reduceMotion && motion) {
+      if (!reduceMotion && motion && !focusPosition) {
         elapsed += delta;
         yaw += delta * 0.000018;
+      } else if (!reduceMotion && motion) {
+        elapsed += delta;
       }
       const shown = Math.round(zoom * 100);
       if (shown !== lastZoomShown && zoomValueRef.current) {
@@ -199,6 +201,13 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (starfield) context.drawImage(starfield, 0, 0, width, height);
       else { context.fillStyle = '#05070b'; context.fillRect(0, 0, width, height); }
+
+      // Keep the focused institution centred each frame (zoom-to-location)
+      if (focusPosition) {
+        const fp = project(focusPosition.x, focusPosition.y, focusPosition.z);
+        panX += (width * 0.5 - fp.x) * 0.2;
+        panY += (height * 0.5 - fp.y) * 0.2;
+      }
 
       const center = project(0, 0, 0);
       glow(center.x, center.y, 330 * scale, '105,75,162', 0.9);
@@ -251,14 +260,8 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       scale = Math.min(width * 0.92, height * 1.08) / 950;
       centerX = width * 0.5;
       centerY = height * 0.51;
-      panX = 0;
-      panY = 0;
+      if (!focusPosition) { panX = 0; panY = 0; }
       starfield = buildStarfield(Math.round(width), Math.round(height));
-      if (focusStarId && selectedPosition) {
-        const focus = project(selectedPosition.x, selectedPosition.y, selectedPosition.z);
-        panX += width * 0.5 - focus.x;
-        panY += height * 0.5 - focus.y;
-      }
     };
 
     const pointers = new Map<number, { x: number; y: number }>();
