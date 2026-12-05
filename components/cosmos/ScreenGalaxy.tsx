@@ -147,7 +147,7 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
     let centerY = 0;
     let yaw = -0.28;
     let targetPitch = 1.06;
-    let zoom = focusIdRef.current ? 1.7 : 1;
+    let zoom = focusIdRef.current ? 2.8 : 1;
     let targetZoom = zoom;
     let panX = 0;
     let panY = 0;
@@ -206,9 +206,9 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       }
 
       // Desired zoom: zoomed-in when focusing a location, otherwise user/base level
-      if (!userZoomed) targetZoom = focusPosition ? 1.7 : 1;
-      // Smoothly ease zoom toward its target (professional transition, no jump)
-      if (Math.abs(targetZoom - zoom) > 0.0005) zoom += (targetZoom - zoom) * 0.12;
+      if (!userZoomed) targetZoom = focusPosition ? 2.8 : 1;
+      // Smoothly ease zoom toward its target (fast, professional transition)
+      if (Math.abs(targetZoom - zoom) > 0.0005) zoom += (targetZoom - zoom) * 0.3;
 
       if (!reduceMotion && motion) {
         elapsed += delta;
@@ -227,11 +227,11 @@ export default function ScreenGalaxy({ data, highlightStarId, focusStarId }: Scr
       // Ease the camera: centre the focused institution, or return to origin
       if (focusPosition) {
         const fp = project(focusPosition.x, focusPosition.y, focusPosition.z);
-        panX += (width * 0.5 - fp.x) * 0.12;
-        panY += (height * 0.5 - fp.y) * 0.12;
+        panX += (width * 0.5 - fp.x) * 0.3;
+        panY += (height * 0.5 - fp.y) * 0.3;
       } else if (!userZoomed && (Math.abs(panX) > 0.5 || Math.abs(panY) > 0.5)) {
-        panX += (0 - panX) * 0.12;
-        panY += (0 - panY) * 0.12;
+        panX += (0 - panX) * 0.3;
+        panY += (0 - panY) * 0.3;
       }
 
       const center = project(0, 0, 0);
